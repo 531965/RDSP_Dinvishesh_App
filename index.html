@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.044</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.045</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -949,21 +949,19 @@
           </select>
         </div>
 
-        <!-- Dual Photo Cards: Solo Photo vs Couple Photo -->
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <!-- 3 Photo Cards: Solo, Couple & Family Photo -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/50 p-3 space-y-2.5">
             <div class="flex items-center gap-3">
-              <img id="profileSoloPreviewImg" src="" alt="एकट्याचा फोटो" class="h-16 w-16 shrink-0 rounded-full border-2 border-amber-600 bg-white object-cover shadow" />
+              <img id="profileSoloPreviewImg" src="" alt="एकट्याचा फोटो" class="h-14 w-14 shrink-0 rounded-full border-2 border-amber-600 bg-white object-cover shadow" />
               <div>
                 <div class="text-xs font-extrabold text-amber-950">👤 एकट्याचा फोटो</div>
                 <p class="text-[11px] text-stone-600">"मी एकटा" निवडल्यावर हा फोटो बॅनरवर येतो.</p>
               </div>
             </div>
-            <div id="soloPhotoLockedNotice" class="hidden flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-white/85 px-2.5 py-1.5">
-              <span class="text-[11px] font-bold text-amber-900">🔒 हा फोटो सुरक्षित आहे (फक्त क्रियेटर बदलू शकतात)</span>
-              <button id="btnUnlockSoloPhotoEdit" type="button" class="rounded-lg bg-amber-700 px-2.5 py-1 text-[11px] font-extrabold text-white hover:bg-amber-800">🔓 पिनने बदला</button>
-            </div>
-            <div id="soloPhotoControlsWrap" class="hidden flex-wrap items-center gap-1.5">
+            <div id="soloPhotoLockedNotice" class="hidden"></div>
+            <button id="btnUnlockSoloPhotoEdit" type="button" class="hidden"></button>
+            <div id="soloPhotoControlsWrap" class="flex flex-wrap items-center gap-1.5">
               <label for="profileSoloPhotoFile" class="cursor-pointer rounded-lg bg-amber-600 px-2.5 py-1.5 text-[11px] font-extrabold text-white hover:bg-amber-700">📷 फोटो निवडा</label>
               <input id="profileSoloPhotoFile" type="file" accept="image/*" class="hidden" />
               <button id="btnCropSoloPhoto" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-indigo-700">✂️ क्रॉप</button>
@@ -973,10 +971,10 @@
 
           <div class="rounded-2xl border-2 border-pink-300 bg-pink-50/40 p-3 space-y-2.5">
             <div class="flex items-center gap-3">
-              <img id="profileCouplePreviewImg" src="" alt="पती-पत्नी दोघांचा फोटो" class="h-16 w-16 shrink-0 rounded-full border-2 border-pink-600 bg-white object-cover shadow" />
+              <img id="profileCouplePreviewImg" src="" alt="पती-पत्नी दोघांचा फोटो" class="h-14 w-14 shrink-0 rounded-full border-2 border-pink-600 bg-white object-cover shadow" />
               <div>
                 <div class="text-xs font-extrabold text-pink-950">👫 पती-पत्नी दोघांचा फोटो</div>
-                <p class="text-[11px] text-stone-600">"पती-पत्नी दोघे" व "परिवार" निवडल्यावर हा फोटो येतो.</p>
+                <p class="text-[11px] text-stone-600">"पती-पत्नी दोघे" निवडल्यावर हा फोटो येतो.</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
@@ -984,6 +982,22 @@
               <input id="profileCouplePhotoFile" type="file" accept="image/*" class="hidden" />
               <button id="btnCropCouplePhoto" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-indigo-700">✂️ क्रॉप</button>
               <button id="btnResetCouplePhoto" type="button" class="rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-bold text-stone-700">🔄 डिफॉल्ट</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/40 p-3 space-y-2.5">
+            <div class="flex items-center gap-3">
+              <img id="profileFamilyPreviewImg" src="" alt="संपूर्ण परिवाराचा फोटो" class="h-14 w-14 shrink-0 rounded-full border-2 border-emerald-600 bg-white object-cover shadow" />
+              <div>
+                <div class="text-xs font-extrabold text-emerald-950">👨‍👩‍👧‍👦 परिवाराचा फोटो</div>
+                <p class="text-[11px] text-stone-600">"संपूर्ण परिवार" निवडल्यावर हा फोटो येतो.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label for="profileFamilyPhotoFile" class="cursor-pointer rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-extrabold text-white hover:bg-emerald-700">👨‍👩‍👧‍👦 परिवार फोटो निवडा</label>
+              <input id="profileFamilyPhotoFile" type="file" accept="image/*" class="hidden" />
+              <button id="btnCropFamilyPhoto" type="button" class="rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-indigo-700">✂️ क्रॉप</button>
+              <button id="btnResetFamilyPhoto" type="button" class="rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-[11px] font-bold text-stone-700">🔄 डिफॉल्ट</button>
             </div>
           </div>
         </div>
@@ -1223,7 +1237,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.044</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.045</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1568,8 +1582,23 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
+    function createDefaultFamilyAvatarDataUrl() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+        <rect width="200" height="200" rx="100" fill="url(#g3)"/>
+        <circle cx="66" cy="74" r="24" fill="#065f46"/>
+        <path d="M26 168 C30 132, 102 132, 106 168 Z" fill="#047857"/>
+        <circle cx="134" cy="76" r="22" fill="#9a3412"/>
+        <path d="M96 168 C100 134, 168 134, 172 168 Z" fill="#c2410c"/>
+        <circle cx="100" cy="106" r="17" fill="#7c2d12"/>
+        <path d="M70 174 C74 148, 126 148, 130 174 Z" fill="#b45309"/>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
     DEFAULT_SOLO_AVATAR = createDefaultSoloAvatarDataUrl();
     const DEFAULT_COUPLE_AVATAR = createDefaultCoupleAvatarDataUrl();
+    const DEFAULT_FAMILY_AVATAR = createDefaultFamilyAvatarDataUrl();
 
     const MARATHI_MONTHS = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
     const MARATHI_DAYS = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -1957,6 +1986,8 @@
       senderSoloPhotoOrigData: DEFAULT_SOLO_AVATAR,
       senderCouplePhotoData: DEFAULT_COUPLE_AVATAR,
       senderCouplePhotoOrigData: DEFAULT_COUPLE_AVATAR,
+      senderFamilyPhotoData: DEFAULT_FAMILY_AVATAR,
+      senderFamilyPhotoOrigData: DEFAULT_FAMILY_AVATAR,
       // Dinvishesh settings
       dvEvents: [],
       dvBannerIndices: [0, 1],
@@ -2040,6 +2071,7 @@
         state.aboutInfo.creatorPhoto = DEFAULT_CREATOR_PHOTO;
       }
       if (!state.senderCouplePhotoData) state.senderCouplePhotoData = DEFAULT_COUPLE_AVATAR;
+      if (!state.senderFamilyPhotoData) state.senderFamilyPhotoData = DEFAULT_FAMILY_AVATAR;
 
       if (!state.v1028AutoMigrated) {
         state.bannerSize = 'auto';
@@ -2889,7 +2921,7 @@
         activePhotoData = state.senderCouplePhotoData || DEFAULT_COUPLE_AVATAR;
       } else if (state.senderMode === 'family') {
         mainLine = (state.senderFamily || '').trim();
-        activePhotoData = state.senderCouplePhotoData || DEFAULT_COUPLE_AVATAR;
+        activePhotoData = state.senderFamilyPhotoData || DEFAULT_FAMILY_AVATAR;
       } else {
         mainLine = (state.senderName || '').trim();
         activePhotoData = state.senderSoloPhotoData || DEFAULT_SOLO_AVATAR;
@@ -2925,8 +2957,10 @@
 
       const soloPrev = document.getElementById('profileSoloPreviewImg');
       const couplePrev = document.getElementById('profileCouplePreviewImg');
+      const familyPrev = document.getElementById('profileFamilyPreviewImg');
       if (soloPrev) soloPrev.src = state.senderSoloPhotoData || DEFAULT_SOLO_AVATAR;
       if (couplePrev) couplePrev.src = state.senderCouplePhotoData || DEFAULT_COUPLE_AVATAR;
+      if (familyPrev) familyPrev.src = state.senderFamilyPhotoData || DEFAULT_FAMILY_AVATAR;
 
       const tabPhoto = document.getElementById('profileTabUserPhoto');
       const tabFallback = document.getElementById('profileTabFallbackIcon');
@@ -3067,6 +3101,7 @@
       else if (targetKey === 'dvHero') { srcData = state.dvHeroPhotoOrigData || state.dvHeroPhotoData; title = '✂️ मुख्य दिनविशेष फोटो क्रॉप करा'; }
       else if (targetKey === 'senderSolo') { srcData = state.senderSoloPhotoOrigData || state.senderSoloPhotoData; title = '✂️ एकट्याचा फोटो क्रॉप करा'; }
       else if (targetKey === 'senderCouple') { srcData = state.senderCouplePhotoOrigData || state.senderCouplePhotoData; title = '✂️ पती-पत्नी दोघांचा फोटो क्रॉप करा'; }
+      else if (targetKey === 'senderFamily') { srcData = state.senderFamilyPhotoOrigData || state.senderFamilyPhotoData; title = '✂️ परिवाराचा फोटो क्रॉप करा'; }
       else if (targetKey === 'customOcc') { srcData = window._customOccPhotoOrigTemp || window._customOccPhotoTemp; title = '✂️ प्रसंग व्यक्तीचा फोटो क्रॉप करा'; }
 
       if (!srcData) { showToast('कृपया आधी फोटो अपलोड करा!'); return; }
@@ -3181,6 +3216,7 @@
       else if (t === 'dvHero') state.dvHeroPhotoData = croppedUrl;
       else if (t === 'senderSolo') state.senderSoloPhotoData = croppedUrl;
       else if (t === 'senderCouple') state.senderCouplePhotoData = croppedUrl;
+        else if (t === 'senderFamily') state.senderFamilyPhotoData = croppedUrl;
       else if (t === 'customOcc') window._customOccPhotoTemp = croppedUrl;
 
       closePhotoCropper();
@@ -5310,6 +5346,12 @@
       });
       document.getElementById('btnCropCouplePhoto').addEventListener('click', () => openPhotoCropper('senderCouple'));
       document.getElementById('btnResetCouplePhoto').addEventListener('click', () => { state.senderCouplePhotoData = DEFAULT_COUPLE_AVATAR; state.senderCouplePhotoOrigData = DEFAULT_COUPLE_AVATAR; updateSenderAndProfileUI(); saveState(); drawBanner(); });
+
+      document.getElementById('profileFamilyPhotoFile').addEventListener('change', (e) => {
+        handleImageFileUpload(e.target.files[0], (url) => { state.senderFamilyPhotoOrigData = url; state.senderFamilyPhotoData = url; updateSenderAndProfileUI(); saveState(); drawBanner(); showToast('👨‍👩‍👧‍👦 परिवाराचा फोटो सेव्ह झाला!'); });
+      });
+      document.getElementById('btnCropFamilyPhoto').addEventListener('click', () => openPhotoCropper('senderFamily'));
+      document.getElementById('btnResetFamilyPhoto').addEventListener('click', () => { state.senderFamilyPhotoData = DEFAULT_FAMILY_AVATAR; state.senderFamilyPhotoOrigData = DEFAULT_FAMILY_AVATAR; updateSenderAndProfileUI(); saveState(); drawBanner(); });
 
       document.getElementById('framePatternSelect').addEventListener('change', (e) => { state.framePattern = e.target.value; saveState(); drawBanner(); });
 
