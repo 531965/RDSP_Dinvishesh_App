@@ -9,7 +9,15 @@
   <meta name="apple-mobile-web-app-title" content="दिनविशेष स्टुडिओ" />
   <meta name="theme-color" content="#7c2d12" />
   <link id="pwaManifestLink" rel="manifest" href="" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.039)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.040)</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EXC4SFBLX0');
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -53,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.039</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.040</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -96,7 +104,7 @@
   <!-- Main Content Container -->
   <main class="w-full max-w-full flex-1 p-2.5 sm:px-5 sm:py-4 lg:px-8">
 
-    <!-- Live Community Stats & Feedback Bar (V1.039) -->
+    <!-- Live Community Stats & Feedback Bar (V1.040) -->
     <div id="liveCommunityStatsBar" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-3 py-2 shadow-sm">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-stone-700 sm:text-xs">
         <span class="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-amber-200 shadow-2xs">
@@ -1185,7 +1193,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.039</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.040</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1413,7 +1421,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.039';
+    const APP_VERSION = 'V1.040';
     const DAILY_DINVISHESH_FEED_URL = 'https://drive.google.com/uc?export=download&id=1gVYM1HtGtFNC6snPyEVfO-e599do7vZk';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -4755,6 +4763,7 @@
         syncRemoteDailyDinvishesh(state.dateISO);
         initLiveStatsAndFeedback();
         initWelcomeOnboarding();
+        initAnalyticsTracking();
       } catch (initErr) {
         console.error('Initial render warning:', initErr);
       }
@@ -5810,6 +5819,41 @@
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       }
+    }
+
+    function trackAnalyticsEvent(eventName, params = {}) {
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, { app_version: APP_VERSION, ...params });
+        }
+      } catch (e) {}
+    }
+
+    function initAnalyticsTracking() {
+      let isStandalone = false;
+      try {
+        isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      } catch (e) {}
+      trackAnalyticsEvent('app_launch_mode', { launch_mode: isStandalone ? 'installed_app' : 'browser' });
+
+      try {
+        window.addEventListener('appinstalled', () => {
+          trackAnalyticsEvent('pwa_installed', { source: 'browser_prompt' });
+        });
+      } catch (e) {}
+
+      const hookEvent = (id, evName, getParams) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => trackAnalyticsEvent(evName, getParams ? getParams() : {}));
+        }
+      };
+
+      hookEvent('btnDownloadBanner', 'banner_download', () => ({ mode: state.mode, size: state.bannerSize }));
+      hookEvent('btnShareBannerWithMsg', 'banner_share_whatsapp_msg', () => ({ mode: state.mode }));
+      hookEvent('btnShareBannerStatus', 'banner_share_status_only', () => ({ mode: state.mode }));
+      hookEvent('btnSubmitFeedback', 'feedback_submitted', () => ({ rating: selectedFeedbackRating }));
+      hookEvent('btnSaveWelcomeProfile', 'welcome_profile_saved', () => ({}));
     }
 
     window.onload = initApp;
