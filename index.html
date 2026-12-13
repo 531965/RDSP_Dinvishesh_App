@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.045</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.046</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -1237,7 +1237,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.045</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.046</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -2107,9 +2107,26 @@
 
     function saveState() {
       try {
-        state.lastOpenedDate = getTodayISO();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
+    }
+
+    function checkAndRolloverTodayDate(forceReloadUI = false) {
+      const todayISO = getTodayISO();
+      if (state.lastOpenedDate !== todayISO) {
+        state.dateISO = todayISO;
+        state.lastOpenedDate = todayISO;
+        saveState();
+        if (forceReloadUI) {
+          const dtInput = document.getElementById('postDateInput');
+          if (dtInput) dtInput.value = todayISO;
+          if (typeof loadDinvisheshForDate === 'function') loadDinvisheshForDate(todayISO, true);
+          if (typeof syncRemoteDailyDinvishesh === 'function') syncRemoteDailyDinvishesh(todayISO);
+          if (typeof drawBanner === 'function') drawBanner();
+          if (typeof generateWhatsAppMessage === 'function') generateWhatsAppMessage();
+          if (typeof showToast === 'function') showToast('📅 नवीन तारीख आपोआप अपडेट झाली!');
+        }
+      }
     }
 
     function showToast(msg) {
@@ -4865,7 +4882,17 @@
         setTimeout(() => document.getElementById('pinGateInput').focus(), 50);
       });
 
-      document.getElementById('btnHeaderRefresh').addEventListener('click', () => window.location.reload());
+      document.getElementById('btnHeaderRefresh').addEventListener('click', () => {
+        state.dateISO = getTodayISO();
+        state.lastOpenedDate = state.dateISO;
+        saveState();
+        window.location.reload();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkAndRolloverTodayDate(true);
+      });
+      window.addEventListener('focus', () => checkAndRolloverTodayDate(true));
+      setInterval(() => checkAndRolloverTodayDate(true), 60000);
 
       // Tabs & Modes (bind before initial render)
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
