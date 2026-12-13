@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="दिनविशेष स्टुडिओ" />
   <meta name="theme-color" content="#7c2d12" />
-  <link id="pwaManifestLink" rel="manifest" href="" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.040)</title>
+  <link id="pwaManifestLink" rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.041)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -61,7 +62,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.040</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.041</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -73,6 +74,9 @@
         </button>
         <button id="btnHeaderRefresh" type="button" class="inline-flex items-center gap-1 rounded-lg border border-amber-400/30 bg-white/10 px-2.5 py-1.5 text-[11px] font-bold text-amber-100 hover:bg-white/20 active:scale-95 transition">
           <span>🔄</span> <span>रिफ्रेश</span>
+        </button>
+        <button id="btnInstallPwaApp" type="button" class="hidden items-center gap-1 rounded-lg border border-emerald-400/50 bg-emerald-600 px-2.5 py-1.5 text-[11px] font-extrabold text-white shadow-sm hover:bg-emerald-500 active:scale-95 transition">
+          <span>📲</span> <span>ॲप इन्स्टॉल करा</span>
         </button>
       </div>
     </div>
@@ -104,7 +108,7 @@
   <!-- Main Content Container -->
   <main class="w-full max-w-full flex-1 p-2.5 sm:px-5 sm:py-4 lg:px-8">
 
-    <!-- Live Community Stats & Feedback Bar (V1.040) -->
+    <!-- Live Community Stats & Feedback Bar (V1.041) -->
     <div id="liveCommunityStatsBar" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-3 py-2 shadow-sm">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-stone-700 sm:text-xs">
         <span class="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-amber-200 shadow-2xs">
@@ -1193,7 +1197,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.040</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.041</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1421,7 +1425,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.040';
+    const APP_VERSION = 'V1.041';
     const DAILY_DINVISHESH_FEED_URL = 'https://drive.google.com/uc?export=download&id=1gVYM1HtGtFNC6snPyEVfO-e599do7vZk';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -4692,21 +4696,42 @@
       });
 
       // Header Refresh & Fullscreen (bind before initial render so UI always responds)
-      // Inline PWA Manifest for Fullscreen 'Add to Home Screen'
+      // Real PWA Service Worker & Install Prompt (V1.041)
       try {
-        const manifestObj = {
-          name: 'दिनविशेष व शुभेच्छा बॅनर स्टुडिओ',
-          short_name: 'दिनविशेष स्टुडिओ',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#faf7f2',
-          theme_color: '#7c2d12',
-          icons: [{ src: DEFAULT_CREATOR_PHOTO, sizes: '256x256', type: 'image/jpeg' }]
-        };
-        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const mLink = document.getElementById('pwaManifestLink');
-        if (mLink) mLink.href = URL.createObjectURL(mBlob);
+        if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol && location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
       } catch (e) {}
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById('btnInstallPwaApp');
+      try {
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          if (installBtn) {
+            installBtn.classList.remove('hidden');
+            installBtn.classList.add('inline-flex');
+          }
+        });
+      } catch (e) {}
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) {
+            showToast('Chrome मेनू (⋮) मधून "Install app" निवडा!');
+            return;
+          }
+          deferredInstallPrompt.prompt();
+          try {
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              trackAnalyticsEvent('pwa_install_prompt_accepted', {});
+            }
+          } catch (e) {}
+          deferredInstallPrompt = null;
+          installBtn.classList.add('hidden');
+          installBtn.classList.remove('inline-flex');
+        });
+      }
 
       // 5-Tap Secret Creator Unlock on Photo
       const attachFiveTapUnlock = (el, onTrigger) => {

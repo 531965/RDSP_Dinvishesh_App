@@ -1,0 +1,25 @@
+{
+  "name": "दिनविशेष व शुभेच्छा बॅनर स्टुडिओ",
+  "short_name": "दिनविशेष स्टुडिओ",
+  "description": "दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस बॅनर आणि WhatsApp संदेश मेकर",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f2",
+  "theme_color": "#7c2d12",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
