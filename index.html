@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.046</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.048</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -1237,7 +1237,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.046</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.048</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -2168,6 +2168,7 @@
       return {
         full: `${dayNum} ${monthName} ${yearNum} • ${weekDay}`,
         short: `${dayNum} ${monthName} ${yearNum}`,
+        monthName,
         weekDay,
         dayOfWeek: d.getDay(),
         yearNum,
@@ -3530,6 +3531,8 @@
           known
         };
       }
+      const parenEnMatch = String(ev.title || '').match(/\(([A-Za-z0-9 .,'-]+)\)/);
+      const englishHint = parenEnMatch ? parenEnMatch[1].trim() : '';
       let personQuery = '';
       if (ev.lifeIntro) {
         personQuery = cleanEventQueryText(ev.lifeIntro.split(',')[0]);
@@ -3540,11 +3543,18 @@
       if (ev.discovery) {
         eventQuery = cleanEventQueryText(ev.discovery);
       } else {
-        eventQuery = cleanEventQueryText(ev.title);
+        eventQuery = englishHint || cleanEventQueryText(ev.title);
       }
       if (!personQuery) personQuery = eventQuery;
       if (!eventQuery) eventQuery = personQuery;
       return { personQuery, eventQuery, known: null };
+    }
+
+    function isRelevantWikiResult(query, resultTitle) {
+      const qWords = String(query || '').toLowerCase().split(/\s+/).filter(w => w.length >= 3 && !['day', 'national', 'world', 'international', 'india', 'indian', 'दिवस', 'दिन', 'राष्ट्रीय', 'जागतिक'].includes(w));
+      if (qWords.length === 0) return false;
+      const tLow = String(resultTitle || '').toLowerCase();
+      return qWords.some(w => tLow.includes(w));
     }
 
     async function fetchWikipediaSummaryPhoto(wikiTitle, lang = 'en') {
@@ -3617,14 +3627,24 @@
           if (!ev || ev.customPhoto || ev.useTopicIconOnly) continue;
           const pref = state.dvPhotoPreference || 'person';
           const { personQuery, eventQuery, known } = extractEventPhotoQueries(ev);
+          const cat = ev.catKey || (typeof inferCategoryKey === 'function' ? inferCategoryKey(ev) : '');
           const targetWiki = ev.wikiTitle || (known ? (pref === 'event' ? known.eventWiki : known.personWiki) : '');
+          // For conceptual/awareness special days without an exact verified Wikipedia title, keep built-in accurate topic graphic instead of risking a wrong random photo
+          if (!targetWiki && (cat === 'special' || ev.topic === 'energy')) {
+            if (ev.autoPhoto) { delete ev.autoPhoto; updated = true; }
+            continue;
+          }
           const targetQ = pref === 'event' ? eventQuery : personQuery;
           const sig = `${targetWiki}|${targetQ}`;
           if ((!targetWiki && !targetQ) || ev._autoPhotoQuery === sig) continue;
           ev._autoPhotoQuery = sig;
           const hits = await searchWikipediaPhotos(targetQ, targetWiki);
-          if (hits.length > 0) {
-            ev.autoPhoto = hits[0].url;
+          const bestHit = targetWiki ? hits[0] : hits.find(h => isRelevantWikiResult(targetQ, h.title));
+          if (bestHit) {
+            ev.autoPhoto = bestHit.url;
+            updated = true;
+          } else if (ev.autoPhoto && !targetWiki) {
+            delete ev.autoPhoto;
             updated = true;
           }
         }
