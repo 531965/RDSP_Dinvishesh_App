@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dinvishesh-studio-v1055';
+const CACHE_NAME = 'dinvishesh-studio-v1057';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
