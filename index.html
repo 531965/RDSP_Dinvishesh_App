@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.048</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.050</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -103,6 +103,25 @@
         </button>
       </div>
     </nav>
+
+    <!-- Prominent 1-Click PWA Install Card for Link / Browser Visitors -->
+    <div id="pwaInstallPromoBanner" class="hidden border-t border-emerald-400/30 bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 px-3 py-2 text-white shadow-md sm:px-5 lg:px-8">
+      <div class="mx-auto flex max-w-full flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/25 border border-emerald-300/40 text-base">📲</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-emerald-100 leading-tight">हे ॲप तुमच्या मोबाईलवर 'दिनविशेष स्टुडिओ' नावाने इन्स्टॉल करा!</div>
+            <div id="pwaInstallPromoHint" class="text-[10px] text-emerald-200/90 leading-snug">बटण दाबून थेट इन्स्टॉल करा किंवा Chrome मेनू (⋮) → Install app निवडा.</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnPromoInstallNow" type="button" class="rounded-lg bg-emerald-500 px-3 py-1.5 text-[11px] font-extrabold text-stone-950 shadow hover:bg-emerald-400 active:scale-95 transition">
+            📥 आताच इन्स्टॉल करा
+          </button>
+          <button id="btnDismissPromoInstall" type="button" title="बंद करा" class="rounded-lg bg-white/10 px-2 py-1.5 text-[11px] font-bold text-emerald-100 hover:bg-white/20">✕</button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- Main Content Container -->
@@ -174,7 +193,7 @@
         <div class="rounded-2xl border border-amber-200 bg-white p-3 shadow-sm sm:p-4">
           <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-extrabold text-amber-950">📜 विभागवार दिनविशेष निवड (८ स्वतंत्र विभाग)</h2>
+              <h2 class="text-sm font-extrabold text-amber-950">📜 विभागवार दिनविशेष निवड (९ स्वतंत्र विभाग)</h2>
               <p class="text-[11px] text-stone-500">मेसेजमध्ये प्रत्येक थोर व्यक्तीचा जीवन परिचय, शोध, सविस्तर जीवनकार्य व पुरस्कारांची संपूर्ण माहिती येते.</p>
             </div>
             <button id="btnOpenCustomOccasionModal" type="button" class="inline-flex items-center gap-1 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-extrabold text-white shadow hover:bg-amber-700 active:scale-95 transition">
@@ -1075,6 +1094,7 @@
           <label class="mb-1 block text-xs font-bold text-stone-700">प्रकाराची निवड करा</label>
           <select id="customOccCategory" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-xs font-bold text-stone-800">
             <option value="विशेष दिन">🌟 विशेष दिन (राष्ट्रीय / आंतरराष्ट्रीय दिवस)</option>
+            <option value="सण व उत्सव">🪔 सण व उत्सव (शुभेच्छा व माहिती)</option>
             <option value="ऐतिहासिक घटना">🏛️ ऐतिहासिक घटना</option>
             <option value="विज्ञान शोध">⚛️ विज्ञान व संशोधन</option>
             <option value="साहित्य व इतिहास">📖 साहित्य व इतिहास</option>
@@ -1237,7 +1257,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.048</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.050</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1470,7 +1490,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.043';
+    const APP_VERSION = 'V1.050';
     const DAILY_DINVISHESH_FEED_URL = 'https://drive.google.com/uc?export=download&id=1gVYM1HtGtFNC6snPyEVfO-e599do7vZk';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -1603,9 +1623,10 @@
     const MARATHI_MONTHS = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
     const MARATHI_DAYS = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
 
-    // 8 Structured Categories for Dinvishesh
+    // 9 Structured Categories for Dinvishesh
     const DINVISHESH_CATEGORIES = [
       { key: 'special', label: '🌟 विशेष दिन (राष्ट्रीय व आंतरराष्ट्रीय दिवस)' },
+      { key: 'festival', label: '🪔 सण व उत्सव' },
       { key: 'history', label: '🏛️ ऐतिहासिक घटना' },
       { key: 'science', label: '⚛️ विज्ञान व संशोधन' },
       { key: 'literature', label: '📖 साहित्य व इतिहास' },
@@ -1624,6 +1645,7 @@
       if (tag.includes('विज्ञान') || tag.includes('अवकाश') || tag.includes('शास्त्रज्ञ') || ev.topic === 'science' || ev.topic === 'space') return 'science';
       if (tag.includes('साहित्य') || tag.includes('संत') || ev.topic === 'literature' || ev.topic === 'music' || ev.topic === 'cinema') return 'literature';
       if (tag.includes('ऐतिहासिक') || tag.includes('इतिहास') || tag.includes('शौर्य')) return 'history';
+      if (ev.topic === 'festival' || tag.includes('सण') || tag.includes('उत्सव') || tag.includes('संक्रांत') || tag.includes('पाडवा') || tag.includes('दसरा') || tag.includes('दिवाळी') || tag.includes('गणेशोत्सव') || tag.includes('नवरात्री') || tag.includes('होळी') || tag.includes('रक्षाबंधन') || tag.includes('भाऊबीज') || tag.includes('एकादशी') || tag.includes('पोळा') || tag.includes('पौर्णिमा') || tag.includes('चतुर्थी')) return 'festival';
       if (tag.includes('विशेष दिन') || tag.includes('जागतिक दिन') || tag.includes('राष्ट्रीय दिन') || tag.includes('विजय दिवस')) return 'special';
       return 'other';
     }
@@ -3287,7 +3309,7 @@
       const iconMap = {
         unicef: '🌐', mountain: '⛰️', space: '🚀', quake: '🌊', chess: '♟️',
         cricket: '🏏', health: '🩺', army: '🇮🇳', shivaji: '🚩', science: '⚛️',
-        literature: '📖', music: '🎵', cinema: '🎬', nation: '🏛️', energy: '⚡'
+        literature: '📖', music: '🎵', cinema: '🎬', nation: '🏛️', energy: '⚡', festival: '🪔'
       };
       ctx.fillText(iconMap[topic] || '📜', cx, cy + 2);
       ctx.restore();
@@ -3865,10 +3887,33 @@
       ctx.roundRect(innerX, headerY, innerW, headerH, Math.round(22 * u));
       ctx.fill();
 
+      // App Logo (Top-Left of Header, rounded square) & Creator Photo (Top-Right of Header, rounded square)
+      const headerLogoSrc = (document.getElementById('headerCreatorPhoto') && document.getElementById('headerCreatorPhoto').src) || '';
+      const appLogoImg = headerLogoSrc ? getLoadedImage(headerLogoSrc, drawBanner) : null;
+      if (appLogoImg) {
+        drawFramedImageOrGraphic(ctx, appLogoImg, '', 'rounded', innerX + Math.round(54 * u), headerY + headerH / 2, Math.round(82 * u), '#fbbf24');
+      }
+
+      const creatorPhotoSrc = (getAboutInfo && getAboutInfo().creatorPhoto) || DEFAULT_CREATOR_PHOTO;
+      const creatorBannerImg = creatorPhotoSrc ? getLoadedImage(creatorPhotoSrc, drawBanner) : null;
+      if (creatorBannerImg) {
+        const cSize = Math.round(74 * u);
+        const cCx = innerX + innerW - Math.round(54 * u);
+        const cCy = headerY + Math.round(48 * u);
+        drawFramedImageOrGraphic(ctx, creatorBannerImg, '', 'rounded', cCx, cCy, cSize, '#fde047');
+        ctx.save();
+        ctx.fillStyle = '#fde68a';
+        ctx.textAlign = 'center';
+        ctx.font = `700 ${Math.round(13 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillText('निर्मिती: RDSP', cCx, headerY + headerH - Math.round(11 * u), Math.round(98 * u));
+        ctx.restore();
+      }
+
+      const headerCenterMaxW = Math.max(280, innerW - Math.round(220 * u));
       ctx.fillStyle = pal.headerText;
       ctx.textAlign = 'center';
       ctx.font = `800 ${Math.round(28 * u)}px "Noto Sans Devanagari", sans-serif`;
-      ctx.fillText(`📅 ${dateInfo.full}`, W / 2, headerY + Math.round(44 * u));
+      ctx.fillText(`📅 ${dateInfo.full}`, W / 2, headerY + Math.round(44 * u), headerCenterMaxW);
 
       let modeTitle = '॥ आजचा दिनविशेष ॥';
       if (state.mode === 'suvichar') modeTitle = state.suvicharHeadline || '🌸 आजचा सुविचार 🌸';
@@ -3887,7 +3932,7 @@
 
       ctx.fillStyle = '#fde047';
       ctx.font = `900 ${Math.round(40 * u)}px "${state.titleFont}", "Noto Sans Devanagari", sans-serif`;
-      ctx.fillText(modeTitle, W / 2, headerY + Math.round(98 * u));
+      ctx.fillText(modeTitle, W / 2, headerY + Math.round(98 * u), headerCenterMaxW);
 
       const footerH = Math.round(142 * u);
       const footerY = H - footerH - Math.round(44 * u);
@@ -4345,6 +4390,13 @@
     function appendEventDetailsToLines(lines, ev, bulletIcon) {
       lines.push(`${bulletIcon} ${formatWhatsAppTextSegment(ev.title, state.titleBold, state.titleItalic)}`);
       lines.push(`${formatWhatsAppTextSegment(ev.desc, state.bodyBold, state.bodyItalic)}`);
+      if (ev.wishes) lines.push(`🎉 *हार्दिक शुभेच्छा:* ${ev.wishes}`);
+      if (ev.reason) lines.push(`🪔 *का साजरा केला जातो:* ${ev.reason}`);
+      if (ev.mythology) lines.push(`📖 *पौराणिक / धार्मिक महत्त्व:* ${ev.mythology}`);
+      if (ev.history) lines.push(`🏛️ *ऐतिहासिक परंपरा व सुरुवात:* ${ev.history}`);
+      if (ev.science) lines.push(`🔬 *वैज्ञानिक व आरोग्य महत्त्व:* ${ev.science}`);
+      if (ev.culture) lines.push(`🌾 *कृषी व सांस्कृतिक महत्त्व:* ${ev.culture}`);
+      if (ev.maharashtra) lines.push(`📍 *महाराष्ट्रातील विशेष परंपरा:* ${ev.maharashtra}`);
       if (ev.lifeIntro) lines.push(`👤 *जीवन परिचय:* ${ev.lifeIntro}`);
       if (ev.discovery) lines.push(`🔬 *महत्त्वाचा शोध:* ${ev.discovery}`);
       if (ev.lifeWork) lines.push(`🌟 *जीवनकार्य व योगदान:* ${ev.lifeWork}`);
@@ -4392,7 +4444,7 @@
             lines.push(`*${cat.label}*`);
             lines.push('');
             list.forEach((ev) => {
-              const icon = (cat.key === 'jayanti') ? '🙏' : (cat.key === 'punyatithi' ? '🪔' : (cat.key === 'history' ? '🏛️' : '🔹'));
+              const icon = (cat.key === 'jayanti') ? '🙏' : ((cat.key === 'punyatithi' || cat.key === 'festival') ? '🪔' : (cat.key === 'history' ? '🏛️' : '🔹'));
               appendEventDetailsToLines(lines, ev, icon);
             });
           });
@@ -4438,7 +4490,7 @@
       if (state.includeAppLinkInMessage !== false) {
         lines.push('');
         lines.push('📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा:*');
-        lines.push('https://531965.github.io/RDSP_Dinvishesh_App/');
+        lines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
       }
 
       const fullText = lines.join('\n');
@@ -4841,6 +4893,76 @@
       } catch (e) {}
       let deferredInstallPrompt = null;
       const installBtn = document.getElementById('btnInstallPwaApp');
+      const promoBanner = document.getElementById('pwaInstallPromoBanner');
+      const promoHint = document.getElementById('pwaInstallPromoHint');
+      const promoNowBtn = document.getElementById('btnPromoInstallNow');
+      const promoDismissBtn = document.getElementById('btnDismissPromoInstall');
+
+      const isStandaloneApp = () => {
+        try {
+          return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        } catch (e) { return false; }
+      };
+
+      const refreshInstallPromoUI = () => {
+        if (!promoBanner) return;
+        if (isStandaloneApp()) {
+          promoBanner.classList.add('hidden');
+          return;
+        }
+        let forceInstallParam = false;
+        try {
+          const sp = new URLSearchParams(window.location.search || '');
+          forceInstallParam = sp.get('install') === '1';
+        } catch (e) {}
+        if (!forceInstallParam && sessionStorage.getItem('rdsp_install_dismissed') === '1') {
+          promoBanner.classList.add('hidden');
+          return;
+        }
+        const ua = navigator.userAgent || '';
+        const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(ua);
+        const isIos = /iPhone|iPad|iPod/i.test(ua);
+        if (promoHint) {
+          if (deferredInstallPrompt) {
+            promoHint.textContent = 'हिरवे बटण दाबताच थेट "Install App" पॉप-अप उघडेल!';
+          } else if (isInAppBrowser) {
+            promoHint.textContent = 'WhatsApp मधून उघडले असल्यास वरच्या ३ टिंबांवर (⋮) क्लिक करून "Open in Chrome" निवडा.';
+          } else if (isIos) {
+            promoHint.textContent = 'खालील Share (⬆️) बटण दाबून "Add to Home Screen" निवडा.';
+          } else {
+            promoHint.textContent = 'बटण दाबा किंवा Chrome मेनू (⋮) → "Install app" / "Add to Home screen" निवडा.';
+          }
+        }
+        promoBanner.classList.remove('hidden');
+      };
+
+      const triggerNativeInstallPrompt = async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try {
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              trackAnalyticsEvent('pwa_install_prompt_accepted', {});
+              if (promoBanner) promoBanner.classList.add('hidden');
+            }
+          } catch (e) {}
+          deferredInstallPrompt = null;
+          if (installBtn) {
+            installBtn.classList.add('hidden');
+            installBtn.classList.remove('inline-flex');
+          }
+          return;
+        }
+        const ua = navigator.userAgent || '';
+        if (/WhatsApp|FBAN|FBAV|Instagram|Line\/|; wv\)/i.test(ua)) {
+          showToast('वरच्या ३ टिंबांवर (⋮) क्लिक करून "Open in Chrome" करा, मग इन्स्टॉल होईल!');
+        } else if (/iPhone|iPad|iPod/i.test(ua)) {
+          showToast('Safari मधील Share (⬆️) बटण दाबून "Add to Home Screen" निवडा!');
+        } else {
+          showToast('Chrome मेनू (⋮) मधून "Install app" किंवा "Add to Home screen" निवडा!');
+        }
+      };
+
       try {
         window.addEventListener('beforeinstallprompt', (e) => {
           e.preventDefault();
@@ -4849,26 +4971,26 @@
             installBtn.classList.remove('hidden');
             installBtn.classList.add('inline-flex');
           }
+          refreshInstallPromoUI();
+        });
+        window.addEventListener('appinstalled', () => {
+          if (promoBanner) promoBanner.classList.add('hidden');
+          if (installBtn) {
+            installBtn.classList.add('hidden');
+            installBtn.classList.remove('inline-flex');
+          }
         });
       } catch (e) {}
-      if (installBtn) {
-        installBtn.addEventListener('click', async () => {
-          if (!deferredInstallPrompt) {
-            showToast('Chrome मेनू (⋮) मधून "Install app" निवडा!');
-            return;
-          }
-          deferredInstallPrompt.prompt();
-          try {
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              trackAnalyticsEvent('pwa_install_prompt_accepted', {});
-            }
-          } catch (e) {}
-          deferredInstallPrompt = null;
-          installBtn.classList.add('hidden');
-          installBtn.classList.remove('inline-flex');
+
+      if (installBtn) installBtn.addEventListener('click', triggerNativeInstallPrompt);
+      if (promoNowBtn) promoNowBtn.addEventListener('click', triggerNativeInstallPrompt);
+      if (promoDismissBtn) {
+        promoDismissBtn.addEventListener('click', () => {
+          try { sessionStorage.setItem('rdsp_install_dismissed', '1'); } catch (e) {}
+          if (promoBanner) promoBanner.classList.add('hidden');
         });
       }
+      refreshInstallPromoUI();
 
       // 5-Tap Secret Creator Unlock on Photo
       const attachFiveTapUnlock = (el, onTrigger) => {
@@ -5609,14 +5731,14 @@
         if (!title) return showToast('कृपया शीर्षक किंवा व्यक्तीचे नाव टाका!');
 
         const catToKey = {
-          'विशेष दिन': 'special', 'ऐतिहासिक घटना': 'history', 'विज्ञान शोध': 'science',
+          'विशेष दिन': 'special', 'सण व उत्सव': 'festival', 'ऐतिहासिक घटना': 'history', 'विज्ञान शोध': 'science',
           'साहित्य व इतिहास': 'literature', 'जयंती': 'jayanti', 'पुण्यतिथी': 'punyatithi',
           'क्रीडाविश्व': 'sports', 'इतर दिनविशेष': 'other'
         };
 
         const newEv = {
           title, desc, lifeWork: bioAwards, tag: cat, catKey: catToKey[cat] || 'other',
-          topic: 'nation', isCustom: true, customPhoto: window._customOccPhotoTemp || ''
+          topic: catToKey[cat] === 'festival' ? 'festival' : 'nation', isCustom: true, customPhoto: window._customOccPhotoTemp || ''
         };
         state.dvEvents.unshift(newEv);
         state.dvBannerIndices = [0, ...state.dvBannerIndices.map(i => i + 1)];
