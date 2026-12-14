@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.053</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.054</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -395,6 +395,13 @@
             </div>
             <select id="bdayFestivalSelect" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-sm font-bold text-stone-800 focus:border-amber-500 focus:outline-none"></select>
             <div id="bdayFestivalPreview" class="rounded-xl border border-amber-200 bg-white/90 p-2 text-[11px] leading-relaxed text-stone-700"></div>
+            <div class="rounded-xl border border-amber-200 bg-white/95 p-2 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] font-extrabold text-amber-950">🖼️ सणाशी संबंधित फोटो निवडा (एकापेक्षा जास्त पर्याय)</span>
+                <button id="btnRefreshFestPhotos" type="button" class="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900 hover:bg-amber-100">🔄 फोटो शोधा</button>
+              </div>
+              <div id="festivalPhotoGallery" class="flex flex-wrap gap-2 items-center text-[11px] text-stone-500">सण निवडल्यावर येथे फोटो दिसतील...</div>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1302,7 +1309,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.053</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.054</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1535,7 +1542,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.053';
+    const APP_VERSION = 'V1.054';
     const DAILY_DINVISHESH_FEED_URL = 'https://drive.google.com/uc?export=download&id=1gVYM1HtGtFNC6snPyEVfO-e599do7vZk';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -2834,6 +2841,7 @@
       customTraits: [],
       bdayWishText: 'आपणास उदंड आयुष्य, उत्तम आरोग्य व सुख-समृद्धी लाभो हीच सदिच्छा!',
       recipientPhotoData: '',
+      recipientPhotoIsAutoFestival: false,
       recipientPhotoOrigData: '',
       recipientPhoto2Data: '',
       recipientPhoto2OrigData: '',
@@ -3589,6 +3597,7 @@
       if (wishEl) wishEl.value = state.bdayWishText;
       syncContextualBannerQuote(true);
       populateFestivalDropdown();
+      fetchFestivalPhotosForSelected(true);
     }
 
     function loadDinvisheshForDate(isoStr, preserveCustom = false) {
@@ -4721,6 +4730,108 @@
       return results;
     }
 
+    const _festivalGalleryCache = {};
+    async function searchFestivalPhotosMulti(fest) {
+      if (!fest) return [];
+      const cacheKey = fest.id;
+      if (_festivalGalleryCache[cacheKey]) return _festivalGalleryCache[cacheKey];
+
+      const results = [];
+      const seen = new Set();
+      const qBase = fest.wikiTitle || fest.name.split('(')[0].trim();
+
+      // 1. Wikipedia exact & search thumbnails
+      const wikiHits = await searchWikipediaPhotos(qBase, fest.wikiTitle || '');
+      wikiHits.forEach(h => {
+        if (h && h.url && !seen.has(h.url)) {
+          seen.add(h.url);
+          results.push({ title: h.title || fest.name, url: h.url });
+        }
+      });
+
+      // 2. Wikimedia Commons multi-image search for richer festival photo choices
+      try {
+        const commonsQ = fest.wikiTitle || qBase;
+        const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(commonsQ)}&gsrlimit=8&prop=imageinfo&iiprop=url|mime&iiurlwidth=480&format=json&origin=*`;
+        const resp = await fetch(cUrl);
+        if (resp.ok) {
+          const data = await resp.json();
+          const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+          for (const p of pages) {
+            const info = p.imageinfo && p.imageinfo[0];
+            const src = info && (info.thumburl || info.url);
+            const mime = (info && info.mime) || '';
+            if (src && mime.startsWith('image/') && !/svg/i.test(mime) && !isBadWikiThumbnail(src) && !seen.has(src)) {
+              seen.add(src);
+              results.push({ title: (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, ''), url: src });
+            }
+            if (results.length >= 8) break;
+          }
+        }
+      } catch (e) {}
+
+      _festivalGalleryCache[cacheKey] = results.slice(0, 8);
+      return _festivalGalleryCache[cacheKey];
+    }
+
+    async function fetchFestivalPhotosForSelected(forceAutoSelect = false) {
+      const gal = document.getElementById('festivalPhotoGallery');
+      const fest = getSelectedFestivalObj();
+      if (!fest) return;
+      if (gal) gal.innerHTML = '<span class="text-[11px] font-bold text-amber-700">⏳ सणाशी संबंधित फोटो शोधत आहे...</span>';
+      const photos = await searchFestivalPhotosMulti(fest);
+      if (!gal) return;
+      gal.innerHTML = '';
+
+      if (!photos.length) {
+        gal.innerHTML = '<span class="text-[11px] text-stone-500">ऑनलाइन फोटो सापडला नाही; तुम्ही खालील "सणाचा फोटो निवडा" बटणावरून स्वतःचा फोटो जोडू शकता.</span>';
+        return;
+      }
+
+      if ((forceAutoSelect || !state.recipientPhotoData || state.recipientPhotoIsAutoFestival) && photos[0]) {
+        state.recipientPhotoData = photos[0].url;
+        state.recipientPhotoOrigData = photos[0].url;
+        state.recipientPhotoIsAutoFestival = true;
+        updateAllPhotoPreviewsUI();
+        saveState();
+        drawBanner();
+      }
+
+      photos.forEach((ph, idx) => {
+        const isSel = state.recipientPhotoData === ph.url;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = ph.title || fest.name;
+        btn.className = `group relative h-14 w-14 overflow-hidden rounded-xl border-2 transition ${isSel ? 'border-amber-600 ring-2 ring-amber-400 scale-105' : 'border-stone-200 hover:border-amber-400'}`;
+        btn.innerHTML = `<img src="${ph.url}" alt="${ph.title || fest.name}" class="h-full w-full object-cover" crossorigin="anonymous" />${isSel ? '<span class="absolute bottom-0 right-0 rounded-tl-md bg-amber-600 px-1 text-[9px] font-bold text-white">✓</span>' : ''}`;
+        btn.addEventListener('click', () => {
+          state.recipientPhotoData = ph.url;
+          state.recipientPhotoOrigData = ph.url;
+          state.recipientPhotoIsAutoFestival = true;
+          fetchFestivalPhotosForSelected(false);
+          updateAllPhotoPreviewsUI();
+          saveState();
+          drawBanner();
+        });
+        gal.appendChild(btn);
+      });
+
+      const noneBtn = document.createElement('button');
+      noneBtn.type = 'button';
+      noneBtn.className = 'rounded-xl border border-stone-300 bg-stone-50 px-2.5 py-2 text-[10px] font-bold text-stone-700 hover:bg-stone-100';
+      noneBtn.textContent = '✕ फोटो नको';
+      noneBtn.addEventListener('click', () => {
+        state.recipientPhotoData = '';
+        state.recipientPhotoOrigData = '';
+        state.recipientPhotoIsAutoFestival = false;
+        fetchFestivalPhotosForSelected(false);
+        updateAllPhotoPreviewsUI();
+        saveState();
+        drawBanner();
+      });
+      gal.appendChild(noneBtn);
+    }
+
     let _autoPhotoFetchRunning = false;
     async function autoFetchEventPhotosForSelected() {
       if (_autoPhotoFetchRunning || state.dvPhotoPreference === 'icon') return;
@@ -4917,6 +5028,39 @@
         const secWithEqGapsH = secEvs.length ? ((secEvs.length + 1) * eqGapEst + sumSecOnlyH) : Math.round(16 * u);
         H = Math.max(Math.round(920 * u), Math.min(Math.round(3800 * u), chromeH + heroNeededH + secWithEqGapsH));
         autoMeasured = { heroNeededH, secCardHeights, secGap, heroTitleSz, heroBodySz, heroTitleLH, heroBodyLH, secTitleSz, secBodySz, secTitleLH, secBodyLH };
+      } else if (isAutoSize && state.mode === 'birthday') {
+        u = W / 1080;
+        const innerWEst = W - Math.round(96 * u);
+        const tPct = state.titleSizePct / 100;
+        const bPct = state.bodySizePct / 100;
+        const nameLH = Math.round(54 * u * tPct);
+        const wishLH = Math.round(40 * u * bPct);
+        const personName = state.bdayName || (state.bdayOccasion === 'festival' ? getSelectedFestivalObj().name : 'आदरणीय मान्यवर');
+        ctx.font = buildCanvasFontString('title', 44, u);
+        const nLines = wrapCanvasLines(ctx, personName, innerWEst - Math.round(72 * u), 2);
+        ctx.font = buildCanvasFontString('body', 28, u);
+        const wLines = wrapCanvasLines(ctx, state.bdayWishText, innerWEst - Math.round(80 * u), 6);
+        const roleH = state.bdayRole ? Math.round(42 * u) : 0;
+        const textNeededH = nLines.length * nameLH + roleH + Math.round(54 * u) + wLines.length * wishLH;
+        const hasPhoto = Boolean(state.recipientPhotoData || state.recipientPhoto2Data);
+        const isFest = state.bdayOccasion === 'festival';
+        const photoEstH = hasPhoto
+          ? (isFest
+              ? (wLines.length <= 3 ? Math.round(440 * u) : Math.round(300 * u))
+              : Math.round(Math.max(220, (state.recipientPhotoSize || 185) * 1.25) * u))
+          : Math.round(48 * u);
+        const chromeH = Math.round(470 * u);
+        H = Math.max(Math.round(840 * u), Math.min(Math.round(1650 * u), chromeH + photoEstH + textNeededH));
+      } else if (isAutoSize && state.mode === 'suvichar') {
+        u = W / 1080;
+        const innerWEst = W - Math.round(96 * u);
+        const sPct = state.suvicharSizePct / 100;
+        const sLineH = Math.round(54 * u * sPct);
+        ctx.font = buildCanvasFontString('suvichar', 42, u);
+        const sLines = wrapCanvasLines(ctx, state.suvicharText, innerWEst - Math.round(96 * u), 7);
+        const sandeshH = (state.suvicharSandesh || '').trim() ? Math.round(96 * u) : 0;
+        const chromeH = Math.round(520 * u);
+        H = Math.max(Math.round(840 * u), Math.min(Math.round(1450 * u), chromeH + sLines.length * sLineH + sandeshH));
       }
 
       if (canvas.width !== W) canvas.width = W;
@@ -5322,14 +5466,23 @@
             photoBottomY = py + pairSize / 2 + Math.round(36 * u);
           } else {
             const activeImg = img1 || img2;
-            const dSize = Math.min(pSize * 1.25, bodyAvailH * 0.38);
+            const isFest = state.bdayOccasion === 'festival';
+            let dSize = Math.min(pSize * 1.25, bodyAvailH * 0.38);
+            if (isFest) {
+              const wishLen = (state.bdayWishText || '').length;
+              const targetFestSize = wishLen < 120 ? Math.max(pSize * 1.85, Math.round(380 * u)) : Math.max(pSize * 1.4, Math.round(270 * u));
+              dSize = Math.min(targetFestSize, Math.round(440 * u), bodyAvailH * 0.50);
+              if (state.recipientPhotoPos === 'center' && state.recipientCustomY === null) {
+                py = bodyTopY + dSize / 2 + Math.round(28 * u);
+              }
+            }
             drawFramedImageOrGraphic(ctx, activeImg, '', state.recipientPhotoShape, px, py, dSize, pal.accent);
             _activeHeroDragRect = { cx: px, cy: py, r: dSize / 2 };
-            photoBottomY = py + dSize / 2 + Math.round(38 * u);
+            photoBottomY = py + dSize / 2 + Math.round(28 * u);
           }
         } else {
           _activeHeroDragRect = null;
-          photoBottomY = bodyTopY + Math.round(bodyAvailH * 0.18);
+          photoBottomY = bodyTopY + Math.round(state.bdayOccasion === 'festival' ? 48 * u : bodyAvailH * 0.14);
         }
 
         const tPct = state.titleSizePct / 100;
@@ -5822,6 +5975,7 @@
       renderSuvicharOptions();
       document.getElementById('bdayOccasion').value = state.bdayOccasion;
       populateFestivalDropdown();
+      if (state.bdayOccasion === 'festival') fetchFestivalPhotosForSelected(false);
       document.getElementById('bdayName').value = state.bdayName;
       document.getElementById('bdayRole').value = state.bdayRole;
       document.getElementById('bdayWishText').value = state.bdayWishText;
@@ -6437,12 +6591,31 @@
         drawBanner();
         generateWhatsAppMessage();
       });
+      const btnRefFestPh = document.getElementById('btnRefreshFestPhotos');
+      if (btnRefFestPh) {
+        btnRefFestPh.addEventListener('click', () => {
+          const f = getSelectedFestivalObj();
+          if (f) delete _festivalGalleryCache[f.id];
+          fetchFestivalPhotosForSelected(true);
+        });
+      }
       document.getElementById('bdayOccasion').addEventListener('change', (e) => {
         state.bdayOccasion = e.target.value;
         state.selectedTraits = [];
         if (state.bdayOccasion === 'festival') {
           applySelectedFestivalToForm(state.bdayFestivalId || MAHARASHTRA_FESTIVALS_DB[0].id);
         } else {
+          const allFestNames = MAHARASHTRA_FESTIVALS_DB.map(f => f.name);
+          if (state.bdayName && allFestNames.includes(state.bdayName.trim())) {
+            state.bdayName = '';
+            const nameEl = document.getElementById('bdayName');
+            if (nameEl) nameEl.value = '';
+          }
+          if (state.recipientPhotoIsAutoFestival) {
+            state.recipientPhotoData = '';
+            state.recipientPhotoOrigData = '';
+            state.recipientPhotoIsAutoFestival = false;
+          }
           populateFestivalDropdown();
           syncContextualBannerQuote(true);
           const defaultWishes = {
