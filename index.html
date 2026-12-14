@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.055</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.057</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -167,6 +167,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <label for="postDateInput" class="text-xs font-bold text-stone-600">📅 दिनांक:</label>
             <input id="postDateInput" type="date" class="rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1 text-xs font-bold text-stone-800 focus:border-amber-500 focus:outline-none" />
+            <span id="postDateMarathiBadge" class="rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] font-extrabold text-amber-900"></span>
           </div>
         </div>
 
@@ -397,8 +398,11 @@
             <div id="bdayFestivalPreview" class="rounded-xl border border-amber-200 bg-white/90 p-2 text-[11px] leading-relaxed text-stone-700"></div>
             <div class="rounded-xl border border-amber-200 bg-white/95 p-2 space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span class="text-[11px] font-extrabold text-amber-950">🖼️ सणाशी संबंधित १ ते ४ फोटो निवडा (क्लिक करून निवडा / काढा)</span>
-                <button id="btnRefreshFestPhotos" type="button" class="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900 hover:bg-amber-100">🔄 फोटो शोधा</button>
+                <span class="text-[11px] font-extrabold text-amber-950">🖼️ सणाशी संबंधित १ ते ८ फोटो निवडा (क्लिक करून निवडा / काढा)</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="btnFestFullPhotoQuick" type="button" class="rounded-md border border-orange-300 bg-orange-50 px-2 py-0.5 text-[10px] font-extrabold text-orange-950 hover:bg-orange-100" title="फोटो पूर्ण बॅनरवर मोठा करा">🖼️ पूर्ण साईझ</button>
+                  <button id="btnRefreshFestPhotos" type="button" class="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-900 hover:bg-amber-100">🔄 फोटो शोधा</button>
+                </div>
               </div>
               <div id="festivalPhotoGallery" class="flex flex-wrap gap-2 items-center text-[11px] text-stone-500">सण निवडल्यावर येथे फोटो दिसतील...</div>
             </div>
@@ -698,11 +702,11 @@
             <div>
               <label for="typoFontSizePct" class="mb-1 block text-[11px] font-extrabold text-stone-700">📏 फॉन्ट साईझ % (Size %):</label>
               <select id="typoFontSizePct" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-xs font-extrabold text-stone-900">
-                <option value="75">75% (लहान)</option>
-                <option value="85">85%</option>
+                <option value="75">७५% (लहान)</option>
+                <option value="85">८५%</option>
                 <option value="90">90%</option>
-                <option value="95">95%</option>
-                <option value="100" selected>100% (मानक)</option>
+                <option value="95">९५%</option>
+                <option value="100" selected>१००% (मानक)</option>
                 <option value="105">105%</option>
                 <option value="110">110% (मोठा)</option>
                 <option value="115">115%</option>
@@ -778,7 +782,10 @@
       <div id="bannerBottomQuickWindow" class="mx-auto mt-3 max-w-4xl rounded-2xl border border-amber-300 bg-white p-3 shadow-sm sm:p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-1.5">
           <h3 class="text-xs font-extrabold text-amber-950 sm:text-sm">🎛️ मुख्य दिनविशेष फॉन्ट साईझ, फोटो व उभी मांडणी (Vertical Alignment)</h3>
-          <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">बॅनरवर थेट बदल</span>
+          <div class="flex items-center gap-1.5">
+            <button id="btnQuickFullPhotoSize" type="button" class="rounded-full border border-orange-300 bg-orange-50 px-2.5 py-0.5 text-[10px] font-extrabold text-orange-950 hover:bg-orange-100 transition" title="बॅनरवरील फोटो पूर्ण साईझवर मोठा करा">🖼️ फोटो पूर्ण साईझ</button>
+            <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">बॅनरवर थेट बदल</span>
+          </div>
         </div>
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
           <div>
@@ -804,27 +811,27 @@
           <div>
             <label for="heroTitleSizeQuickSelect" class="mb-0.5 block text-[10px] font-extrabold text-amber-950">🏷️ मुख्य दिनविशेष शीर्षक साईझ (%):</label>
             <select id="heroTitleSizeQuickSelect" class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[11px] font-bold text-stone-800">
-              <option value="75">75% (लहान)</option>
-              <option value="85">85%</option>
-              <option value="95">95%</option>
-              <option value="100" selected>100% (मानक)</option>
-              <option value="110">110%</option>
-              <option value="120">120% (मोठे)</option>
-              <option value="135">135%</option>
-              <option value="150">150% (खूप मोठे)</option>
+              <option value="75">७५% (लहान)</option>
+              <option value="85">८५%</option>
+              <option value="95">९५%</option>
+              <option value="100" selected>१००% (मानक)</option>
+              <option value="110">११०%</option>
+              <option value="120">१२०% (मोठे)</option>
+              <option value="135">१३५%</option>
+              <option value="150">१५०% (खूप मोठे)</option>
             </select>
           </div>
           <div>
             <label for="heroBodySizeQuickSelect" class="mb-0.5 block text-[10px] font-extrabold text-amber-950">📝 मुख्य दिनविशेष माहिती साईझ (%):</label>
             <select id="heroBodySizeQuickSelect" class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[11px] font-bold text-stone-800">
-              <option value="75">75% (लहान)</option>
-              <option value="85">85%</option>
-              <option value="95">95%</option>
-              <option value="100" selected>100% (मानक)</option>
-              <option value="110">110%</option>
-              <option value="120">120% (मोठे)</option>
-              <option value="135">135%</option>
-              <option value="150">150% (खूप मोठे)</option>
+              <option value="75">७५% (लहान)</option>
+              <option value="85">८५%</option>
+              <option value="95">९५%</option>
+              <option value="100" selected>१००% (मानक)</option>
+              <option value="110">११०%</option>
+              <option value="120">१२०% (मोठे)</option>
+              <option value="135">१३५%</option>
+              <option value="150">१५०% (खूप मोठे)</option>
             </select>
           </div>
         </div>
@@ -832,7 +839,7 @@
           <div>
             <div class="flex items-center justify-between mb-0.5">
               <label for="bannerBottomHeroSizeSlider" class="text-[10px] font-extrabold text-amber-950">🖼️ मुख्य फोटो साईझ:</label>
-              <span id="bannerBottomHeroSizeVal" class="text-[10px] font-extrabold text-orange-700">150 px</span>
+              <span id="bannerBottomHeroSizeVal" class="text-[10px] font-extrabold text-orange-700">१५० px</span>
             </div>
             <input id="bannerBottomHeroSizeSlider" type="range" min="90" max="320" value="150" class="w-full accent-orange-600" />
           </div>
@@ -1310,7 +1317,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.055</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.057</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1543,7 +1550,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.055';
+    const APP_VERSION = 'V1.057';
     const DAILY_DINVISHESH_FEED_URL = 'https://drive.google.com/uc?export=download&id=1gVYM1HtGtFNC6snPyEVfO-e599do7vZk';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -2996,9 +3003,11 @@
       const monthName = MARATHI_MONTHS[d.getMonth()];
       const yearNum = d.getFullYear();
       const weekDay = MARATHI_DAYS[d.getDay()];
+      const mDay = toMarathiDigits(dayNum);
+      const mYear = toMarathiDigits(yearNum);
       return {
-        full: `${dayNum} ${monthName} ${yearNum} • ${weekDay}`,
-        short: `${dayNum} ${monthName} ${yearNum}`,
+        full: `${mDay} ${monthName} ${mYear} • ${weekDay}`,
+        short: `${mDay} ${monthName} ${mYear}`,
         monthName,
         weekDay,
         dayOfWeek: d.getDay(),
@@ -4794,7 +4803,7 @@
         btn.type = 'button';
         btn.title = ph.title || (fest ? fest.name : '');
         btn.className = `group relative h-14 w-14 overflow-hidden rounded-xl border-2 transition ${isSel ? 'border-amber-600 ring-2 ring-amber-400 scale-105' : 'border-stone-200 hover:border-amber-400'}`;
-        const badgeText = selIdx !== -1 ? `${selIdx + 1}` : '✓';
+        const badgeText = selIdx !== -1 ? toMarathiDigits(selIdx + 1) : '✓';
         btn.innerHTML = `<img src="${ph.url}" alt="${ph.title || ''}" class="h-full w-full object-cover" crossorigin="anonymous" />${isSel ? `<span class="absolute bottom-0 right-0 rounded-tl-md bg-amber-600 px-1.5 text-[9px] font-extrabold text-white">${badgeText}</span>` : ''}`;
         btn.addEventListener('click', () => {
           if (!Array.isArray(state.festivalSelectedPhotos)) state.festivalSelectedPhotos = [];
@@ -4802,7 +4811,7 @@
           if (existingIdx !== -1) {
             state.festivalSelectedPhotos.splice(existingIdx, 1);
           } else {
-            if (state.festivalSelectedPhotos.length >= 4) {
+            if (state.festivalSelectedPhotos.length >= 8) {
               state.festivalSelectedPhotos.shift();
             }
             state.festivalSelectedPhotos.push(ph.url);
@@ -5027,9 +5036,9 @@
         let heroNeededH = Math.round(230 * u);
         if (mainEv) {
           ctx.font = buildCanvasFontString('title', heroTitleSz, u);
-          const htLines = wrapCanvasLines(ctx, mainEv.title, Math.max(260, heroTextW), 4);
+          const htLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), Math.max(260, heroTextW), 4);
           ctx.font = buildCanvasFontString('body', heroBodySz, u);
-          const hbLines = wrapCanvasLines(ctx, mainEv.desc, Math.max(260, heroTextW), 6);
+          const hbLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.desc), Math.max(260, heroTextW), 6);
           const txtH = htLines.length * heroTitleLH + Math.round(14 * u) + hbLines.length * heroBodyLH + Math.round(68 * u);
           const gfxH = showGraphic ? (pSizeEst + Math.round(52 * u)) : 0;
           heroNeededH = Math.max(Math.round(200 * u), txtH, gfxH);
@@ -5047,9 +5056,9 @@
           const hasThumb = Boolean(sev.customPhoto || sev.topic);
           const sTextW = hasThumb ? (innerWEst - thumbSize - Math.round(58 * u)) : (innerWEst - Math.round(48 * u));
           ctx.font = buildCanvasFontString('title', 29, u);
-          const stL = wrapCanvasLines(ctx, sev.title, Math.max(240, sTextW), 2);
+          const stL = wrapCanvasLines(ctx, toMarathiDigits(sev.title), Math.max(240, sTextW), 2);
           ctx.font = buildCanvasFontString('body', 25, u);
-          const sbL = wrapCanvasLines(ctx, sev.desc, Math.max(240, sTextW), 4);
+          const sbL = wrapCanvasLines(ctx, toMarathiDigits(sev.desc), Math.max(240, sTextW), 4);
           const contentH = Math.round(30 * u) + stL.length * secTitleLH + Math.round(8 * u) + sbL.length * secBodyLH + Math.round(22 * u);
           return Math.max(Math.round(134 * u), contentH);
         });
@@ -5072,21 +5081,23 @@
         const festUrls = isFest && Array.isArray(state.festivalSelectedPhotos) && state.festivalSelectedPhotos.length
           ? state.festivalSelectedPhotos
           : (state.recipientPhotoData ? [state.recipientPhotoData] : []);
-        const isSideLayout = (festUrls.length <= 1 && !state.recipientPhoto2Data) && ['left', 'right', 'top-left', 'top-right'].includes(state.recipientPhotoPos) && Boolean(festUrls[0] || state.recipientPhotoData);
+        const hasCustomDrag = state.recipientCustomX !== null && state.recipientCustomY !== null;
+        const dragSideEst = hasCustomDrag && (state.recipientCustomX < 450 || state.recipientCustomX > 630);
+        const isSideLayout = (festUrls.length <= 1 && !state.recipientPhoto2Data) && (dragSideEst || (!hasCustomDrag && ['left', 'right', 'top-left', 'top-right'].includes(state.recipientPhotoPos))) && Boolean(festUrls[0] || state.recipientPhotoData);
         const rawPSize = Math.round((state.recipientPhotoSize || 185) * u);
         const sideColW = isSideLayout ? Math.min(Math.round(430 * u), Math.max(Math.round(220 * u), rawPSize)) : 0;
         const textBoxWEst = isSideLayout ? (innerWEst - sideColW - Math.round(84 * u)) : (innerWEst - Math.round(76 * u));
 
         ctx.font = buildCanvasFontString('title', 44, u);
-        const nLines = wrapCanvasLines(ctx, personName, Math.max(240, textBoxWEst), 2);
+        const nLines = wrapCanvasLines(ctx, toMarathiDigits(personName), Math.max(240, textBoxWEst), 2);
         ctx.font = buildCanvasFontString('body', 28, u);
-        const wLines = wrapCanvasLines(ctx, state.bdayWishText, Math.max(240, textBoxWEst), 6);
+        const wLines = wrapCanvasLines(ctx, toMarathiDigits(state.bdayWishText), Math.max(240, textBoxWEst), 6);
         const roleH = state.bdayRole ? Math.round(42 * u) : 0;
         const textNeededH = nLines.length * nameLH + roleH + Math.round(56 * u) + wLines.length * wishLH;
 
         let photoEstH = Math.round(48 * u);
         if (festUrls.length > 1) {
-          photoEstH = festUrls.length === 4 ? Math.round(520 * u) : Math.round(330 * u);
+          photoEstH = festUrls.length >= 4 ? Math.round(520 * u) : Math.round(330 * u);
         } else if (festUrls.length === 1 || state.recipientPhotoData || state.recipientPhoto2Data) {
           if (isFest) {
             const maxCenterW = innerWEst - Math.round(48 * u);
@@ -5319,7 +5330,7 @@
 
           ctx.fillStyle = '#b45309';
           ctx.font = buildCanvasFontString('title', tFontSz, u);
-          const afterTitleY = drawStyledAlignedText(ctx, mainEv.title, textX, startY, textW, tLineH, {
+          const afterTitleY = drawStyledAlignedText(ctx, toMarathiDigits(mainEv.title), textX, startY, textW, tLineH, {
             align: state.titleAlign,
             maxLines: autoMeasured ? 4 : 3,
             underline: state.titleUnderline
@@ -5327,7 +5338,7 @@
 
           ctx.fillStyle = pal.text;
           ctx.font = buildCanvasFontString('body', bFontSz, u);
-          drawStyledAlignedText(ctx, mainEv.desc, textX, afterTitleY + titleBodyGap, textW, bLineH, {
+          drawStyledAlignedText(ctx, toMarathiDigits(mainEv.desc), textX, afterTitleY + titleBodyGap, textW, bLineH, {
             align: state.bodyAlign,
             maxLines: autoMeasured ? 6 : 4,
             underline: state.bodyUnderline
@@ -5404,7 +5415,7 @@
 
             ctx.fillStyle = '#7c2d12';
             ctx.font = buildCanvasFontString('title', secTitleSz, u);
-            const nextY = drawStyledAlignedText(ctx, sev.title, innerX + Math.round(22 * u), cardStartY, sTextW, secTitleLH, {
+            const nextY = drawStyledAlignedText(ctx, toMarathiDigits(sev.title), innerX + Math.round(22 * u), cardStartY, sTextW, secTitleLH, {
               align: state.titleAlign,
               maxLines: sTitleMaxLines,
               underline: state.titleUnderline
@@ -5412,7 +5423,7 @@
 
             ctx.fillStyle = '#292524';
             ctx.font = buildCanvasFontString('body', secBodySz, u);
-            drawStyledAlignedText(ctx, sev.desc, innerX + Math.round(22 * u), nextY + cardTitleDescGap, sTextW, secBodyLH, {
+            drawStyledAlignedText(ctx, toMarathiDigits(sev.desc), innerX + Math.round(22 * u), nextY + cardTitleDescGap, sTextW, secBodyLH, {
               align: state.bodyAlign,
               maxLines: secMaxLines,
               underline: state.bodyUnderline
@@ -5502,43 +5513,44 @@
         let textColW = innerW - Math.round(72 * u);
         let isSideBySide = false;
 
+        let bdayMaxBottomY = bodyBottomY - Math.round(24 * u);
         if (isFest && festImgs.length > 1) {
-          // Multi-photo festival collage (2, 3, or 4 photos)
-          _activeHeroDragRect = null;
-          const cnt = festImgs.length;
-          const gap = Math.round(18 * u);
-          const padX = Math.round(34 * u);
+          // Multi-photo festival collage (2 to 8 photos) + draggable
+          const cnt = Math.min(8, festImgs.length);
+          const gap = Math.round(16 * u);
+          const padX = Math.round(32 * u);
           const availW = innerW - padX * 2;
-          if (cnt === 2) {
-            const cellSz = Math.min(Math.floor((availW - gap) / 2), Math.round(340 * u), Math.round(bodyAvailH * 0.44));
-            const totalW = cellSz * 2 + gap;
-            const startX = innerX + Math.round((innerW - totalW) / 2);
-            const cy = bodyTopY + cellSz / 2 + Math.round(28 * u);
-            drawFramedImageOrGraphic(ctx, festImgs[0], '', state.recipientPhotoShape, startX + cellSz / 2, cy, cellSz, pal.accent);
-            drawFramedImageOrGraphic(ctx, festImgs[1], '', state.recipientPhotoShape, startX + cellSz + gap + cellSz / 2, cy, cellSz, pal.accent);
-            photoBottomY = cy + cellSz / 2 + Math.round(28 * u);
-          } else if (cnt === 3) {
-            const cellSz = Math.min(Math.floor((availW - gap * 2) / 3), Math.round(260 * u), Math.round(bodyAvailH * 0.40));
-            const totalW = cellSz * 3 + gap * 2;
-            const startX = innerX + Math.round((innerW - totalW) / 2);
-            const cy = bodyTopY + cellSz / 2 + Math.round(28 * u);
-            festImgs.slice(0, 3).forEach((im, idx) => {
-              drawFramedImageOrGraphic(ctx, im, '', state.recipientPhotoShape, startX + idx * (cellSz + gap) + cellSz / 2, cy, cellSz, pal.accent);
-            });
-            photoBottomY = cy + cellSz / 2 + Math.round(28 * u);
+          const cols = cnt === 2 ? 2 : (cnt === 3 ? 3 : (cnt === 4 ? 2 : (cnt <= 6 ? 3 : 4)));
+          const rows = Math.ceil(cnt / cols);
+          const maxCellByH = rows === 1 ? Math.round(bodyAvailH * 0.44) : Math.round(bodyAvailH * 0.25);
+          const maxCellCap = cols >= 4 ? Math.round(210 * u) : (cols === 3 ? Math.round(255 * u) : Math.round(340 * u));
+          const cellSz = Math.min(Math.floor((availW - gap * (cols - 1)) / cols), maxCellCap, maxCellByH);
+          const totalW = cellSz * cols + gap * (cols - 1);
+          const totalH = cellSz * rows + gap * (rows - 1);
+          const defaultCx = W / 2;
+          const defaultCy = bodyTopY + totalH / 2 + Math.round(24 * u);
+          const groupCx = (state.recipientCustomX !== null && state.recipientCustomY !== null)
+            ? Math.max(innerX + totalW / 2 + Math.round(16 * u), Math.min(innerX + innerW - totalW / 2 - Math.round(16 * u), state.recipientCustomX * (W / 1080)))
+            : defaultCx;
+          const groupCy = (state.recipientCustomX !== null && state.recipientCustomY !== null)
+            ? Math.max(bodyTopY + totalH / 2 + Math.round(16 * u), Math.min(bodyBottomY - totalH / 2 - Math.round(16 * u), state.recipientCustomY * (H / 1350)))
+            : defaultCy;
+          const startX = groupCx - totalW / 2;
+          const topY0 = groupCy - totalH / 2 + cellSz / 2;
+
+          festImgs.slice(0, cnt).forEach((im, idx) => {
+            const col = idx % cols;
+            const row = Math.floor(idx / cols);
+            const cx = startX + col * (cellSz + gap) + cellSz / 2;
+            const cy = topY0 + row * (cellSz + gap);
+            drawFramedImageOrGraphic(ctx, im, '', state.recipientPhotoShape, cx, cy, cellSz, pal.accent);
+          });
+          _activeHeroDragRect = { cx: groupCx, cy: groupCy, r: Math.max(totalW, totalH) * 0.48 };
+          if (groupCy > bodyTopY + bodyAvailH * 0.54) {
+            photoBottomY = bodyTopY + Math.round(20 * u);
+            bdayMaxBottomY = Math.max(photoBottomY + Math.round(140 * u), groupCy - totalH / 2 - Math.round(18 * u));
           } else {
-            const cellSz = Math.min(Math.floor((availW - gap) / 2), Math.round(250 * u), Math.round(bodyAvailH * 0.25));
-            const totalW = cellSz * 2 + gap;
-            const startX = innerX + Math.round((innerW - totalW) / 2);
-            const topY0 = bodyTopY + cellSz / 2 + Math.round(24 * u);
-            festImgs.slice(0, 4).forEach((im, idx) => {
-              const col = idx % 2;
-              const row = Math.floor(idx / 2);
-              const cx = startX + col * (cellSz + gap) + cellSz / 2;
-              const cy = topY0 + row * (cellSz + gap);
-              drawFramedImageOrGraphic(ctx, im, '', state.recipientPhotoShape, cx, cy, cellSz, pal.accent);
-            });
-            photoBottomY = topY0 + cellSz + gap + cellSz / 2 + Math.round(24 * u);
+            photoBottomY = groupCy + totalH / 2 + Math.round(24 * u);
           }
         } else if (img1 || img2) {
           let px = W / 2;
@@ -5548,10 +5560,19 @@
 
           if (isAnniv && img1 && img2) {
             const pairSize = Math.min(pSize, Math.round(220 * u));
+            if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
+              px = Math.max(innerX + pairSize + Math.round(20 * u), Math.min(innerX + innerW - pairSize - Math.round(20 * u), state.recipientCustomX * (W / 1080)));
+              py = Math.max(bodyTopY + pairSize / 2 + Math.round(20 * u), Math.min(bodyBottomY - pairSize / 2 - Math.round(20 * u), state.recipientCustomY * (H / 1350)));
+            }
             drawFramedImageOrGraphic(ctx, img1, '', state.recipientPhotoShape, px - pairSize * 0.56, py, pairSize, pal.accent);
             drawFramedImageOrGraphic(ctx, img2, '', state.recipientPhotoShape, px + pairSize * 0.56, py, pairSize, '#db2777');
             _activeHeroDragRect = { cx: px, cy: py, r: pairSize };
-            photoBottomY = py + pairSize / 2 + Math.round(36 * u);
+            if (py > bodyTopY + bodyAvailH * 0.54) {
+              photoBottomY = bodyTopY + Math.round(20 * u);
+              bdayMaxBottomY = Math.max(photoBottomY + Math.round(140 * u), py - pairSize / 2 - Math.round(18 * u));
+            } else {
+              photoBottomY = py + pairSize / 2 + Math.round(36 * u);
+            }
           } else {
             const activeImg = img1 || img2;
             const maxCenterW = innerW - Math.round(48 * u);
@@ -5559,7 +5580,32 @@
               ? Math.min(maxCenterW, Math.max(pSize * 1.45, Math.round(360 * u)), Math.round(bodyAvailH * 0.56))
               : Math.min(maxCenterW, Math.max(pSize * 1.15, Math.round(200 * u)), Math.round(bodyAvailH * 0.54));
 
-            if (canSide) {
+            if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
+              px = Math.max(innerX + Math.round(36 * u) + dSize / 2, Math.min(innerX + innerW - Math.round(36 * u) - dSize / 2, state.recipientCustomX * (W / 1080)));
+              py = Math.max(bodyTopY + Math.round(24 * u) + dSize / 2, Math.min(bodyBottomY - Math.round(24 * u) - dSize / 2, state.recipientCustomY * (H / 1350)));
+              const sidePad = Math.round(32 * u);
+              const colGap = Math.round(26 * u);
+              const photoLeft = px - dSize / 2;
+              const photoRight = px + dSize / 2;
+              const photoTop = py - dSize / 2;
+              const photoBottom = py + dSize / 2;
+              if (dSize < innerW * 0.62 && px < W * 0.43 && (innerX + innerW - sidePad - (photoRight + colGap)) >= Math.round(250 * u)) {
+                isSideBySide = true;
+                textColX = photoRight + colGap;
+                textColW = (innerX + innerW - sidePad) - textColX;
+                photoBottomY = bodyTopY + Math.round(28 * u);
+              } else if (dSize < innerW * 0.62 && px > W * 0.57 && ((photoLeft - colGap) - (innerX + sidePad)) >= Math.round(250 * u)) {
+                isSideBySide = true;
+                textColX = innerX + sidePad;
+                textColW = (photoLeft - colGap) - textColX;
+                photoBottomY = bodyTopY + Math.round(28 * u);
+              } else if (py > bodyTopY + bodyAvailH * 0.52 && (photoTop - (bodyTopY + Math.round(30 * u))) >= Math.round(160 * u)) {
+                photoBottomY = bodyTopY + Math.round(20 * u);
+                bdayMaxBottomY = photoTop - Math.round(18 * u);
+              } else {
+                photoBottomY = photoBottom + Math.round(24 * u);
+              }
+            } else if (canSide) {
               isSideBySide = true;
               dSize = Math.min(dSize, Math.round(410 * u), Math.round(innerW * 0.44), Math.round(bodyAvailH * 0.68));
               const sidePad = Math.round(34 * u);
@@ -5577,10 +5623,6 @@
                 ? (bodyTopY + dSize / 2 + Math.round(32 * u))
                 : (bodyTopY + Math.round(bodyAvailH / 2));
               photoBottomY = bodyTopY + Math.round(28 * u);
-            } else if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
-              px = state.recipientCustomX * (W / 1080);
-              py = state.recipientCustomY * (H / 1350);
-              photoBottomY = py + dSize / 2 + Math.round(28 * u);
             } else {
               py = bodyTopY + dSize / 2 + Math.round(26 * u);
               photoBottomY = py + dSize / 2 + Math.round(28 * u);
@@ -5595,17 +5637,19 @@
 
         const tPct = state.titleSizePct / 100;
         const bPct = state.bodySizePct / 100;
-        const personName = state.bdayName || (isFest ? getSelectedFestivalObj().name : 'आदरणीय मान्यवर');
+        const personName = toMarathiDigits(state.bdayName || (isFest ? getSelectedFestivalObj().name : 'आदरणीय मान्यवर'));
+        const wishTextMarathi = toMarathiDigits(state.bdayWishText);
+        const roleMarathi = toMarathiDigits(state.bdayRole || '');
         const nameLH = Math.round(54 * u * tPct);
         const wishLH = Math.round(40 * u * bPct);
         ctx.font = buildCanvasFontString('title', 44, u);
         const nLines = wrapCanvasLines(ctx, personName, Math.max(200, textColW), 2);
         ctx.font = buildCanvasFontString('body', 28, u);
-        const wLines = wrapCanvasLines(ctx, state.bdayWishText, Math.max(200, textColW), 6);
-        const roleH = state.bdayRole ? Math.round(40 * u) : 0;
+        const wLines = wrapCanvasLines(ctx, wishTextMarathi, Math.max(200, textColW), 6);
+        const roleH = roleMarathi ? Math.round(40 * u) : 0;
         const totalBdayTextH = nLines.length * nameLH + roleH + Math.round(24 * u) + wLines.length * wishLH;
         const bdayTopBase = isSideBySide ? (bodyTopY + Math.round(36 * u)) : (photoBottomY + Math.round(12 * u));
-        const bdayAvailH = Math.max(totalBdayTextH, (bodyBottomY - Math.round(24 * u)) - bdayTopBase);
+        const bdayAvailH = Math.max(totalBdayTextH, bdayMaxBottomY - bdayTopBase);
         const bVAlign = isSideBySide ? 'middle' : getSectionVerticalAlign('birthday');
         let bNameStartY = bdayTopBase;
         let bWishGap = state.bdayRole ? Math.round(52 * u) : Math.round(42 * u);
@@ -5626,10 +5670,10 @@
         });
 
         let wishStartY = afterNameY + bWishGap;
-        if (state.bdayRole) {
+        if (roleMarathi) {
           ctx.fillStyle = '#b45309';
           ctx.font = `700 ${Math.round(27 * u)}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
-          drawStyledAlignedText(ctx, `(${state.bdayRole})`, textColX, afterNameY + Math.round(6 * u), textColW, Math.round(34 * u), {
+          drawStyledAlignedText(ctx, `(${roleMarathi})`, textColX, afterNameY + Math.round(6 * u), textColW, Math.round(34 * u), {
             align: state.titleAlign,
             maxLines: 1
           });
@@ -5637,7 +5681,7 @@
 
         ctx.fillStyle = pal.text;
         ctx.font = buildCanvasFontString('body', 28, u);
-        drawStyledAlignedText(ctx, state.bdayWishText, textColX, wishStartY, textColW, wishLH, {
+        drawStyledAlignedText(ctx, wishTextMarathi, textColX, wishStartY, textColW, wishLH, {
           align: state.bodyAlign,
           maxLines: 6,
           underline: state.bodyUnderline
@@ -6068,12 +6112,14 @@
 
     function initApp() {
       document.getElementById('postDateInput').value = state.dateISO;
+      const _pdb = document.getElementById('postDateMarathiBadge');
+      if (_pdb) _pdb.textContent = formatMarathiDate(state.dateISO).full;
       document.getElementById('dvHeroGraphicSelect').value = state.dvHeroGraphic;
       const dpp = document.getElementById('dvPhotoPreferenceSelect'); if (dpp) dpp.value = state.dvPhotoPreference || 'person';
       document.getElementById('dvHeroShapeSelect').value = state.dvHeroShape;
       document.getElementById('dvHeroPosSelect').value = state.dvHeroPos;
       document.getElementById('dvHeroSizeSlider').value = state.dvHeroSize;
-      document.getElementById('dvHeroSizeVal').textContent = `${state.dvHeroSize}px`;
+      document.getElementById('dvHeroSizeVal').textContent = `${toMarathiDigits(state.dvHeroSize)} px`;
       document.getElementById('suvicharHeadlineInput').value = state.suvicharHeadline;
       document.getElementById('suvicharTextInput').value = state.suvicharText;
       const sCatEl = document.getElementById('suvicharCategorySelect');
@@ -6106,7 +6152,7 @@
       const bhs = document.getElementById('bannerBottomHeroSizeSlider');
       if (bhs) bhs.value = String(state.dvHeroSize || 150);
       const bhsv = document.getElementById('bannerBottomHeroSizeVal');
-      if (bhsv) bhsv.textContent = `${state.dvHeroSize || 150} px`;
+      if (bhsv) bhsv.textContent = `${toMarathiDigits(state.dvHeroSize || 150)} px`;
       const bhp = document.getElementById('bannerBottomHeroPosSelect');
       if (bhp) bhp.value = state.dvHeroPos || 'right';
       const bhsh = document.getElementById('bannerBottomHeroShapeSelect');
@@ -6548,6 +6594,8 @@
 
       // Date Change
       document.getElementById('postDateInput').addEventListener('change', (e) => {
+        const _pdb = document.getElementById('postDateMarathiBadge');
+        if (_pdb && e.target.value) _pdb.textContent = formatMarathiDate(e.target.value).full;
         state.dateISO = e.target.value || getTodayISO();
         loadDinvisheshForDate(state.dateISO, false);
         saveState();
@@ -6629,7 +6677,7 @@
       });
       document.getElementById('dvHeroSizeSlider').addEventListener('input', (e) => {
         state.dvHeroSize = parseInt(e.target.value, 10);
-        document.getElementById('dvHeroSizeVal').textContent = `${state.dvHeroSize}px`;
+        document.getElementById('dvHeroSizeVal').textContent = `${toMarathiDigits(state.dvHeroSize)} px`;
         saveState();
         drawBanner();
       });
@@ -6699,17 +6747,38 @@
         drawBanner();
         generateWhatsAppMessage();
       });
-      const btnFullPhoto = document.getElementById('btnFullBannerPhotoSize');
-      if (btnFullPhoto) {
-        btnFullPhoto.addEventListener('click', () => {
-          state.recipientPhotoSize = 900;
-          const sl = document.getElementById('recipientPhotoSize');
-          if (sl) sl.value = '900';
+      const triggerFullBannerPhoto = () => {
+        if (state.mode === 'dinvishesh') {
+          state.dvHeroSize = 320;
+          const topSl = document.getElementById('dvHeroSizeSlider');
+          const botSl = document.getElementById('bannerBottomHeroSizeSlider');
+          const botVal = document.getElementById('bannerBottomHeroSizeVal');
+          const topVal = document.getElementById('dvHeroSizeVal');
+          if (topSl) topSl.value = '320';
+          if (botSl) botSl.value = '320';
+          if (botVal) botVal.textContent = `${toMarathiDigits(320)} px`;
+          if (topVal) topVal.textContent = `${toMarathiDigits(320)} px`;
           saveState();
           drawBanner();
-          showToast('🖼️ फोटो पूर्ण बॅनर साईझवर सेट केला!');
-        });
-      }
+          showToast('🖼️ मुख्य दिनविशेष फोटो कमाल साईझवर सेट केला!');
+          return;
+        }
+        state.recipientPhotoSize = 900;
+        state.recipientPhotoPos = 'center';
+        state.recipientCustomX = null;
+        state.recipientCustomY = null;
+        const sl = document.getElementById('recipientPhotoSize');
+        const posEl = document.getElementById('recipientPhotoPos');
+        if (sl) sl.value = '900';
+        if (posEl) posEl.value = 'center';
+        saveState();
+        drawBanner();
+        showToast('🖼️ फोटो पूर्ण बॅनर साईझवर सेट केला!');
+      };
+      ['btnFullBannerPhotoSize', 'btnFestFullPhotoQuick', 'btnQuickFullPhotoSize'].forEach((bid) => {
+        const elBtn = document.getElementById(bid);
+        if (elBtn) elBtn.addEventListener('click', triggerFullBannerPhoto);
+      });
       const btnRefFestPh = document.getElementById('btnRefreshFestPhotos');
       if (btnRefFestPh) {
         btnRefFestPh.addEventListener('click', () => {
@@ -7036,7 +7105,7 @@
       if (bhsEl) bhsEl.addEventListener('input', (e) => {
         state.dvHeroSize = parseInt(e.target.value, 10) || 150;
         const valEl = document.getElementById('bannerBottomHeroSizeVal');
-        if (valEl) valEl.textContent = `${state.dvHeroSize} px`;
+        if (valEl) valEl.textContent = `${toMarathiDigits(state.dvHeroSize)} px`;
         const topSlider = document.getElementById('dvHeroSizeSlider');
         if (topSlider) topSlider.value = String(state.dvHeroSize);
         saveState(); drawBanner();
@@ -7076,8 +7145,8 @@
         const rect = bCanvas.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        const normX = Math.max(120, Math.min(960, ((cx - rect.left) / rect.width) * 1080));
-        const normY = Math.max(220, Math.min(980, ((cy - rect.top) / rect.height) * 1350));
+        const normX = Math.max(100, Math.min(980, ((cx - rect.left) / rect.width) * 1080));
+        const normY = Math.max(180, Math.min(1260, ((cy - rect.top) / rect.height) * 1350));
         if (state.mode === 'dinvishesh') { state.dvHeroCustomX = normX; state.dvHeroCustomY = normY; }
         else if (state.mode === 'birthday') { state.recipientCustomX = normX; state.recipientCustomY = normY; }
         drawBanner();
@@ -7111,7 +7180,7 @@
           }
           bCanvas.toBlob(async (blob) => {
             if (navigator.share && blob) {
-              const file = new File([blob], `Dinvishesh_${state.dateISO}.png`, { type: 'image/png' });
+              const file = new File([blob], `Dinvishesh_${state.dateISO}.jpg`, { type: 'image/jpeg' });
               const payload = includeMsg
                 ? { files: [file], title: 'दिनविशेष व शुभेच्छा बॅनर', text: msgText }
                 : { files: [file] };
@@ -7125,7 +7194,7 @@
             } else {
               showToast('कृपया इमेज डाउनलोड करून WhatsApp वर शेअर करा.');
             }
-          }, 'image/png');
+          }, 'image/jpeg', 0.92);
         } catch (err) {
           showToast('कृपया इमेज डाउनलोड करून WhatsApp वर पाठवा.');
         }
@@ -7305,16 +7374,16 @@
       const revCountEl = document.getElementById('liveTotalReviewsCount');
       const summaryEl = document.getElementById('modalLiveStatsSummary');
 
-      if (visitsEl && visits !== undefined && visits !== null && visits !== '') visitsEl.textContent = String(visits);
-      if (avgEl && avgRating !== undefined && avgRating !== null && avgRating !== '') avgEl.textContent = String(avgRating);
-      if (satEl && satPct !== undefined && satPct !== null && satPct !== '') satEl.textContent = `${satPct}%`;
-      if (revCountEl && reviewsCount !== undefined && reviewsCount !== null && reviewsCount !== '') revCountEl.textContent = String(reviewsCount);
+      if (visitsEl && visits !== undefined && visits !== null && visits !== '') visitsEl.textContent = toMarathiDigits(visits);
+      if (avgEl && avgRating !== undefined && avgRating !== null && avgRating !== '') avgEl.textContent = toMarathiDigits(avgRating);
+      if (satEl && satPct !== undefined && satPct !== null && satPct !== '') satEl.textContent = `${toMarathiDigits(satPct)}%`;
+      if (revCountEl && reviewsCount !== undefined && reviewsCount !== null && reviewsCount !== '') revCountEl.textContent = toMarathiDigits(reviewsCount);
 
       if (summaryEl) {
-        const vTxt = visits ?? '—';
-        const rTxt = reviewsCount ?? '—';
-        const aTxt = avgRating ?? '—';
-        const sTxt = satPct ?? '—';
+        const vTxt = visits !== undefined && visits !== null ? toMarathiDigits(visits) : '—';
+        const rTxt = reviewsCount !== undefined && reviewsCount !== null ? toMarathiDigits(reviewsCount) : '—';
+        const aTxt = avgRating !== undefined && avgRating !== null ? toMarathiDigits(avgRating) : '—';
+        const sTxt = satPct !== undefined && satPct !== null ? toMarathiDigits(satPct) : '—';
         summaryEl.textContent = `👀 एकूण भेटी: ${vTxt}  |  ⭐ रेटिंग: ${aTxt}/५  |  💚 पसंती: ${sTxt}%  |  💬 रिव्ह्यू: ${rTxt}`;
       }
 
@@ -7359,7 +7428,7 @@
             if (ts) {
               const tsDiv = document.createElement('div');
               tsDiv.className = 'text-[10px] text-stone-400';
-              tsDiv.textContent = String(ts);
+              tsDiv.textContent = toMarathiDigits(String(ts));
               card.appendChild(tsDiv);
             }
 
