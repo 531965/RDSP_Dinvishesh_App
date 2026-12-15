@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.067</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.069</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -128,32 +128,29 @@
   <main class="w-full max-w-full flex-1 p-2.5 sm:px-5 sm:py-4 lg:px-8">
 
     <!-- Live Community Stats & Feedback Bar (V1.043) -->
-    <div id="liveCommunityStatsBar" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-3 py-2 shadow-sm">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-stone-700 sm:text-xs">
-        <span class="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-amber-200 shadow-2xs">
+    <div id="liveCommunityStatsBar" class="mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-2.5 py-1.5 shadow-sm sm:px-3">
+      <div class="flex items-center gap-1.5 text-[10px] font-bold text-stone-700 sm:gap-2 sm:text-xs overflow-x-auto no-scrollbar">
+        <span class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-white px-1.5 py-0.5 border border-amber-200 shadow-2xs">
           <span>👀</span>
-          <span>एकूण भेटी:</span>
           <span id="liveVisitsCount" class="font-extrabold text-amber-900">—</span>
         </span>
-        <span class="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-amber-200 shadow-2xs">
+        <span class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-white px-1.5 py-0.5 border border-amber-200 shadow-2xs">
           <span>⭐</span>
-          <span>रेटिंग:</span>
           <span id="liveAvgRatingText" class="font-extrabold text-amber-800">—</span>
-          <span class="text-stone-500">/ ५</span>
+          <span class="text-stone-500">/५</span>
         </span>
-        <span class="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-emerald-200 shadow-2xs">
+        <span class="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-emerald-200 shadow-2xs">
           <span>💚</span>
           <span>पसंती:</span>
           <span id="liveSatisfactionText" class="font-extrabold text-emerald-700">—%</span>
         </span>
-        <span class="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-stone-200 shadow-2xs">
+        <span class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-white px-1.5 py-0.5 border border-stone-200 shadow-2xs">
           <span>💬</span>
-          <span>रिव्ह्यू:</span>
           <span id="liveTotalReviewsCount" class="font-extrabold text-stone-800">—</span>
         </span>
       </div>
-      <button id="btnOpenFeedbackModal" type="button" class="rounded-xl bg-amber-700 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm hover:bg-amber-800 transition sm:text-xs">
-        ⭐ तुमचे रेटिंग / अभिप्राय द्या
+      <button id="btnOpenFeedbackModal" type="button" class="shrink-0 rounded-xl bg-amber-700 px-2.5 py-1 text-[10px] font-extrabold text-white shadow-sm hover:bg-amber-800 transition sm:px-3 sm:py-1.5 sm:text-xs">
+        ⭐ रेटिंग द्या
       </button>
     </div>
 
@@ -178,7 +175,7 @@
           </button>
           <button type="button" data-mode="suvichar" class="mode-btn flex flex-col items-center justify-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-2.5 text-center font-bold text-stone-700 hover:bg-stone-100 transition">
             <span class="text-lg">🌸</span>
-            <span class="text-xs sm:text-sm">सुविचार / शुभ सकाळ</span>
+            <span class="text-xs sm:text-sm">आजचा सुविचार व शुभ संदेश</span>
           </button>
           <button type="button" data-mode="birthday" class="mode-btn flex flex-col items-center justify-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-2.5 text-center font-bold text-stone-700 hover:bg-stone-100 transition">
             <span class="text-lg">🎂</span>
@@ -332,12 +329,12 @@
             <h2 class="text-sm font-extrabold text-amber-950">🌸 आजचा सुविचार व शुभ संदेश</h2>
             <div class="flex items-center gap-1.5">
               <select id="suvicharCategorySelect" class="rounded-lg border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-bold text-amber-950">
-                <option value="all">📚 सर्व सुविचार (२५+)</option>
-                <option value="morning">🌅 सकाळ व सकारात्मकता</option>
-                <option value="daytime">☀️ कार्य व प्रगती</option>
-                <option value="inspiration">🌟 यश व जिद्द</option>
-                <option value="values">🙏 संस्कार व जीवनमूल्ये</option>
-                <option value="relations">💞 नाती व संध्याकाळ</option>
+                <option value="all">📚 सर्व प्रकारचे सुविचार</option>
+                <option value="time_wish">🌞 वेळेनुसार शुभ संदेश (सकाळ/दुपार/रात्र)</option>
+                <option value="saints">🙏 थोर संत व महात्मे</option>
+                <option value="reformers">🔥 थोर समाजसुधारक व क्रांतिकारक</option>
+                <option value="scientists">🔬 थोर शास्त्रज्ञ व विचारवंत</option>
+                <option value="inspiration">🌟 जीवनमूल्ये व प्रेरणादायी</option>
               </select>
               <button id="btnNextSuvichar" type="button" class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900 hover:bg-amber-200">🔄 पुढील सुविचार</button>
             </div>
@@ -667,6 +664,7 @@
           <input id="panchangExtraInput" type="text" placeholder="अतिरिक्त पंचांग / व्रत-सण टीप (ऐच्छिक, उदा. संकष्टी चतुर्थी / एकादशी / पौर्णिमा)" class="mt-1 w-full rounded-xl border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-stone-800 focus:border-amber-600 focus:outline-none" />
         </div>
 
+      <div id="createBottomActionWrap" class="space-y-4">
         <!-- Quick Sender Switcher Card -->
         <div class="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/80 to-stone-50 p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -702,6 +700,7 @@
             🖼️ बॅनर तयार करा व प्रिव्ह्यू पहा ➔
           </button>
         </div>
+      </div>
       </div>
     </section>
 
@@ -868,6 +867,27 @@
         </div>
       </div>
 
+      <!-- Suvichar Banner Quick Switcher (Category + Prev/Next + Dropdown) -->
+      <div id="bannerSuvicharSwitcherBar" class="hidden rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 p-2.5 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="bannerSuvicharCategorySelect" class="text-[11px] font-extrabold text-amber-950">🌸 सुविचार / विचार प्रकार निवडा:</label>
+          <span id="bannerSuvicharCounter" class="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">१ / १</span>
+        </div>
+        <select id="bannerSuvicharCategorySelect" class="w-full rounded-xl border-2 border-amber-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stone-900 focus:border-amber-600 focus:outline-none">
+          <option value="all">📚 सर्व प्रकारचे सुविचार व विचार</option>
+          <option value="time_wish">🌞 वेळेनुसार शुभ संदेश (सकाळ / दुपार / संध्याकाळ / रात्री)</option>
+          <option value="saints">🙏 थोर संत व महात्मे यांचे विचार</option>
+          <option value="reformers">🔥 थोर समाजसुधारक व क्रांतिकारक वाक्ये</option>
+          <option value="scientists">🔬 थोर शास्त्रज्ञ व विचारवंतांची वाक्ये</option>
+          <option value="inspiration">🌟 जीवनमूल्ये, यश व प्रेरणादायी सुविचार</option>
+        </select>
+        <div class="flex items-center gap-1.5">
+          <button id="btnBannerPrevSuv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">◀ मागील</button>
+          <select id="bannerSuvicharSelect" class="min-w-0 flex-1 rounded-xl border-2 border-amber-400 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stone-900 focus:border-amber-600 focus:outline-none"></select>
+          <button id="btnBannerNextSuv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">पुढील ▶</button>
+        </div>
+      </div>
+
       <!-- Canvas Wrapper -->
       <div class="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-stone-300 bg-stone-900 p-2 shadow-xl">
         <canvas id="bannerCanvas" width="1080" height="1350" class="h-auto max-h-[76vh] w-auto max-w-full rounded-xl bg-white shadow-lg"></canvas>
@@ -969,7 +989,7 @@
       </div>
 
       <!-- Banner Action Buttons -->
-      <div class="mx-auto grid max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-2">
+      <div class="mx-auto grid max-w-2xl grid-cols-2 gap-2">
         <button id="btnShareBannerWithMsg" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 py-3 text-xs font-extrabold text-white shadow-md hover:bg-green-700 active:scale-95 transition sm:text-sm">
           <span>💬</span> <span>WhatsApp शेअर (बॅनर + मेसेज)</span>
         </button>
@@ -988,13 +1008,7 @@
     <!-- ==================== TAB 3: MESSAGE PREVIEW (UNIFIED SINGLE-FLOW MESSAGE + FULL BIO/DISCOVERY/WORK/AWARDS) ==================== -->
     <section id="view-message" class="tab-view hidden space-y-3">
       <div class="mx-auto max-w-2xl rounded-2xl border border-amber-200 bg-white p-3.5 shadow-sm sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2.5">
-          <div>
-            <h2 class="text-sm font-extrabold text-amber-950 sm:text-base">💬 एकत्रित व्हॉट्सॲप मेसेज प्रिव्ह्यू</h2>
-            <p class="text-[11px] text-stone-500">दिनांक ➔ वेळेनुसार अभिवादन ➔ सुविचार ➔ मुख्य दिनविशेष ➔ जीवन परिचय, जीवनकार्य, शोध व पुरस्कार ➔ शुभेच्छुक ➔ पंचांग</p>
-          </div>
-          <button id="btnRegenerateMsg" type="button" class="rounded-lg bg-amber-100 px-2.5 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-200">🔄 पुन्हा तयार करा</button>
-        </div>
+
 
         <label for="chkIncludeAppLinkInMsg" class="flex cursor-pointer items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-bold text-emerald-950">
           <span class="flex items-center gap-2">
@@ -1073,7 +1087,10 @@
 
         <!-- Editable Raw WhatsApp Message Box 1 (Main Dinvishesh / Occasion) -->
         <div>
-          <label for="whatsappMessageTextarea" class="mb-1 block text-xs font-bold text-stone-600">✍️ मेसेज १ — मुख्य मेसेज (पंचांगविरहित • आवश्यक असल्यास संपादित करा):</label>
+          <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+            <label for="whatsappMessageTextarea" class="block text-xs font-bold text-stone-600">✍️ मेसेज १ — मुख्य मेसेज (पंचांगविरहित • आवश्यक असल्यास संपादित करा):</label>
+            <button id="btnRegenerateMsg" type="button" class="rounded-lg bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-200">🔄 पुन्हा तयार करा</button>
+          </div>
           <textarea id="whatsappMessageTextarea" rows="11" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-sm leading-relaxed text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none sm:text-base"></textarea>
         </div>
 
@@ -1264,11 +1281,12 @@
     <span>बॅनर पहा</span>
   </button>
 
-  <footer class="mt-auto border-t border-amber-200 bg-white/85 py-2.5 px-3 flex flex-wrap items-center justify-center gap-2 text-center text-[11px] text-stone-600">
-    <img id="footerCreatorPhoto" src="" alt="क्रियेटर" class="h-6 w-6 rounded-full border border-amber-500 object-cover shadow-sm" />
-    <span id="footerCreatorCredit">संकल्पना व निर्मिती: श्री. रमेश दत्तात्रय पाटील (सावळदे, ता. शिरपूर, जि. धुळे)</span>
-    <span class="text-stone-400">•</span>
-    <button id="btnFooterAbout" type="button" class="font-bold text-amber-800 underline hover:text-amber-950">ॲप व क्रियेटर माहिती</button>
+  <footer class="mt-auto border-t border-amber-200 bg-white/90 py-2 px-3 flex items-center justify-center gap-3 text-[11px] text-stone-700">
+    <img id="footerCreatorPhoto" src="" alt="क्रियेटर" class="h-12 w-12 shrink-0 rounded-xl border-2 border-amber-500 object-cover shadow-sm" />
+    <div class="text-left leading-snug space-y-0.5">
+      <div id="footerCreatorCredit" class="font-bold text-stone-800">संकल्पना व निर्मिती: श्री. रमेश दत्तात्रय पाटील (सावळदे, ता. शिरपूर, जि. धुळे)</div>
+      <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
+    </div>
   </footer>
 
   <!-- ==================== MODAL 1: CUSTOM OCCASION / EVENT ==================== -->
@@ -1447,7 +1465,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.067</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.069</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1680,7 +1698,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.067';
+    const APP_VERSION = 'V1.069';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -1841,31 +1859,46 @@
     }
 
     const SUVICHAR_CATALOG = [
-      { cat: 'morning', text: 'प्रत्येक नवीन दिवस हा नवीन संधी, नवा उत्साह आणि नवीन आशा घेऊन येतो.' },
-      { cat: 'morning', text: 'सकाळची सकारात्मक सुरुवात संपूर्ण दिवसाला यशस्वी आणि आनंदी बनवते.' },
-      { cat: 'morning', text: 'सूर्योदय आपल्याला शिकवतो की कितीही अंधार असला तरी नवी पहाट नक्की उगवते.' },
-      { cat: 'morning', text: 'हसऱ्या चेहऱ्याने आणि कृतज्ञ मनाने दिवसाची सुरुवात करणे हीच खरी श्रीमंती आहे.' },
-      { cat: 'morning', text: 'आजचा प्रत्येक क्षण हा आयुष्य सुंदर बनवण्याची एक अमूल्य संधी आहे.' },
-      { cat: 'daytime', text: 'वेळेचा सदुपयोग करणारा माणूस आयुष्यात कधीच मागे पडत नाही.' },
-      { cat: 'daytime', text: 'चांगले विचार आणि प्रामाणिक कष्ट माणसाला नेहमीच शिखरावर नेतात.' },
-      { cat: 'daytime', text: 'लहान पण सातत्यपूर्ण प्रयत्न मोठ्या परिवर्तनाची सुरुवात करतात.' },
-      { cat: 'daytime', text: 'कामावरची निष्ठा आणि वेळेचे भान हेच प्रगतीचे खरे गमक आहे.' },
-      { cat: 'daytime', text: 'संयम आणि सातत्य असेल तर कोणतेही कठीण काम सोपे होते.' },
-      { cat: 'inspiration', text: 'यश मिळवण्यासाठी स्वतःवरचा विश्वास हाच सर्वात मोठा आधार असतो.' },
-      { cat: 'inspiration', text: 'कठीण परिस्थितीतही शांत राहणे हेच खऱ्या सामर्थ्याचे लक्षण आहे.' },
-      { cat: 'inspiration', text: 'अपयश ही शेवटची पायरी नसून यशाकडे नेणारी पहिली शिकवण असते.' },
-      { cat: 'inspiration', text: 'जिद्द, चिकाटी आणि आत्मविश्वास असेल तर अशक्य काहीच नसते.' },
-      { cat: 'inspiration', text: 'स्वप्न पाहण्याची हिंमत आणि ते पूर्ण करण्याची ताकद दोन्ही तुमच्यातच आहेत.' },
-      { cat: 'values', text: 'नम्रता आणि ज्ञान यांचा संगम झाला की व्यक्तिमत्त्व उजळून निघते.' },
-      { cat: 'values', text: 'दुसऱ्यांच्या आनंदात आपला आनंद शोधणे हीच खरी संस्कृती आहे.' },
-      { cat: 'values', text: 'विचार शुद्ध असतील तर वाणीत गोडवा आणि आचरणात सौंदर्य आपोआप येते.' },
-      { cat: 'values', text: 'सत्कर्म, प्रामाणिकपणा आणि माणुसकी हीच आयुष्याची खरी कमाई आहे.' },
-      { cat: 'values', text: 'कृतज्ञता आणि क्षमाशीलता मनाला खरी शांतता देतात.' },
-      { cat: 'relations', text: 'नात्यांमध्ये विश्वास आणि आपुलकी असेल तर आयुष्य अधिक सुंदर होते.' },
-      { cat: 'relations', text: 'कौटुंबिक जिव्हाळा आणि स्नेहाचे दोन शब्द थकलेल्या मनाला नवी ऊर्जा देतात.' },
-      { cat: 'relations', text: 'दिवसभराच्या धावपळीनंतर कुटुंबासोबतचा शांत वेळ हाच खरा आनंद असतो.' },
-      { cat: 'relations', text: 'मैत्री आणि स्नेह हे अंतर मोजत नाहीत, ते मनापासून जपले जातात.' },
-      { cat: 'relations', text: 'रात्रीची शांतता आपल्याला दिवसभरातील चांगल्या गोष्टींबद्दल आभार मानण्याची संधी देते.' }
+      // वेळेनुसार शुभ संदेश व सुविचार
+      { cat: 'time_wish', scene: 'morning', text: 'सुप्रभात! प्रत्येक नवीन पहाट नवीन संधी, नवा उत्साह आणि नवीन आशा घेऊन येते.' },
+      { cat: 'time_wish', scene: 'morning', text: 'सकाळची सकारात्मक सुरुवात संपूर्ण दिवसाला यशस्वी, आनंदी आणि मंगलमय बनवते.' },
+      { cat: 'time_wish', scene: 'morning', text: 'सूर्योदय आपल्याला शिकवतो की कितीही अंधार असला तरी नवी उज्ज्वल पहाट नक्की उगवते.' },
+      { cat: 'time_wish', scene: 'afternoon', text: 'शुभ दुपार! कठोर परिश्रम आणि शांत मन हेच दुपारच्या कामात यशाचे खरे गमक आहे.' },
+      { cat: 'time_wish', scene: 'afternoon', text: 'दुपारचा प्रखर सूर्य सांगतो की ध्येयाकडे वाटचाल करताना ऊर्जा आणि सातत्य कधीही कमी होऊ देऊ नका.' },
+      { cat: 'time_wish', scene: 'evening', text: 'शुभ संध्याकाळ! ही शांत सायंकाळ आपल्या कुटुंबात सुख, समाधान आणि सौख्य घेऊन येवो.' },
+      { cat: 'time_wish', scene: 'evening', text: 'संध्याकाळचा दिवा आठवण करून देतो की दिवसभराच्या धावपळीनंतर कुटुंबासोबतचा जिव्हाळा हाच खरा आनंद आहे.' },
+      { cat: 'time_wish', scene: 'night', text: 'शुभ रात्री! रात्रीची शांतता दिवसभरातील चांगल्या गोष्टींबद्दल आभार मानण्याची संधी देते.' },
+      { cat: 'time_wish', scene: 'night', text: 'शांत झोप आणि उद्याच्या नव्या स्वप्नांची गोड उमेद हीच खरी रात्रीची विश्रांती आहे. शुभ रात्री!' },
+
+      // थोर संत व महात्मे यांचे विचार
+      { cat: 'saints', scene: 'saints', text: 'जे का रंजले गांजले, त्यासी म्हणे जो आपुले। तोचि साधु ओळखावा, देव तेथेचि जाणावा॥ — संत तुकाराम महाराज' },
+      { cat: 'saints', scene: 'saints', text: 'जो जे वांछिल तो ते लाहो, प्राणिजात। विश्वस्वधर्मसूर्ये पाहो॥ — संत ज्ञानेश्वर महाराज' },
+      { cat: 'saints', scene: 'saints', text: 'उठा, जागे व्हा आणि ध्येय साध्य होईपर्यंत थांबू नका! — स्वामी विवेकानंद' },
+      { cat: 'saints', scene: 'saints', text: 'जगात तुम्हाला जो बदल पाहायचा आहे, त्याची सुरुवात स्वतःपासून करा. — महात्मा गांधी' },
+      { cat: 'saints', scene: 'saints', text: 'अत्त दीप भव — स्वतःचा मार्ग स्वतःच्या ज्ञानाच्या प्रकाशाने उजळून टाका. — भगवान गौतम बुद्ध' },
+      { cat: 'saints', scene: 'saints', text: 'केल्याने होत आहे रे, आधी केलेची पाहिजे। यत्न तो देव जाणावा, अंतरी धरिता बरे॥ — समर्थ रामदास स्वामी' },
+
+      // थोर समाजसुधारक व क्रांतिकारक वाक्ये
+      { cat: 'reformers', scene: 'reformers', text: 'शिक्षण हे वाघिणीचे दूध आहे; जो ते प्राशन करेल तो गुरगुरल्याशिवाय राहणार नाही! — डॉ. बाबासाहेब आंबेडकर' },
+      { cat: 'reformers', scene: 'reformers', text: 'विद्येविना मती गेली, मतीविना नीती गेली; इतके अनर्थ एका अविद्येने केले! — महात्मा जोतीराव फुले' },
+      { cat: 'reformers', scene: 'reformers', text: 'स्वाभिमानाने जगण्यासाठी शिक्षण घ्या आणि अज्ञानाचा अंधार दूर करा. — क्रांतिज्योती सावित्रीबाई फुले' },
+      { cat: 'reformers', scene: 'reformers', text: 'स्वराज्य हा माझा जन्मसिद्ध हक्क आहे आणि तो मी मिळवणारच! — लोकमान्य बाळ गंगाधर टिळक' },
+      { cat: 'reformers', scene: 'reformers', text: 'शत्रूच्या संख्येपेक्षा स्वतःच्या ध्येयावरील निष्ठा आणि धैर्य मोठे असते. — छत्रपती शिवाजी महाराज' },
+      { cat: 'reformers', scene: 'reformers', text: 'सामाजिक समता आणि शिक्षणाशिवाय देशाची खरी प्रगती शक्य नाही. — राजर्षी शाहू महाराज' },
+
+      // थोर शास्त्रज्ञ व विचारवंतांची वाक्ये
+      { cat: 'scientists', scene: 'scientists', text: 'स्वप्ने ती नाहीत जी तुम्हाला झोपेत पडतात; स्वप्ने ती आहेत जी तुम्हाला झोपू देत नाहीत! — डॉ. ए. पी. जे. अब्दुल कलाम' },
+      { cat: 'scientists', scene: 'scientists', text: 'कल्पनाशक्ती ही ज्ञानापेक्षा अधिक महत्त्वाची असते, कारण ती नव्या शोधांची जननी आहे. — अल्बर्ट आइन्स्टाइन' },
+      { cat: 'scientists', scene: 'scientists', text: 'जिज्ञासा, निरीक्षण आणि प्रामाणिक प्रयोग हेच विज्ञानाचे खरे बळ आहे. — डॉ. सी. व्ही. रमण' },
+      { cat: 'scientists', scene: 'scientists', text: 'आयुष्यात घाबरण्यासारखे काहीच नसते, फक्त प्रत्येक गोष्टीला समजून घेण्याची गरज असते. — मेरी क्युरी' },
+      { cat: 'scientists', scene: 'scientists', text: 'प्रगत विज्ञान आणि स्वावलंबन हेच बलशाली राष्ट्राचे खरे आधारस्तंभ आहेत. — डॉ. होमी भाभा' },
+
+      // जीवनमूल्ये, यश व प्रेरणादायी सुविचार
+      { cat: 'inspiration', scene: 'inspiration', text: 'यश हे एका रात्रीत मिळत नाही; ते दररोज केलेल्या प्रामाणिक प्रयत्नांचे फळ असते.' },
+      { cat: 'inspiration', scene: 'inspiration', text: 'संकटे ही माणसाला खचवण्यासाठी नाही, तर त्याची खरी क्षमता सिद्ध करण्यासाठी येतात.' },
+      { cat: 'inspiration', scene: 'inspiration', text: 'वेळ आणि शब्द जपून वापरा, कारण गेलेली वेळ आणि बोललेला शब्द पुन्हा परत येत नाही.' },
+      { cat: 'inspiration', scene: 'inspiration', text: 'ज्ञान ही अशी संपत्ती आहे जी वाटल्याने कमी होत नाही, तर अधिकच समृद्ध होते.' },
+      { cat: 'inspiration', scene: 'inspiration', text: 'नम्रता, प्रामाणिकपणा आणि सातत्य हेच आयुष्यात उंच शिखरावर पोहोचण्याचे खरे मार्ग आहेत.' }
     ];
     const SUVICHAR_LIST = SUVICHAR_CATALOG.map(x => x.text);
 
@@ -4844,6 +4877,254 @@
       } else ctx.arc(cx, cy, r, 0, Math.PI * 2);
     }
 
+    const _suvicharSceneCache = {};
+    function getSuvicharTimeSlotByHour() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return 'morning';
+      if (h >= 12 && h < 17) return 'afternoon';
+      if (h >= 17 && h < 20) return 'evening';
+      return 'night';
+    }
+    function getSuvicharDefaultSandeshByHour() {
+      const slot = getSuvicharTimeSlotByHour();
+      if (slot === 'morning') return 'सुप्रभात! आजचा दिवस आपणास आनंद, उत्तम आरोग्य आणि यश घेऊन येवो हीच सदिच्छा!';
+      if (slot === 'afternoon') return 'शुभ दुपार! आपल्या कामात उत्साह आणि यश सदैव कायम राहो!';
+      if (slot === 'evening') return 'शुभ संध्याकाळ! ही सायंकाळ आपल्या कुटुंबात सुख, शांती आणि समाधान घेऊन येवो!';
+      return 'शुभ रात्री! उद्याची नवी पहाट नवा उत्साह आणि आनंद घेऊन येवो!';
+    }
+    function getSuvicharSceneKey() {
+      const curItem = SUVICHAR_CATALOG.find(x => x.text.trim() === (state.suvicharText || '').trim());
+      if (curItem && curItem.scene) return curItem.scene;
+      const cat = state.suvicharCategory || 'all';
+      const txt = `${state.suvicharText || ''} ${state.suvicharSandesh || ''}`;
+      if (/सुप्रभात|सकाळ|पहाट|सूर्योदय/.test(txt)) return 'morning';
+      if (/दुपार|माध्यान्ह/.test(txt)) return 'afternoon';
+      if (/संध्याकाळ|सायंकाळ/.test(txt)) return 'evening';
+      if (/रात्री|रात्र|चांदण/.test(txt)) return 'night';
+      if (cat === 'time_wish') return getSuvicharTimeSlotByHour();
+      if (cat === 'saints' || cat === 'reformers' || cat === 'scientists' || cat === 'inspiration') return cat;
+      return getSuvicharTimeSlotByHour();
+    }
+    function getSuvicharSceneCanvas(sceneKey) {
+      if (_suvicharSceneCache[sceneKey]) return _suvicharSceneCache[sceneKey];
+      const W = 960, H = 480;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const g = c.getContext('2d');
+
+      const skyGrad = g.createLinearGradient(0, 0, 0, H);
+      if (sceneKey === 'morning') {
+        skyGrad.addColorStop(0, '#7c2d12');
+        skyGrad.addColorStop(0.35, '#ea580c');
+        skyGrad.addColorStop(0.7, '#fdba74');
+        skyGrad.addColorStop(1, '#fef3c7');
+      } else if (sceneKey === 'afternoon') {
+        skyGrad.addColorStop(0, '#0284c7');
+        skyGrad.addColorStop(0.55, '#38bdf8');
+        skyGrad.addColorStop(1, '#bae6fd');
+      } else if (sceneKey === 'evening') {
+        skyGrad.addColorStop(0, '#311042');
+        skyGrad.addColorStop(0.4, '#9d174d');
+        skyGrad.addColorStop(0.75, '#f97316');
+        skyGrad.addColorStop(1, '#fde047');
+      } else if (sceneKey === 'night') {
+        skyGrad.addColorStop(0, '#020617');
+        skyGrad.addColorStop(0.55, '#0f172a');
+        skyGrad.addColorStop(1, '#1e3a8a');
+      } else if (sceneKey === 'saints') {
+        skyGrad.addColorStop(0, '#78350f');
+        skyGrad.addColorStop(0.45, '#d97706');
+        skyGrad.addColorStop(1, '#fef3c7');
+      } else if (sceneKey === 'reformers') {
+        skyGrad.addColorStop(0, '#1e1b4b');
+        skyGrad.addColorStop(0.5, '#9a3412');
+        skyGrad.addColorStop(1, '#f59e0b');
+      } else if (sceneKey === 'scientists') {
+        skyGrad.addColorStop(0, '#090d24');
+        skyGrad.addColorStop(0.5, '#1e1b4b');
+        skyGrad.addColorStop(1, '#0f766e');
+      } else {
+        skyGrad.addColorStop(0, '#064e3b');
+        skyGrad.addColorStop(0.5, '#0d9488');
+        skyGrad.addColorStop(1, '#fde68a');
+      }
+      g.fillStyle = skyGrad;
+      g.fillRect(0, 0, W, H);
+
+      // Stars for night / scientists
+      if (sceneKey === 'night' || sceneKey === 'scientists') {
+        g.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let i = 0; i < 65; i++) {
+          const sx = (i * 173 + 47) % W;
+          const sy = (i * 97 + 23) % Math.round(H * 0.68);
+          const sr = (i % 3 === 0) ? 2.4 : 1.3;
+          g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+        }
+      }
+
+      // Celestial / Hero Light
+      if (sceneKey === 'morning' || sceneKey === 'evening' || sceneKey === 'inspiration') {
+        const sunX = W * 0.5, sunY = sceneKey === 'evening' ? H * 0.62 : H * 0.56;
+        const glow = g.createRadialGradient(sunX, sunY, 15, sunX, sunY, 210);
+        glow.addColorStop(0, 'rgba(255,251,235,0.98)');
+        glow.addColorStop(0.3, 'rgba(253,224,71,0.75)');
+        glow.addColorStop(1, 'rgba(251,146,60,0)');
+        g.fillStyle = glow;
+        g.beginPath(); g.arc(sunX, sunY, 210, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fef08a';
+        g.beginPath(); g.arc(sunX, sunY, 54, 0, Math.PI * 2); g.fill();
+      } else if (sceneKey === 'afternoon') {
+        const sunX = W * 0.78, sunY = H * 0.24;
+        const glow = g.createRadialGradient(sunX, sunY, 10, sunX, sunY, 160);
+        glow.addColorStop(0, '#ffffff');
+        glow.addColorStop(0.4, 'rgba(254,240,138,0.8)');
+        glow.addColorStop(1, 'rgba(56,189,248,0)');
+        g.fillStyle = glow;
+        g.beginPath(); g.arc(sunX, sunY, 160, 0, Math.PI * 2); g.fill();
+        // Soft white clouds
+        g.fillStyle = 'rgba(255,255,255,0.78)';
+        [[210, 110, 42], [250, 105, 50], [295, 112, 38], [520, 145, 36], [555, 138, 44], [595, 148, 32]].forEach(([cx, cy, cr]) => {
+          g.beginPath(); g.arc(cx, cy, cr, 0, Math.PI * 2); g.fill();
+        });
+      } else if (sceneKey === 'night') {
+        const mx = W * 0.75, my = H * 0.28;
+        const mg = g.createRadialGradient(mx, my, 10, mx, my, 140);
+        mg.addColorStop(0, 'rgba(254,249,195,0.45)');
+        mg.addColorStop(1, 'rgba(30,58,138,0)');
+        g.fillStyle = mg;
+        g.beginPath(); g.arc(mx, my, 140, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fef9c3';
+        g.beginPath(); g.arc(mx, my, 42, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#0a132c';
+        g.beginPath(); g.arc(mx + 16, my - 10, 36, 0, Math.PI * 2); g.fill();
+      }
+
+      // Layered Hills / Ground Silhouette
+      const drawHills = (yBase, color, amp1, amp2) => {
+        g.fillStyle = color;
+        g.beginPath();
+        g.moveTo(0, H);
+        for (let x = 0; x <= W; x += 24) {
+          const y = yBase + Math.sin(x * 0.008) * amp1 + Math.cos(x * 0.017) * amp2;
+          g.lineTo(x, y);
+        }
+        g.lineTo(W, H);
+        g.closePath();
+        g.fill();
+      };
+
+      if (sceneKey === 'morning' || sceneKey === 'evening' || sceneKey === 'inspiration') {
+        drawHills(H * 0.66, sceneKey === 'evening' ? '#4c1d95' : '#7c2d12', 26, 14);
+        drawHills(H * 0.76, sceneKey === 'evening' ? '#1e1b4b' : '#451a03', 18, 10);
+        // Calm water reflection strip at bottom
+        g.fillStyle = sceneKey === 'evening' ? 'rgba(249,115,22,0.35)' : 'rgba(253,224,71,0.35)';
+        g.fillRect(0, H * 0.84, W, H * 0.16);
+        // Flying birds
+        g.strokeStyle = sceneKey === 'evening' ? '#311042' : '#451a03';
+        g.lineWidth = 3;
+        [[220, 140], [260, 125], [305, 148], [670, 130], [710, 118]].forEach(([bx, by]) => {
+          g.beginPath();
+          g.moveTo(bx - 16, by + 4);
+          g.quadraticCurveTo(bx - 7, by - 8, bx, by);
+          g.quadraticCurveTo(bx + 7, by - 8, bx + 16, by + 4);
+          g.stroke();
+        });
+      } else if (sceneKey === 'afternoon') {
+        drawHills(H * 0.66, '#15803d', 24, 12);
+        drawHills(H * 0.78, '#166534', 14, 8);
+      } else if (sceneKey === 'night') {
+        drawHills(H * 0.68, '#0f172a', 22, 12);
+        drawHills(H * 0.80, '#020617', 12, 6);
+      } else if (sceneKey === 'saints') {
+        // Golden aura & glowing traditional Diya + Lotus
+        const cx = W * 0.5, cy = H * 0.56;
+        const aura = g.createRadialGradient(cx, cy - 30, 15, cx, cy - 30, 220);
+        aura.addColorStop(0, 'rgba(254,243,199,0.95)');
+        aura.addColorStop(0.5, 'rgba(251,191,36,0.4)');
+        aura.addColorStop(1, 'rgba(217,119,6,0)');
+        g.fillStyle = aura;
+        g.beginPath(); g.arc(cx, cy - 30, 220, 0, Math.PI * 2); g.fill();
+        // Diya base
+        g.fillStyle = '#92400e';
+        g.beginPath();
+        g.moveTo(cx - 110, cy + 50);
+        g.quadraticCurveTo(cx, cy + 130, cx + 110, cy + 50);
+        g.closePath(); g.fill();
+        g.fillStyle = '#fbbf24';
+        g.beginPath(); g.ellipse(cx, cy + 50, 110, 18, 0, 0, Math.PI * 2); g.fill();
+        // Flame
+        g.fillStyle = '#f97316';
+        g.beginPath();
+        g.moveTo(cx, cy - 75);
+        g.quadraticCurveTo(cx + 42, cy + 10, cx, cy + 45);
+        g.quadraticCurveTo(cx - 42, cy + 10, cx, cy - 75);
+        g.fill();
+        g.fillStyle = '#fef08a';
+        g.beginPath();
+        g.moveTo(cx, cy - 45);
+        g.quadraticCurveTo(cx + 20, cy + 10, cx, cy + 38);
+        g.quadraticCurveTo(cx - 20, cy + 10, cx, cy - 45);
+        g.fill();
+      } else if (sceneKey === 'reformers') {
+        // Open Book + Torch of Knowledge
+        const cx = W * 0.5, cy = H * 0.55;
+        const aura = g.createRadialGradient(cx, cy - 40, 15, cx, cy - 40, 210);
+        aura.addColorStop(0, 'rgba(254,240,138,0.85)');
+        aura.addColorStop(1, 'rgba(154,52,18,0)');
+        g.fillStyle = aura;
+        g.beginPath(); g.arc(cx, cy - 40, 210, 0, Math.PI * 2); g.fill();
+        // Book pages
+        g.fillStyle = '#fffbeb';
+        g.beginPath();
+        g.moveTo(cx, cy + 10);
+        g.quadraticCurveTo(cx - 80, cy - 20, cx - 150, cy + 10);
+        g.lineTo(cx - 150, cy + 105);
+        g.quadraticCurveTo(cx - 80, cy + 75, cx, cy + 105);
+        g.quadraticCurveTo(cx + 80, cy + 75, cx + 150, cy + 105);
+        g.lineTo(cx + 150, cy + 10);
+        g.quadraticCurveTo(cx + 80, cy - 20, cx, cy + 10);
+        g.fill();
+        g.strokeStyle = '#d97706'; g.lineWidth = 4; g.stroke();
+        // Torch flame above book
+        g.fillStyle = '#f97316';
+        g.beginPath();
+        g.moveTo(cx, cy - 125);
+        g.quadraticCurveTo(cx + 42, cy - 40, cx, cy - 8);
+        g.quadraticCurveTo(cx - 42, cy - 40, cx, cy - 125);
+        g.fill();
+        g.fillStyle = '#fef08a';
+        g.beginPath();
+        g.moveTo(cx, cy - 95);
+        g.quadraticCurveTo(cx + 20, cy - 40, cx, cy - 15);
+        g.quadraticCurveTo(cx - 20, cy - 40, cx, cy - 95);
+        g.fill();
+      } else if (sceneKey === 'scientists') {
+        // Atom Orbits & Glowing Nucleus
+        const cx = W * 0.5, cy = H * 0.5;
+        const glow = g.createRadialGradient(cx, cy, 8, cx, cy, 180);
+        glow.addColorStop(0, 'rgba(56,189,248,0.8)');
+        glow.addColorStop(1, 'rgba(15,118,110,0)');
+        g.fillStyle = glow;
+        g.beginPath(); g.arc(cx, cy, 180, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = 'rgba(125,211,252,0.85)';
+        g.lineWidth = 5;
+        [0, Math.PI / 3, -Math.PI / 3].forEach((ang) => {
+          g.save();
+          g.translate(cx, cy);
+          g.rotate(ang);
+          g.beginPath();
+          g.ellipse(0, 0, 175, 58, 0, 0, Math.PI * 2);
+          g.stroke();
+          g.restore();
+        });
+        g.fillStyle = '#fef08a';
+        g.beginPath(); g.arc(cx, cy, 22, 0, Math.PI * 2); g.fill();
+      }
+
+      _suvicharSceneCache[sceneKey] = c;
+      return c;
+    }
+
     function drawFramedImageOrGraphic(ctx, imgObj, topic, shape, cx, cy, size, borderColor, boxH, fitMode) {
       const w = size;
       const h = boxH || size;
@@ -5509,32 +5790,39 @@
         const showGraphic = state.dvHeroGraphic !== 'none' && (hasCustomHeroImg || (mainEv && mainEv.topic));
         const pSizeEst = Math.round((state.dvHeroSize || 150) * u);
         const pPosEst = state.dvHeroPos || 'right';
+        const imgNaturalAspEst = (customHeroImgEst && customHeroImgEst.complete && customHeroImgEst.naturalWidth > 0)
+          ? (customHeroImgEst.width / customHeroImgEst.height)
+          : 1.65;
+        const isAutoPortraitEst = showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null && (customHeroImgEst && customHeroImgEst.complete && customHeroImgEst.naturalWidth > 0) && imgNaturalAspEst < 1.05;
         let centerPhotoH = 0;
-        if (showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null) {
+        if (showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null && !isAutoPortraitEst) {
           const cW = innerWEst - Math.round(52 * u);
-          const asp = (customHeroImgEst && customHeroImgEst.complete && customHeroImgEst.naturalWidth > 0)
-            ? Math.max(0.65, Math.min(2.3, customHeroImgEst.width / customHeroImgEst.height))
-            : 1.65;
+          const asp = Math.max(1.05, Math.min(2.3, imgNaturalAspEst));
           centerPhotoH = Math.min(Math.round(520 * u), Math.round(cW / asp));
         }
         const heroFullTextW = innerWEst - Math.round(56 * u);
-        const heroSideTextW = (showGraphic && pPosEst !== 'center')
-          ? (innerWEst - pSizeEst - Math.round(78 * u))
+        const autoPortraitWEst = isAutoPortraitEst ? Math.min(Math.round(innerWEst * 0.41), Math.round(350 * u)) : pSizeEst;
+        const heroSideTextW = (showGraphic && (pPosEst !== 'center' || isAutoPortraitEst))
+          ? (innerWEst - autoPortraitWEst - Math.round(78 * u))
           : heroFullTextW;
 
         let heroNeededH = Math.round(230 * u);
         if (mainEv) {
-          const isCornerOrSide = showGraphic && pPosEst !== 'center' && state.dvHeroCustomX === null;
-          const isFullTitlePos = isCornerOrSide && (pPosEst === 'bottom-left' || pPosEst === 'bottom-right' || pPosEst === 'left' || pPosEst === 'right');
+          const isCornerOrSide = showGraphic && (pPosEst !== 'center' || isAutoPortraitEst) && state.dvHeroCustomX === null;
+          const isFullTitlePos = isCornerOrSide && (isAutoPortraitEst || pPosEst === 'bottom-left' || pPosEst === 'bottom-right' || pPosEst === 'left' || pPosEst === 'right');
           const tWrapW = isFullTitlePos ? heroFullTextW : Math.max(260, heroSideTextW);
           const bWrapW = (isCornerOrSide && (pPosEst === 'top-left' || pPosEst === 'top-right')) ? Math.round((heroFullTextW + heroSideTextW) / 2) : Math.max(260, heroSideTextW);
           ctx.font = buildCanvasFontString('title', heroTitleSz, u);
           const htLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), tWrapW, 4);
           ctx.font = buildCanvasFontString('body', heroBodySz, u);
           const hbLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.desc), bWrapW, 8);
-          const txtH = htLines.length * heroTitleLH + Math.round(14 * u) + hbLines.length * heroBodyLH + Math.round(68 * u);
-          if (showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null) {
+          const titleUsedHEst = htLines.length * heroTitleLH + Math.round(28 * u);
+          const txtH = titleUsedHEst + hbLines.length * heroBodyLH + Math.round(54 * u);
+          if (showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null && !isAutoPortraitEst) {
             heroNeededH = Math.max(Math.round(260 * u), centerPhotoH + txtH + Math.round(24 * u));
+          } else if (isAutoPortraitEst) {
+            const pRatioH = Math.max(Math.round(260 * u), Math.round(autoPortraitWEst / Math.max(0.62, imgNaturalAspEst)));
+            heroNeededH = Math.max(Math.round(260 * u), txtH, titleUsedHEst + pRatioH + Math.round(36 * u));
           } else {
             const gfxH = showGraphic ? (pSizeEst + Math.round(52 * u)) : 0;
             heroNeededH = Math.max(Math.round(200 * u), txtH, gfxH);
@@ -5778,16 +6066,44 @@
           let drawH = pSize;
           let drawShape = state.dvHeroShape;
 
-          if (pPos === 'center' && state.dvHeroCustomX === null) {
+          const imgAsp = (customHeroImgObj && customHeroImgObj.complete && customHeroImgObj.naturalWidth > 0)
+            ? (customHeroImgObj.width / customHeroImgObj.height)
+            : 1.65;
+          const isAutoPortrait = (pPos === 'center' && state.dvHeroCustomX === null && customHeroImgObj && customHeroImgObj.complete && customHeroImgObj.naturalWidth > 0 && imgAsp < 1.05);
+          if (pPos === 'center' && state.dvHeroCustomX === null && !isAutoPortrait) {
             drawW = heroBoxW - Math.round(52 * u);
-            const asp = (customHeroImgObj && customHeroImgObj.complete && customHeroImgObj.naturalWidth > 0)
-              ? Math.max(0.65, Math.min(2.3, customHeroImgObj.width / customHeroImgObj.height))
-              : 1.65;
+            const asp = Math.max(1.05, Math.min(2.3, imgAsp));
             drawH = Math.min(Math.round(520 * u), Math.round(heroBoxH * 0.56), Math.round(drawW / asp));
             gx = heroBoxX + heroBoxW / 2;
             gy = heroBoxY + drawH / 2 + Math.round(20 * u);
             if (drawShape === 'circle') drawShape = 'rounded';
             centerPhotoUsedH = drawH + Math.round(24 * u);
+          } else if (isAutoPortrait) {
+            // Portrait photo: Full-width Title on top, portrait photo at bottom-right in natural aspect ratio (no blur!)
+            let titleBottomY = heroBoxY + Math.round(100 * u);
+            if (mainEv) {
+              const tPctPre = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100);
+              const singlePre = (!autoMeasured && secondaryEvs.length === 0) ? 1.32 : 1.0;
+              const tFontPre = autoMeasured ? Math.round(autoMeasured.heroTitleSz / Math.max(0.5, state.titleSizePct / 100)) : Math.round(33 * ((state.heroTitleSizePct || 100) / 100) * singlePre);
+              const tLHPre = autoMeasured ? autoMeasured.heroTitleLH : Math.round(42 * u * tPctPre * singlePre);
+              ctx.font = buildCanvasFontString('title', tFontPre, u);
+              const fullTLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), fullTextW, autoMeasured ? 4 : 3);
+              titleBottomY = heroBoxY + Math.round(22 * u) + fullTLines.length * tLHPre + Math.round(12 * u);
+            }
+            const availBelowTitle = Math.max(Math.round(220 * u), (heroBoxY + heroBoxH - Math.round(20 * u)) - titleBottomY);
+            drawH = Math.min(Math.round(430 * u), availBelowTitle);
+            drawW = Math.min(Math.round(heroBoxW * 0.42), Math.round(drawH * Math.max(0.62, imgAsp)));
+            drawH = Math.round(drawW / Math.max(0.62, imgAsp));
+            gx = heroBoxX + heroBoxW - drawW / 2 - Math.round(26 * u);
+            gy = heroBoxY + heroBoxH - drawH / 2 - Math.round(20 * u);
+            if (drawShape === 'circle') drawShape = 'rounded';
+            photoRect = {
+              left: gx - drawW / 2,
+              right: gx + drawW / 2,
+              top: gy - drawH / 2,
+              bot: gy + drawH / 2,
+              side: 'right'
+            };
           } else {
             let lrPhotoTopY = heroBoxY + Math.round(20 * u);
             if ((pPos === 'left' || pPos === 'right') && state.dvHeroCustomX === null && mainEv) {
@@ -5826,7 +6142,7 @@
           }
 
           const topicToDraw = state.dvHeroGraphic === 'auto' ? (mainEv ? mainEv.topic : '') : state.dvHeroGraphic;
-          const fitMode = (pPos === 'center' && state.dvHeroCustomX === null) ? 'blur-contain' : 'cover-top';
+          const fitMode = 'cover-top';
           drawFramedImageOrGraphic(ctx, customHeroImgObj, topicToDraw, drawShape, gx, gy, drawW, pal.accent, drawH, fitMode);
           _activeHeroDragRect = { cx: gx, cy: gy, r: Math.max(drawW, drawH) / 2 };
         } else {
@@ -5844,7 +6160,7 @@
 
           const minGap = Math.round(8 * u);
           const hAsc = Math.round(tFontSz * u * 0.72);
-          const hBoxTopVis = (pPos === 'center' && showGraphic && state.dvHeroCustomX === null)
+          const hBoxTopVis = (pPos === 'center' && showGraphic && state.dvHeroCustomX === null && centerPhotoUsedH > 0)
             ? (heroBoxY + centerPhotoUsedH + Math.round(18 * u))
             : (heroBoxY + Math.round(18 * u));
           const hBoxBotVis = heroBoxY + heroBoxH - Math.round(14 * u);
@@ -6012,22 +6328,30 @@
         const showSuvVisual = Boolean(state.suvicharPhotoData) || (state.suvicharGraphic !== 'none');
         let sVisualBottomY = bodyTopY + Math.round(44 * u);
         if (showSuvVisual) {
-          const vSize = Math.min(Math.round((state.suvicharPhotoSize || 200) * u), Math.round(bodyAvailH * 0.36));
-          let sTopic = state.suvicharGraphic || 'auto';
-          if (sTopic === 'auto') {
-            const st = `${state.suvicharText || ''} ${state.suvicharSandesh || ''}`;
-            if (/सूर्य|पहाट|सकाळ|उजेड|किरण/.test(st)) sTopic = 'sun';
-            else if (/ज्ञान|पुस्तक|विद्या|शिक्षण|अभ्यास|वाचन/.test(st)) sTopic = 'book';
-            else if (/शांती|ध्यान|मन|कमळ|प्रार्थना|ईश्वर/.test(st)) sTopic = 'lotus';
-            else if (/दिवा|तेज|प्रकाश|सण/.test(st)) sTopic = 'diya';
-            else if (/राष्ट्र|देश|शिवराय|स्वराज्य/.test(st)) sTopic = 'shivaji';
-            else if (/निसर्ग|झाड|फूल|पाणी/.test(st)) sTopic = 'nature';
-            else sTopic = 'sun';
-          }
-          const vCx = innerX + innerW / 2;
-          const vCy = bodyTopY + Math.round(28 * u) + vSize / 2;
-          drawFramedImageOrGraphic(ctx, suvImg, sTopic, suvImg ? 'rounded' : 'circle', vCx, vCy, vSize, pal.accent);
-          sVisualBottomY = vCy + vSize / 2 + Math.round(28 * u);
+          const heroW = innerW - Math.round(64 * u);
+          const heroH = Math.min(Math.round(heroW * 0.48), Math.round(bodyAvailH * 0.48));
+          const heroX = innerX + Math.round(32 * u);
+          const heroY = bodyTopY + Math.round(24 * u);
+          const sceneImg = suvImg || getSuvicharSceneCanvas(getSuvicharSceneKey());
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(heroX, heroY, heroW, heroH, Math.round(22 * u));
+          ctx.clip();
+          const iw = sceneImg.naturalWidth || sceneImg.width || 960;
+          const ih = sceneImg.naturalHeight || sceneImg.height || 480;
+          const scale = Math.max(heroW / iw, heroH / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          ctx.drawImage(sceneImg, heroX + (heroW - dw) / 2, heroY + (heroH - dh) * 0.25, dw, dh);
+          ctx.restore();
+          ctx.save();
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = Math.max(2, Math.round(4 * u));
+          ctx.beginPath();
+          ctx.roundRect(heroX, heroY, heroW, heroH, Math.round(22 * u));
+          ctx.stroke();
+          ctx.restore();
+          sVisualBottomY = heroY + heroH + Math.round(26 * u);
         }
 
         const sPct = state.suvicharSizePct / 100;
@@ -6450,13 +6774,25 @@
       return out;
     }
 
+    let _dvMsgUsedHistory = [];
     function pickRandom4OtherEvents(mainIdx) {
-      const pool = (state.dvEvents || []).map((_, idx) => idx).filter(idx => idx !== mainIdx);
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+      const allOther = (state.dvEvents || []).map((_, idx) => idx).filter(idx => idx !== mainIdx);
+      if (allOther.length <= 4) return allOther;
+      let unseen = allOther.filter(idx => !_dvMsgUsedHistory.includes(idx));
+      if (unseen.length < 4) {
+        // Keep last picked 4 out of immediate next pick so there's zero back-to-back repeat
+        const recent = _dvMsgUsedHistory.slice(-4);
+        _dvMsgUsedHistory = [];
+        unseen = allOther.filter(idx => !recent.includes(idx));
+        if (unseen.length < 4) unseen = allOther.slice();
       }
-      return pool.slice(0, 4);
+      for (let i = unseen.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
+      }
+      const picked = unseen.slice(0, 4);
+      _dvMsgUsedHistory.push(...picked);
+      return picked;
     }
 
     function appendEventDetailsToLines(lines, ev, bulletIcon) {
@@ -6710,10 +7046,17 @@
       saveState();
     }
 
-    function switchMode(modeName) {
+    function switchMode(modeName, fromUserClick) {
       state.mode = modeName;
+      const isCreator = !!state.creatorModeUnlocked;
       document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`panel-${modeName}`)?.classList.remove('hidden');
+      const bottomWrap = document.getElementById('createBottomActionWrap');
+      if (isCreator || modeName === 'birthday') {
+        document.getElementById(`panel-${modeName}`)?.classList.remove('hidden');
+        if (bottomWrap) bottomWrap.classList.remove('hidden');
+      } else {
+        if (bottomWrap) bottomWrap.classList.add('hidden');
+      }
 
       document.querySelectorAll('.mode-btn').forEach(btn => {
         const active = btn.getAttribute('data-mode') === modeName;
@@ -6722,12 +7065,25 @@
           : 'mode-btn flex flex-col items-center justify-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-2.5 text-center font-bold text-stone-700 hover:bg-stone-100 transition';
       });
 
+      if (modeName === 'suvichar' && !(state.suvicharSandesh || '').trim()) {
+        state.suvicharSandesh = getSuvicharDefaultSandeshByHour();
+        const sSandeshEl = document.getElementById('suvicharSandeshInput');
+        if (sSandeshEl) sSandeshEl.value = state.suvicharSandesh;
+      }
+
+      document.getElementById('step2SendPanchangBanner')?.classList.add('hidden');
       syncContextualBannerQuote(true);
       if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls();
+      if (typeof window.renderBannerSwitcherBar === 'function') window.renderBannerSwitcherBar();
+      if (typeof window.renderBannerSuvicharBar === 'function') window.renderBannerSuvicharBar();
       updateSenderAndProfileUI();
       saveState();
       drawBanner();
       generateWhatsAppMessage();
+
+      if (fromUserClick && !isCreator && (modeName === 'dinvishesh' || modeName === 'suvichar')) {
+        switchTab('banner');
+      }
     }
 
     function handleImageFileUpload(file, onLoaded) {
@@ -7212,7 +7568,7 @@
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
       document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchMode(btn.getAttribute('data-mode')));
+        btn.addEventListener('click', () => switchMode(btn.getAttribute('data-mode'), true));
       });
 
       try {
@@ -8034,7 +8390,7 @@
 
       // WhatsApp Message Tab Buttons
       document.getElementById('whatsappMessageTextarea').addEventListener('input', (e) => renderFormattedMessagePreview(e.target.value));
-      document.getElementById('btnRegenerateMsg').addEventListener('click', () => { generateWhatsAppMessage(); showToast('🔄 मेसेज पुन्हा तयार झाला!'); });
+      document.getElementById('btnRegenerateMsg').addEventListener('click', () => { document.getElementById('step2SendPanchangBanner')?.classList.add('hidden'); generateWhatsAppMessage(); showToast('🔄 मेसेज पुन्हा तयार झाला!'); });
       // Creator Mode Toggle Button & Creator-Only Font Controls Visibility
       const updateCreatorModeBtnUI = () => {
         const btn = document.getElementById('btnCreatorModeToggle');
@@ -8051,6 +8407,16 @@
         document.querySelectorAll('.creator-only-font-ui').forEach((el) => {
           el.classList.toggle('hidden', !unlocked);
         });
+        if (typeof switchMode === 'function' && state && state.mode) {
+          const bottomWrap = document.getElementById('createBottomActionWrap');
+          document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
+          if (unlocked || state.mode === 'birthday') {
+            document.getElementById(`panel-${state.mode}`)?.classList.remove('hidden');
+            if (bottomWrap) bottomWrap.classList.remove('hidden');
+          } else if (bottomWrap) {
+            bottomWrap.classList.add('hidden');
+          }
+        }
       };
       updateCreatorModeBtnUI();
 
@@ -8084,6 +8450,7 @@
         }
       };
       const selectBannerByIndex = (idx) => {
+        document.getElementById('step2SendPanchangBanner')?.classList.add('hidden');
         const evs = state.dvEvents || [];
         if (!evs.length) return;
         const targetIdx = ((idx % evs.length) + evs.length) % evs.length;
@@ -8092,6 +8459,7 @@
           state.dvBannerIndices = [targetIdx, ...state.dvBannerIndices.filter(i => i !== targetIdx)];
         } else {
           state.dvBannerIndices = [targetIdx];
+          state.dvMsgIndices = pickRandom4OtherEvents(targetIdx);
         }
         syncContextualBannerQuote(true);
         saveState();
@@ -8114,6 +8482,100 @@
       });
       window.renderBannerSwitcherBar = renderBannerSwitcherBar;
       renderBannerSwitcherBar();
+
+      // Suvichar Banner Quick Switcher (Category + Prev/Next + Dropdown)
+      const renderBannerSuvicharBar = () => {
+        const bar = document.getElementById('bannerSuvicharSwitcherBar');
+        if (!bar) return;
+        if (state.mode !== 'suvichar') {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        const cat = state.suvicharCategory || 'all';
+        const catSel = document.getElementById('bannerSuvicharCategorySelect');
+        if (catSel) catSel.value = cat;
+        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+        const sel = document.getElementById('bannerSuvicharSelect');
+        const counterEl = document.getElementById('bannerSuvicharCounter');
+        let curPos = filtered.findIndex(x => x.idx === state.suvicharIdx || x.text.trim() === (state.suvicharText || '').trim());
+        if (curPos < 0) curPos = 0;
+        if (counterEl) {
+          counterEl.textContent = `${toMarathiDigits(filtered.length ? curPos + 1 : 0)} / ${toMarathiDigits(filtered.length)}`;
+        }
+        if (sel) {
+          sel.innerHTML = '';
+          filtered.forEach((item, i) => {
+            const opt = document.createElement('option');
+            opt.value = String(item.idx);
+            const shortTxt = item.text.length > 52 ? item.text.slice(0, 52) + '…' : item.text;
+            opt.textContent = `${toMarathiDigits(i + 1)}. ${shortTxt}`;
+            if (i === curPos) opt.selected = true;
+            sel.appendChild(opt);
+          });
+        }
+      };
+      const selectSuvicharByCatalogIdx = (catalogIdx) => {
+        const item = SUVICHAR_CATALOG[catalogIdx] || SUVICHAR_CATALOG[0];
+        if (!item) return;
+        state.suvicharIdx = SUVICHAR_CATALOG.indexOf(item);
+        state.suvicharText = item.text;
+        state.suvicharCustomEdited = false;
+        const ta = document.getElementById('suvicharTextInput');
+        if (ta) ta.value = item.text;
+        if (item.cat === 'time_wish' && item.scene) {
+          const map = {
+            morning: 'सुप्रभात! आजचा दिवस आपणास आनंद, उत्तम आरोग्य आणि यश घेऊन येवो हीच सदिच्छा!',
+            afternoon: 'शुभ दुपार! आपल्या कामात उत्साह आणि यश सदैव कायम राहो!',
+            evening: 'शुभ संध्याकाळ! ही सायंकाळ आपल्या कुटुंबात सुख, शांती आणि समाधान घेऊन येवो!',
+            night: 'शुभ रात्री! उद्याची नवी पहाट नवा उत्साह आणि आनंद घेऊन येवो!'
+          };
+          if (map[item.scene]) {
+            state.suvicharSandesh = map[item.scene];
+            const sInp = document.getElementById('suvicharSandeshInput');
+            if (sInp) sInp.value = state.suvicharSandesh;
+          }
+        }
+        renderSuvicharOptions();
+        renderBannerSuvicharBar();
+        saveState();
+        drawBanner();
+        generateWhatsAppMessage();
+      };
+      document.getElementById('bannerSuvicharCategorySelect')?.addEventListener('change', (e) => {
+        state.suvicharCategory = e.target.value;
+        const createCat = document.getElementById('suvicharCategorySelect');
+        if (createCat) createCat.value = state.suvicharCategory;
+        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => state.suvicharCategory === 'all' || item.cat === state.suvicharCategory);
+        if (filtered.length > 0) {
+          selectSuvicharByCatalogIdx(filtered[0].idx);
+        } else {
+          renderBannerSuvicharBar();
+        }
+      });
+      document.getElementById('bannerSuvicharSelect')?.addEventListener('change', (e) => {
+        selectSuvicharByCatalogIdx(Number(e.target.value) || 0);
+      });
+      document.getElementById('btnBannerPrevSuv')?.addEventListener('click', () => {
+        const cat = state.suvicharCategory || 'all';
+        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+        if (!filtered.length) return;
+        let curPos = filtered.findIndex(x => x.idx === state.suvicharIdx || x.text.trim() === (state.suvicharText || '').trim());
+        if (curPos < 0) curPos = 0;
+        const prev = filtered[(curPos - 1 + filtered.length) % filtered.length];
+        selectSuvicharByCatalogIdx(prev.idx);
+      });
+      document.getElementById('btnBannerNextSuv')?.addEventListener('click', () => {
+        const cat = state.suvicharCategory || 'all';
+        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+        if (!filtered.length) return;
+        let curPos = filtered.findIndex(x => x.idx === state.suvicharIdx || x.text.trim() === (state.suvicharText || '').trim());
+        if (curPos < 0) curPos = 0;
+        const next = filtered[(curPos + 1) % filtered.length];
+        selectSuvicharByCatalogIdx(next.idx);
+      });
+      window.renderBannerSuvicharBar = renderBannerSuvicharBar;
+      renderBannerSuvicharBar();
 
       document.getElementById('btnCreatorModeToggle')?.addEventListener('click', () => {
         if (state.creatorModeUnlocked) {
@@ -8258,7 +8720,11 @@
       });
       document.getElementById('btnStep2SendPanchangWa')?.addEventListener('click', () => {
         const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
-        if (p) window.open(`https://wa.me/?text=${encodeURIComponent(p)}`, '_blank');
+        document.getElementById('step2SendPanchangBanner')?.classList.add('hidden');
+        if (p) {
+          window.open(`https://wa.me/?text=${encodeURIComponent(p)}`, '_blank');
+          showToast('✅ दोन्ही मेसेज पाठवण्याची पायरी पूर्ण झाली!');
+        }
       });
 
       document.getElementById('btnCopyMessage').addEventListener('click', () => {
