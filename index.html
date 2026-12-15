@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.066</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.067</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -725,7 +725,7 @@
             </select>
           </div>
 
-          <div>
+          <div class="creator-only-font-ui hidden">
             <label for="bannerSizeSelect" class="mb-1 block text-xs font-extrabold text-amber-950">📐 बॅनर साईझ (Banner Size):</label>
             <select id="bannerSizeSelect" class="w-full rounded-xl border-2 border-indigo-300 bg-indigo-50/60 px-3 py-2 text-xs font-extrabold text-stone-900 focus:border-indigo-600 focus:outline-none sm:text-sm">
               <option value="auto">✨ ऑटो साईज (६०+ वाचनीय मोठे अक्षर • आपोआप)</option>
@@ -875,7 +875,7 @@
       </div>
 
       <!-- Quick Controls Window Directly Below Banner Canvas -->
-      <div id="bannerBottomQuickWindow" class="mx-auto mt-3 max-w-4xl rounded-2xl border border-amber-300 bg-white p-3 shadow-sm sm:p-4 space-y-2.5">
+      <div id="bannerBottomQuickWindow" class="creator-only-font-ui hidden mx-auto mt-3 max-w-4xl rounded-2xl border border-amber-300 bg-white p-3 shadow-sm sm:p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-1.5">
           <h3 class="text-xs font-extrabold text-amber-950 sm:text-sm">🖼️ फोटो साईझ, जागा व आकार <span class="creator-only-font-ui hidden text-indigo-900">(+ फॉन्ट व उभी मांडणी)</span></h3>
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1004,8 +1004,40 @@
           <span class="hidden sm:inline text-[10px] font-semibold text-emerald-700">RDSP_Dinvishesh_App</span>
         </label>
 
-        <!-- Quick Message Alignment & B/I/U Bar (Synced with Banner Studio) -->
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-2.5 space-y-2">
+        <!-- TOP Action Bar: All Message & Panchang Copy/Send Buttons Right at the Top -->
+        <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-2.5 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnCopyMessage" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-stone-800 py-2.5 text-xs font-extrabold text-white shadow hover:bg-stone-900 active:scale-95 transition sm:text-sm">
+              <span>📋</span> <span>मेसेज कॉपी करा</span>
+            </button>
+            <button id="btnSendWhatsAppText" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-green-600 py-2.5 text-xs font-extrabold text-white shadow hover:bg-green-700 active:scale-95 transition sm:text-sm">
+              <span>📲</span> <span>WhatsApp मेसेज पाठवा</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnCopyPanchangMsg" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-amber-800 py-2 text-xs font-extrabold text-white shadow hover:bg-amber-900 active:scale-95 transition">
+              <span>📋</span> <span>पंचांग कॉपी करा</span>
+            </button>
+            <button id="btnSendPanchangWhatsApp" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 py-2 text-xs font-extrabold text-white shadow hover:bg-emerald-800 active:scale-95 transition">
+              <span>📲</span> <span>पंचांग WhatsApp पाठवा</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-emerald-200/80">
+            <button id="btnCopyCombinedMsg" type="button" class="flex items-center justify-center gap-1 rounded-xl border border-stone-300 bg-white py-2 text-[11px] font-extrabold text-stone-800 hover:bg-stone-100">
+              <span>📋</span> <span>दोन्ही वेगळे कॉपी करा</span>
+            </button>
+            <button id="btnSendCombinedWhatsApp" type="button" class="flex items-center justify-center gap-1 rounded-xl border border-green-500 bg-green-100 py-2 text-[11px] font-extrabold text-green-950 hover:bg-green-200">
+              <span>📲</span> <span>दोन्ही वेगळे WhatsApp पाठवा</span>
+            </button>
+          </div>
+          <div id="step2SendPanchangBanner" class="hidden rounded-xl border-2 border-amber-500 bg-amber-100 p-2 text-center space-y-1.5">
+            <p class="text-[11px] font-extrabold text-amber-950">✅ मेसेज १ पाठवला व पंचांग कॉपी झाले! आता स्वतंत्र पंचांग पाठवण्यासाठी खाली क्लिक करा:</p>
+            <button id="btnStep2SendPanchangWa" type="button" class="w-full rounded-lg bg-emerald-700 py-2 text-xs font-extrabold text-white shadow hover:bg-emerald-800">📲 मेसेज २ (आजचे पंचांग) WhatsApp वर पाठवा</button>
+          </div>
+        </div>
+
+        <!-- Creator-Only Message Alignment & B/I/U Bar (Hidden for standard users) -->
+        <div class="creator-only-font-ui hidden rounded-xl border border-indigo-200 bg-indigo-50/60 p-2.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-1.5">
               <span class="text-[11px] font-extrabold text-indigo-950">मेसेज शैली:</span>
@@ -1036,22 +1068,13 @@
           </div>
         </div>
 
-        <!-- Unified Single-Flow Rich Message Preview Card -->
-        <div id="formattedMessageLiveBox" class="rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-amber-50/40 p-3.5 text-stone-900 shadow-inner space-y-1.5"></div>
+        <!-- Unified Single-Flow Rich Message Preview Card (60+ Large Readable Justified Font) -->
+        <div id="formattedMessageLiveBox" class="rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-amber-50/40 p-4 text-stone-900 shadow-inner space-y-2 text-base sm:text-lg leading-relaxed"></div>
 
         <!-- Editable Raw WhatsApp Message Box 1 (Main Dinvishesh / Occasion) -->
         <div>
           <label for="whatsappMessageTextarea" class="mb-1 block text-xs font-bold text-stone-600">✍️ मेसेज १ — मुख्य मेसेज (पंचांगविरहित • आवश्यक असल्यास संपादित करा):</label>
-          <textarea id="whatsappMessageTextarea" rows="11" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-xs leading-relaxed text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none sm:text-sm"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="btnCopyMessage" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-stone-800 py-2.5 text-xs font-extrabold text-white shadow hover:bg-stone-900 active:scale-95 transition sm:text-sm">
-            <span>📋</span> <span>मेसेज कॉपी करा</span>
-          </button>
-          <button id="btnSendWhatsAppText" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-green-600 py-2.5 text-xs font-extrabold text-white shadow hover:bg-green-700 active:scale-95 transition sm:text-sm">
-            <span>📲</span> <span>WhatsApp वर पाठवा</span>
-          </button>
+          <textarea id="whatsappMessageTextarea" rows="11" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-sm leading-relaxed text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none sm:text-base"></textarea>
         </div>
 
         <!-- Separate Box 2: Independent Panchang Message -->
@@ -1060,23 +1083,7 @@
             <label for="whatsappPanchangTextarea" class="text-xs font-extrabold text-amber-950">🗓️ मेसेज २ — आजचे संपूर्ण पंचांग (स्वतंत्र मेसेज):</label>
             <span class="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-950">वेगळा पाठवण्यासाठी</span>
           </div>
-          <textarea id="whatsappPanchangTextarea" rows="7" class="w-full rounded-xl border border-amber-300 bg-white p-2.5 text-xs leading-relaxed text-stone-800 focus:border-amber-600 focus:outline-none sm:text-sm"></textarea>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btnCopyPanchangMsg" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-amber-800 py-2 text-xs font-extrabold text-white shadow hover:bg-amber-900 active:scale-95 transition">
-              <span>📋</span> <span>पंचांग कॉपी करा</span>
-            </button>
-            <button id="btnSendPanchangWhatsApp" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 py-2 text-xs font-extrabold text-white shadow hover:bg-emerald-800 active:scale-95 transition">
-              <span>📲</span> <span>पंचांग WhatsApp पाठवा</span>
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-amber-200/80">
-            <button id="btnCopyCombinedMsg" type="button" class="flex items-center justify-center gap-1 rounded-lg border border-stone-300 bg-white py-1.5 text-[11px] font-extrabold text-stone-800 hover:bg-stone-100">
-              <span>📋</span> <span>एकत्रित (दोन्ही) कॉपी</span>
-            </button>
-            <button id="btnSendCombinedWhatsApp" type="button" class="flex items-center justify-center gap-1 rounded-lg border border-green-400 bg-green-50 py-1.5 text-[11px] font-extrabold text-green-900 hover:bg-green-100">
-              <span>📲</span> <span>एकत्रित WhatsApp पाठवा</span>
-            </button>
-          </div>
+          <textarea id="whatsappPanchangTextarea" rows="7" class="w-full rounded-xl border border-amber-300 bg-white p-2.5 text-sm leading-relaxed text-stone-800 focus:border-amber-600 focus:outline-none sm:text-base"></textarea>
         </div>
       </div>
     </section>
@@ -1440,7 +1447,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.066</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.067</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1673,7 +1680,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.066';
+    const APP_VERSION = 'V1.067';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -2955,7 +2962,7 @@
       dvHeroGraphic: 'auto',
       dvPhotoPreference: 'person',
       dvHeroShape: 'rounded',
-      dvHeroPos: 'right',
+      dvHeroPos: 'center',
       dvHeroSize: 150,
       dvHeroPhotoData: '',
       dvHeroPhotoOrigData: '',
@@ -3050,10 +3057,18 @@
       if (!state.senderCouplePhotoData) state.senderCouplePhotoData = DEFAULT_COUPLE_AVATAR;
       if (!state.senderFamilyPhotoData) state.senderFamilyPhotoData = DEFAULT_FAMILY_AVATAR;
 
-      if (!state.v1028AutoMigrated || !state.v1061AutoSizeDefaultMigrated) {
+      if (!state.v1061AutoSizeDefaultMigrated) {
         state.bannerSize = 'auto';
-        state.v1028AutoMigrated = true;
         state.v1061AutoSizeDefaultMigrated = true;
+        saveState();
+      }
+      if (!state.v1067CenterHeroMigrated) {
+        state.bannerSize = 'auto';
+        state.dvHeroPos = 'center';
+        state.dvHeroCustomX = null;
+        state.dvHeroCustomY = null;
+        state.v1067CenterHeroMigrated = true;
+        saveState();
       }
       if (!state.v1034DefaultsMigrated) {
         state.dvHeroShape = 'rounded';
@@ -3557,6 +3572,13 @@
             '॥ थोर व्यक्तींच्या जीवनकार्यातून नवी पिढी सदैव प्रेरणा घेत राहते ॥',
             '॥ महान व्यक्तिमत्त्वांचे विचार आणि कृती समाजाला नवी दिशा देतात ॥',
             '॥ मोठ्या स्वप्नांना प्रामाणिक कष्टाची जोड दिली की इतिहास घडतो ॥'
+          );
+        } else {
+          const evIdx = Math.max(0, (state.dvBannerIndices && state.dvBannerIndices[0]) || 0);
+          pool.push(
+            SUVICHAR_LIST[evIdx % SUVICHAR_LIST.length],
+            SUVICHAR_LIST[(evIdx + 3) % SUVICHAR_LIST.length],
+            SUVICHAR_LIST[(evIdx + 7) % SUVICHAR_LIST.length]
           );
         }
         if (pool.length > 0) return Array.from(new Set(pool));
@@ -4077,6 +4099,17 @@
         chk.addEventListener('change', (e) => {
           const i = parseInt(e.target.getAttribute('data-idx'), 10);
           if (e.target.checked) {
+            if (!state.creatorModeUnlocked) {
+              const mainIdx = (state.dvBannerIndices && state.dvBannerIndices[0]);
+              if (i === mainIdx) {
+                e.target.checked = false;
+                return showToast('बॅनरवर निवडलेला दिनविशेष मेसेजमध्ये येत नाही.');
+              }
+              if (state.dvMsgIndices.length >= 4) {
+                e.target.checked = false;
+                return showToast('सामान्य युजरसाठी मेसेजमध्ये कमाल ४ दिनविशेष निवडता येतात.');
+              }
+            }
             if (!state.dvMsgIndices.includes(i)) state.dvMsgIndices.push(i);
           } else {
             state.dvMsgIndices = state.dvMsgIndices.filter(x => x !== i);
@@ -4811,7 +4844,7 @@
       } else ctx.arc(cx, cy, r, 0, Math.PI * 2);
     }
 
-    function drawFramedImageOrGraphic(ctx, imgObj, topic, shape, cx, cy, size, borderColor, boxH) {
+    function drawFramedImageOrGraphic(ctx, imgObj, topic, shape, cx, cy, size, borderColor, boxH, fitMode) {
       const w = size;
       const h = boxH || size;
       ctx.save();
@@ -4823,9 +4856,26 @@
       if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
         const asp = imgObj.width / imgObj.height;
         const boxAsp = w / h;
-        let dw = w, dh = h;
-        if (asp > boxAsp) { dh = h; dw = h * asp; } else { dw = w; dh = w / asp; }
-        ctx.drawImage(imgObj, cx - dw / 2, cy - dh / 2, dw, dh);
+        if (fitMode === 'blur-contain' && asp < boxAsp * 0.92) {
+          // Full-width blurred backdrop (no black bars) + 100% uncropped portrait in front (head never cut)
+          const bgW = w;
+          const bgH = w / asp;
+          ctx.save();
+          if ('filter' in ctx) ctx.filter = 'blur(18px) brightness(0.85)';
+          ctx.drawImage(imgObj, cx - bgW / 2, cy - bgH * 0.25, bgW, bgH);
+          ctx.restore();
+          ctx.fillStyle = 'rgba(255, 251, 235, 0.18)';
+          ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
+          const fgH = h;
+          const fgW = h * asp;
+          ctx.drawImage(imgObj, cx - fgW / 2, cy - fgH / 2, fgW, fgH);
+        } else {
+          let dw = w, dh = h;
+          if (asp > boxAsp) { dh = h; dw = h * asp; } else { dw = w; dh = w / asp; }
+          // Bias portrait cropping toward top (18% from top) so heads/faces are never cut off
+          const yOffset = (dh > h) ? (cy - h / 2 - (dh - h) * 0.18) : (cy - dh / 2);
+          ctx.drawImage(imgObj, cx - dw / 2, yOffset, dw, dh);
+        }
       } else if (topic) {
         drawTopicGraphic(ctx, topic, cx, cy, Math.min(w, h) / 2);
       }
@@ -5512,7 +5562,7 @@
 
         const sumSecOnlyH = secCardHeights.reduce((a, b) => a + b, 0);
         const eqGapEst = Math.round(16 * u);
-        const chromeH = Math.round(456 * u);
+        const chromeH = Math.round(484 * u);
         const secWithEqGapsH = secEvs.length ? ((secEvs.length + 1) * eqGapEst + sumSecOnlyH) : Math.round(14 * u);
         const minAutoH = secEvs.length === 0 ? Math.round(680 * u) : Math.round(920 * u);
         H = Math.max(minAutoH, Math.min(Math.round(3800 * u), chromeH + heroNeededH + secWithEqGapsH));
@@ -5673,7 +5723,7 @@
       ctx.font = `900 ${Math.round(40 * u)}px "${state.titleFont}", "Noto Sans Devanagari", sans-serif`;
       ctx.fillText(modeTitle, W / 2, headerY + Math.round(98 * u), headerCenterMaxW);
 
-      const footerH = Math.round(142 * u);
+      const footerH = Math.round(170 * u);
       const footerY = H - footerH - Math.round(44 * u);
       const quoteH = Math.round(72 * u);
       const quoteY = footerY - quoteH - Math.round(14 * u);
@@ -5776,7 +5826,8 @@
           }
 
           const topicToDraw = state.dvHeroGraphic === 'auto' ? (mainEv ? mainEv.topic : '') : state.dvHeroGraphic;
-          drawFramedImageOrGraphic(ctx, customHeroImgObj, topicToDraw, drawShape, gx, gy, drawW, pal.accent, drawH);
+          const fitMode = (pPos === 'center' && state.dvHeroCustomX === null) ? 'blur-contain' : 'cover-top';
+          drawFramedImageOrGraphic(ctx, customHeroImgObj, topicToDraw, drawShape, gx, gy, drawW, pal.accent, drawH, fitMode);
           _activeHeroDragRect = { cx: gx, cy: gy, r: Math.max(drawW, drawH) / 2 };
         } else {
           _activeHeroDragRect = null;
@@ -6343,9 +6394,9 @@
       let sTextLeft = innerX + Math.round(24 * u);
       const sTextRight = innerX + innerW - Math.round(24 * u);
       if (senderImg) {
-        const sPhotoSize = Math.round(104 * u);
-        drawFramedImageOrGraphic(ctx, senderImg, '', 'rounded', innerX + Math.round(80 * u), footerY + footerH / 2, sPhotoSize, '#fbbf24');
-        sTextLeft = innerX + Math.round(152 * u);
+        const sPhotoSize = Math.round(132 * u);
+        drawFramedImageOrGraphic(ctx, senderImg, '', 'rounded', innerX + Math.round(92 * u), footerY + footerH / 2, sPhotoSize, '#fbbf24');
+        sTextLeft = innerX + Math.round(176 * u);
       }
       const sTextMaxW = Math.max(220, sTextRight - sTextLeft);
       const sTextCenterX = Math.round((sTextLeft + sTextRight) / 2);
@@ -6370,16 +6421,16 @@
       ctx.fillStyle = '#fde047';
       ctx.textAlign = (state.senderAlign === 'left' || state.senderAlign === 'right') ? state.senderAlign : 'center';
       const sAnchorX = ctx.textAlign === 'left' ? sTextLeft : (ctx.textAlign === 'right' ? sTextRight : sTextCenterX);
-      ctx.font = buildCanvasFontString('sender', 21, u);
+      ctx.font = buildCanvasFontString('sender', 25, u);
       ctx.fillText(`${senderInfo.prefix} : 🙏🙏`, sAnchorX, sBaseY, sTextMaxW);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = buildCanvasFontString('sender', senderInfo.mainLine.length > 32 ? 26 : 31, u);
+      ctx.font = buildCanvasFontString('sender', senderInfo.mainLine.length > 32 ? 32 : 38, u);
       ctx.fillText(senderInfo.mainLine, sAnchorX, sBaseY + sStep1, sTextMaxW);
 
       if (senderInfo.role) {
         ctx.fillStyle = '#fde68a';
-        ctx.font = buildCanvasFontString('sender', 22, u);
+        ctx.font = buildCanvasFontString('sender', 25, u);
         ctx.fillText(senderInfo.role, sAnchorX, sBaseY + sStep1 + sStep2, sTextMaxW);
       }
       ctx.restore();
@@ -6399,18 +6450,31 @@
       return out;
     }
 
+    function pickRandom4OtherEvents(mainIdx) {
+      const pool = (state.dvEvents || []).map((_, idx) => idx).filter(idx => idx !== mainIdx);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, 4);
+    }
+
     function appendEventDetailsToLines(lines, ev, bulletIcon) {
-      lines.push(`${bulletIcon} ${formatWhatsAppTextSegment(ev.title, state.titleBold, state.titleItalic)}`);
-      lines.push(`${formatWhatsAppTextSegment(ev.desc, state.bodyBold, state.bodyItalic)}`);
+      lines.push(`${bulletIcon} *${(ev.title || '').trim()}*`);
+      lines.push(`${(ev.desc || '').trim()}`);
       if (inferCategoryKey(ev) === 'festival') {
         if (ev.wishes && ev.wishes !== ev.desc) lines.push(`🎉 *हार्दिक शुभेच्छा:* ${ev.wishes}`);
         lines.push('');
         return;
       }
-      if (ev.lifeIntro) lines.push(`👤 *जीवन परिचय:* ${ev.lifeIntro}`);
-      if (ev.discovery) lines.push(`🔬 *महत्त्वाचा शोध:* ${ev.discovery}`);
-      if (ev.lifeWork) lines.push(`🌟 *जीवनकार्य व योगदान:* ${ev.lifeWork}`);
-      if (ev.awards) lines.push(`🏆 *पुरस्कार व मानसन्मान:* ${ev.awards}`);
+      if (state.creatorModeUnlocked) {
+        if (ev.lifeIntro) lines.push(`👤 *जीवन परिचय:* ${ev.lifeIntro}`);
+        if (ev.discovery) lines.push(`🔬 *महत्त्वाचा शोध:* ${ev.discovery}`);
+        if (ev.lifeWork) lines.push(`🌟 *जीवनकार्य व योगदान:* ${ev.lifeWork}`);
+        if (ev.awards) lines.push(`🏆 *पुरस्कार व मानसन्मान:* ${ev.awards}`);
+      } else {
+        if (ev.lifeWork) lines.push(`🌟 *कार्य परिचय:* ${ev.lifeWork}`);
+      }
       lines.push('');
     }
 
@@ -6437,23 +6501,33 @@
       if (state.mode === 'dinvishesh') {
         const mainIdx = state.dvBannerIndices && state.dvBannerIndices.length ? state.dvBannerIndices[0] : -1;
         const orderedIndices = [];
-        if (mainIdx >= 0 && state.dvEvents[mainIdx] && (state.dvMsgIndices.includes(mainIdx) || state.dvBannerIndices.includes(mainIdx))) {
-          orderedIndices.push(mainIdx);
-        }
-        (state.dvMsgIndices || []).forEach(idx => {
-          if (idx !== mainIdx && state.dvEvents[idx] && !orderedIndices.includes(idx)) {
-            orderedIndices.push(idx);
+        if (state.creatorModeUnlocked) {
+          if (mainIdx >= 0 && state.dvEvents[mainIdx] && (state.dvMsgIndices.includes(mainIdx) || state.dvBannerIndices.includes(mainIdx))) {
+            orderedIndices.push(mainIdx);
           }
-        });
+          (state.dvMsgIndices || []).forEach(idx => {
+            if (idx !== mainIdx && state.dvEvents[idx] && !orderedIndices.includes(idx)) {
+              orderedIndices.push(idx);
+            }
+          });
+        } else {
+          // Standard users: exclude main banner Dinvishesh from message, include up to 4 random other events
+          let otherMsg = (state.dvMsgIndices || []).filter(idx => idx !== mainIdx && state.dvEvents[idx]);
+          if (otherMsg.length === 0 || otherMsg.length > 4) {
+            otherMsg = pickRandom4OtherEvents(mainIdx);
+            state.dvMsgIndices = otherMsg;
+          }
+          orderedIndices.push(...otherMsg.slice(0, 4));
+        }
 
         orderedIndices.forEach((evIdx, pos) => {
           const ev = state.dvEvents[evIdx];
           if (!ev) return;
           const catObj = DINVISHESH_CATEGORIES.find(c => c.key === inferCategoryKey(ev));
-          if (pos === 0 && evIdx === mainIdx) {
+          if (state.creatorModeUnlocked && pos === 0 && evIdx === mainIdx) {
             lines.push(`*⭐ मुख्य दिनविशेष (${catObj ? catObj.label : 'विशेष'})*`);
-          } else if (pos === 1 || (pos === 0 && evIdx !== mainIdx)) {
-            lines.push('*📜 इतर महत्त्वाचे दिनविशेष*');
+          } else if (pos === 0 || (state.creatorModeUnlocked && pos === 1)) {
+            lines.push('*📜 आजचे निवडक महत्त्वाचे दिनविशेष*');
           }
           const k = inferCategoryKey(ev);
           const icon = (k === 'jayanti') ? '🙏' : ((k === 'punyatithi' || k === 'festival') ? '🪔' : (k === 'history' ? '🏛️' : '🔹'));
@@ -6594,16 +6668,16 @@
 
         const p = document.createElement('div');
         if (line.startsWith('✨ ')) {
-          p.className = `rounded-xl bg-amber-100/80 px-2.5 py-1.5 text-xs text-amber-950 sm:text-sm ${suvStyleCls}`;
+          p.className = `rounded-xl bg-amber-100/80 px-3 py-2 text-base font-extrabold text-amber-950 sm:text-lg ${suvStyleCls}`;
           p.textContent = cleanDisplay;
-        } else if (line.startsWith('🔸 ') || line.startsWith('🔹 ') || line.startsWith('*⭐') || line.startsWith('*📜') || line.startsWith('*📅')) {
-          p.className = `text-sm text-amber-950 sm:text-base ${titleStyleCls}`;
+        } else if (line.startsWith('🔸 ') || line.startsWith('🔹 ') || line.startsWith('🙏 ') || line.startsWith('🪔 ') || line.startsWith('🏛️ ') || line.startsWith('*⭐') || line.startsWith('*📜') || line.startsWith('*📅')) {
+          p.className = `text-base font-extrabold text-amber-950 sm:text-lg text-justify`;
           p.textContent = cleanDisplay;
         } else if (line.startsWith('👤 ') || line.startsWith('🔬 ') || line.startsWith('🌟 ') || line.startsWith('🏆 ')) {
-          p.className = `rounded-lg bg-white/90 px-2.5 py-1 text-xs leading-relaxed text-indigo-950 border-l-4 border-amber-500 ${bodyStyleCls}`;
+          p.className = `rounded-lg bg-white/90 px-3 py-1.5 text-sm leading-relaxed text-indigo-950 border-l-4 border-amber-500 text-justify sm:text-base`;
           p.textContent = cleanDisplay;
         } else {
-          p.className = `text-xs leading-relaxed text-stone-800 sm:text-sm ${bodyStyleCls}`;
+          p.className = `text-sm leading-relaxed text-stone-800 text-justify sm:text-base`;
           p.textContent = cleanDisplay;
         }
         box.appendChild(p);
@@ -8019,6 +8093,7 @@
         } else {
           state.dvBannerIndices = [targetIdx];
         }
+        syncContextualBannerQuote(true);
         saveState();
         renderDinvisheshList();
         drawBanner();
@@ -8167,14 +8242,23 @@
         const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
         const combined = p ? `${m}\n\n━━━━━━━━━━━━━━\n${p}` : m;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(combined).then(() => showToast('📋 एकत्रित मेसेज कॉपी झाला!'));
+          navigator.clipboard.writeText(combined).then(() => showToast('📋 मुख्य मेसेज व पंचांग कॉपी झाले!'));
         }
       });
       document.getElementById('btnSendCombinedWhatsApp')?.addEventListener('click', () => {
         const m = (document.getElementById('whatsappMessageTextarea')?.value || '').trim();
         const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
-        const combined = p ? `${m}\n\n━━━━━━━━━━━━━━\n${p}` : m;
-        window.open(`https://wa.me/?text=${encodeURIComponent(combined)}`, '_blank');
+        if (p && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(p).catch(() => {});
+        }
+        const step2 = document.getElementById('step2SendPanchangBanner');
+        if (step2 && p) step2.classList.remove('hidden');
+        if (m) window.open(`https://wa.me/?text=${encodeURIComponent(m)}`, '_blank');
+        if (p) showToast('📲 मेसेज १ WhatsApp वर उघडला! परत आल्यावर पंचांग पाठवण्यासाठी पिवळे बटण दाबा.');
+      });
+      document.getElementById('btnStep2SendPanchangWa')?.addEventListener('click', () => {
+        const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
+        if (p) window.open(`https://wa.me/?text=${encodeURIComponent(p)}`, '_blank');
       });
 
       document.getElementById('btnCopyMessage').addEventListener('click', () => {
