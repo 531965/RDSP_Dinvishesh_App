@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.073</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.075</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -634,6 +634,7 @@
         </div>
       </div>
 
+      <div id="createBottomActionWrap" class="space-y-4">
       <!-- SHARED: Banner Suvichar, Greeting Time, Panchang & Quick Sender Switcher -->
       <div class="rounded-2xl border border-amber-200 bg-white p-3 shadow-sm sm:p-4 space-y-3.5">
         <h3 class="text-xs font-extrabold uppercase tracking-wide text-amber-900">२. सुविचार, वेळेनुसार अभिवादन, पंचांग व शुभेच्छुक निवड</h3>
@@ -669,8 +670,7 @@
           <input id="panchangExtraInput" type="text" placeholder="अतिरिक्त पंचांग / व्रत-सण टीप (ऐच्छिक, उदा. संकष्टी चतुर्थी / एकादशी / पौर्णिमा)" class="mt-1 w-full rounded-xl border border-amber-300 bg-white px-2.5 py-1.5 text-xs text-stone-800 focus:border-amber-600 focus:outline-none" />
         </div>
 
-      <div id="createBottomActionWrap" class="space-y-4">
-        <!-- Quick Sender Switcher Card -->
+              <!-- Quick Sender Switcher Card -->
         <div class="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/80 to-stone-50 p-3 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-amber-950 sm:text-sm">✍️ शुभेच्छुक / निवेदक निवडा (फोटो व नाव स्वयंचलित येईल):</span>
@@ -1287,7 +1287,7 @@
   </main>
 
   <!-- Floating Quick Navigation Dock (Right-Side Vertical Center • Shows the other 2 main tabs) -->
-  <div id="floatingNavDock" class="fixed right-1.5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2">
+  <div id="floatingNavDock" class="fixed left-1.5 top-[75%] -translate-y-1/2 z-40 flex flex-col gap-1.5">
     <button id="btnFloatCreate" type="button" title="तयार करा" class="hidden inline-flex items-center gap-1 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-600 to-orange-700 px-2.5 py-2 text-[11px] font-extrabold text-white shadow-xl hover:opacity-95 active:scale-95 transition">
       <span>📝</span><span>तयार करा</span>
     </button>
@@ -1483,7 +1483,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.073</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.075</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1716,7 +1716,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.073';
+    const APP_VERSION = 'V1.075';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -1877,68 +1877,116 @@
     }
 
     const SUVICHAR_CATALOG = [
-      // १. वेळेनुसार शुभ संदेश व सुविचार
+      // १. वेळेनुसार शुभ संदेश व सुविचार (सकाळ, दुपार, संध्याकाळ, रात्र)
       { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'सुप्रभात! प्रत्येक नवीन पहाट नवीन संधी, नवा उत्साह आणि नवीन आशा घेऊन येते.' },
       { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'सकाळची सकारात्मक सुरुवात संपूर्ण दिवसाला यशस्वी, आनंदी आणि मंगलमय बनवते.' },
       { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'सूर्योदय आपल्याला शिकवतो की कितीही अंधार असला तरी नवी उज्ज्वल पहाट नक्की उगवते.' },
+      { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'हसऱ्या चेहऱ्याने आणि कृतज्ञ मनाने दिवसाची सुरुवात करणे हीच खरी श्रीमंती आहे. सुप्रभात!' },
+      { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'पहाटेची शांतता मनाला नवी ऊर्जा देते आणि दिवसभर आनंदी राहण्याचे बळ देते. शुभ सकाळ!' },
       { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'शुभ दुपार! कठोर परिश्रम आणि शांत मन हेच दुपारच्या कामात यशाचे खरे गमक आहे.' },
       { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'दुपारचा प्रखर सूर्य सांगतो की ध्येयाकडे वाटचाल करताना ऊर्जा आणि सातत्य कधीही कमी होऊ देऊ नका.' },
       { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'तुमची आजची मेहनत उद्याच्या सुखाचा पाया घडवते — शुभ दुपार!' },
+      { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'थोडंसं हसा, सकारात्मक रहा आणि आत्मविश्वासाने पुढचे पाऊल टाका. शुभ दुपार!' },
       { cat: 'time_wish', author: 'संध्याकाळ (५ ते ८)', timeSlot: 'evening', scene: 'evening', text: 'शुभ संध्याकाळ! ही शांत सायंकाळ आपल्या कुटुंबात सुख, समाधान आणि सौख्य घेऊन येवो.' },
       { cat: 'time_wish', author: 'संध्याकाळ (५ ते ८)', timeSlot: 'evening', scene: 'evening', text: 'संध्याकाळचा दिवा आठवण करून देतो की दिवसभराच्या धावपळीनंतर कुटुंबासोबतचा जिव्हाळा हाच खरा आनंद आहे.' },
+      { cat: 'time_wish', author: 'संध्याकाळ (५ ते ८)', timeSlot: 'evening', scene: 'evening', text: 'मावळता सूर्य आपल्याला शिकवतो की प्रत्येक दिवसाचा शेवटही सुंदर आणि शांत असावा. शुभ संध्याकाळ!' },
       { cat: 'time_wish', author: 'रात्र (८ ते ५)', timeSlot: 'night', scene: 'night', text: 'शुभ रात्री! रात्रीची शांतता दिवसभरातील चांगल्या गोष्टींबद्दल आभार मानण्याची संधी देते.' },
       { cat: 'time_wish', author: 'रात्र (८ ते ५)', timeSlot: 'night', scene: 'night', text: 'शांत झोप आणि उद्याच्या नव्या स्वप्नांची गोड उमेद हीच खरी रात्रीची विश्रांती आहे. शुभ रात्री!' },
+      { cat: 'time_wish', author: 'रात्र (८ ते ५)', timeSlot: 'night', scene: 'night', text: 'आजची चिंता विसरून उद्याच्या नव्या उत्साहाची तयारी करूया — मंगलमय शुभ रात्री!' },
 
       // २. थोर संत व महात्मे यांचे विचार
       { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'जे का रंजले गांजले, त्यासी म्हणे जो आपुले। तोचि साधु ओळखावा, देव तेथेचि जाणावा॥ — संत तुकाराम महाराज' },
       { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'वृक्षवल्ली आम्हां सोयरीं वनचरें। पक्षी ही सुस्वरें आळविती॥ — संत तुकाराम महाराज' },
       { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'बोले तैसा चाले त्याची वंदावी पाऊलें। — संत तुकाराम महाराज' },
+      { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'मन करा रे प्रसन्न, सर्व सिद्धीचे कारण। — संत तुकाराम महाराज' },
+      { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'दया तिचे नाव भूतांचे पाळण। आणिक निर्दाळण कंटकांचे॥ — संत तुकाराम महाराज' },
+      { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'रात्रंदिन आम्हा युद्धाचा प्रसंग। अंतर्बाह्य जग आणि मन॥ — संत तुकाराम महाराज' },
       { cat: 'saints', author: 'संत ज्ञानेश्वर महाराज', scene: 'saints', text: 'जो जे वांछिल तो ते लाहो, प्राणिजात। विश्वस्वधर्मसूर्ये पाहो॥ — संत ज्ञानेश्वर महाराज' },
       { cat: 'saints', author: 'संत ज्ञानेश्वर महाराज', scene: 'saints', text: 'हे विश्वचि माझे घर, ऐसी मती जयाची स्थिर। किंबहुना चराचर, आपणचि जाहला॥ — संत ज्ञानेश्वर महाराज' },
+      { cat: 'saints', author: 'संत ज्ञानेश्वर महाराज', scene: 'saints', text: 'दुरितांचे तिमिर जावो, विश्व स्वधर्मसूर्ये पाहो। — संत ज्ञानेश्वर महाराज' },
+      { cat: 'saints', author: 'संत ज्ञानेश्वर महाराज', scene: 'saints', text: 'अवघाचि संसार सुखाचा करीन। आनंदे भरीन तिन्ही लोक॥ — संत ज्ञानेश्वर महाराज' },
       { cat: 'saints', author: 'समर्थ रामदास स्वामी', scene: 'saints', text: 'केल्याने होत आहे रे, आधी केलेची पाहिजे। यत्न तो देव जाणावा, अंतरी धरिता बरे॥ — समर्थ रामदास स्वामी' },
       { cat: 'saints', author: 'समर्थ रामदास स्वामी', scene: 'saints', text: 'मना सज्जना भक्तीपंथेचि जावे। तरी श्रीहरी पाविजेतो स्वभावे॥ — समर्थ रामदास स्वामी' },
+      { cat: 'saints', author: 'समर्थ रामदास स्वामी', scene: 'saints', text: 'जनीं निंद्य तें सर्व सोडूनि द्यावें। जनीं वंद्य तें सर्व भावें करावें॥ — समर्थ रामदास स्वामी' },
+      { cat: 'saints', author: 'समर्थ रामदास स्वामी', scene: 'saints', text: 'नको रे मना क्रोध हा खेदकारी। नको रे मना काम नाना विकारी॥ — समर्थ रामदास स्वामी' },
       { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'उठा, जागे व्हा आणि ध्येय साध्य होईपर्यंत थांबू नका! — स्वामी विवेकानंद' },
       { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'सर्व शक्ती तुमच्या आत आहे; तुम्ही काहीही करू शकता, फक्त स्वतःवर विश्वास ठेवा. — स्वामी विवेकानंद' },
+      { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'दिवसातून एकदा तरी स्वतःशी संवाद साधा, अन्यथा जगातील एका उत्तम व्यक्तीला भेटण्यास तुम्ही मुकाल. — स्वामी विवेकानंद' },
+      { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'विचार हेच आपले आयुष्य घडवतात; त्यामुळे सदैव उच्च आणि सकारात्मक विचार करा. — स्वामी विवेकानंद' },
+      { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'सामर्थ्य हेच जीवन आहे आणि दुर्बलता हाच मृत्यू आहे! — स्वामी विवेकानंद' },
       { cat: 'saints', author: 'महात्मा गांधी', scene: 'saints', text: 'जगात तुम्हाला जो बदल पाहायचा आहे, त्याची सुरुवात स्वतःपासून करा. — महात्मा गांधी' },
+      { cat: 'saints', author: 'महात्मा गांधी', scene: 'saints', text: 'क्षमा करणे हे बलवानांचे लक्षण आहे; दुर्बलांना कधीही क्षमा करता येत नाही. — महात्मा गांधी' },
+      { cat: 'saints', author: 'महात्मा गांधी', scene: 'saints', text: 'असे जगा की उद्या तुमचा शेवटचा दिवस आहे आणि असे शिका की तुम्ही कायम जगणार आहात. — महात्मा गांधी' },
       { cat: 'saints', author: 'भगवान गौतम बुद्ध', scene: 'saints', text: 'अत्त दीप भव — स्वतःचा मार्ग स्वतःच्या ज्ञानाच्या प्रकाशाने उजळून टाका. — भगवान गौतम बुद्ध' },
+      { cat: 'saints', author: 'भगवान गौतम बुद्ध', scene: 'saints', text: 'शांती ही बाहेरून नाही, तर आपल्या अंतर्मनातून येते; तिचा शोध बाहेर घेऊ नका. — भगवान गौतम बुद्ध' },
+      { cat: 'saints', author: 'भगवान गौतम बुद्ध', scene: 'saints', text: 'द्वेषाने द्वेष कधीच संपत नाही, तर फक्त प्रेमानेच द्वेष संपतो. — भगवान गौतम बुद्ध' },
       { cat: 'saints', author: 'संत गाडगे महाराज', scene: 'saints', text: 'देव दगडात नसून तो दीन-दुबळ्या माणसांच्या सेवेत आहे. — संत गाडगे महाराज' },
+      { cat: 'saints', author: 'संत गाडगे महाराज', scene: 'saints', text: 'अज्ञान, अंधश्रद्धा आणि व्यसनापासून दूर राहा; शिक्षण हेच खरे प्रगतीचे साधन आहे. — संत गाडगे महाराज' },
 
       // ३. थोर समाजसुधारक व क्रांतिकारक वाक्ये
       { cat: 'reformers', author: 'छत्रपती शिवाजी महाराज', scene: 'reformers', text: 'शत्रूच्या संख्येपेक्षा स्वतःच्या ध्येयावरील निष्ठा आणि धैर्य मोठे असते. — छत्रपती शिवाजी महाराज' },
       { cat: 'reformers', author: 'छत्रपती शिवाजी महाराज', scene: 'reformers', text: 'रयतेच्या भाजीच्या देठालाही धक्का लागता कामा नये, हीच खरी स्वराज्याची नीती! — छत्रपती शिवाजी महाराज' },
+      { cat: 'reformers', author: 'छत्रपती शिवाजी महाराज', scene: 'reformers', text: 'कठीण काळातही डगमगू नका; ध्येय स्पष्ट असेल तर मार्ग आपोआप सापडतो. — छत्रपती शिवाजी महाराज' },
+      { cat: 'reformers', author: 'छत्रपती शिवाजी महाराज', scene: 'reformers', text: 'जेव्हा मन खंबीर असते, तेव्हा कोणताही गड जिंकणे अशक्य नसते! — छत्रपती शिवाजी महाराज' },
       { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'शिक्षण हे वाघिणीचे दूध आहे; जो ते प्राशन करेल तो गुरगुरल्याशिवाय राहणार नाही! — डॉ. बाबासाहेब आंबेडकर' },
       { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'शिका, संघटित व्हा आणि संघर्ष करा! — डॉ. बाबासाहेब आंबेडकर' },
+      { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'मी असा धर्म मानतो जो स्वातंत्र्य, समता आणि बंधुभाव शिकवतो. — डॉ. बाबासाहेब आंबेडकर' },
+      { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'आयुष्य मोठे असण्यापेक्षा ते महान असणे अधिक महत्त्वाचे आहे. — डॉ. बाबासाहेब आंबेडकर' },
+      { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'बुद्धीचा विकास हाच मानवी अस्तित्वाचा अंतिम उद्देश असला पाहिजे. — डॉ. बाबासाहेब आंबेडकर' },
       { cat: 'reformers', author: 'महात्मा जोतीराव फुले', scene: 'reformers', text: 'विद्येविना मती गेली, मतीविना नीती गेली; इतके अनर्थ एका अविद्येने केले! — महात्मा जोतीराव फुले' },
       { cat: 'reformers', author: 'महात्मा जोतीराव फुले', scene: 'reformers', text: 'सत्य हाच खरा धर्म आणि समता हाच मानवतेचा आधार आहे. — महात्मा जोतीराव फुले' },
+      { cat: 'reformers', author: 'महात्मा जोतीराव फुले', scene: 'reformers', text: 'निर्मिकाने सर्व मानवांना समान निर्माण केले आहे; कोणीही उच्च किंवा नीच नाही. — महात्मा जोतीराव फुले' },
       { cat: 'reformers', author: 'क्रांतिज्योती सावित्रीबाई फुले', scene: 'reformers', text: 'स्वाभिमानाने जगण्यासाठी शिक्षण घ्या आणि अज्ञानाचा अंधार दूर करा. — क्रांतिज्योती सावित्रीबाई फुले' },
+      { cat: 'reformers', author: 'क्रांतिज्योती सावित्रीबाई फुले', scene: 'reformers', text: 'जा उठा, जागे व्हा, शिका आणि स्वतःचे नशीब स्वतः घडवा! — क्रांतिज्योती सावित्रीबाई फुले' },
+      { cat: 'reformers', author: 'क्रांतिज्योती सावित्रीबाई फुले', scene: 'reformers', text: 'स्त्री शिक्षित झाली तर संपूर्ण कुटुंब आणि समाज प्रगतीच्या दिशेने वाटचाल करतो. — क्रांतिज्योती सावित्रीबाई फुले' },
       { cat: 'reformers', author: 'लोकमान्य बाळ गंगाधर टिळक', scene: 'reformers', text: 'स्वराज्य हा माझा जन्मसिद्ध हक्क आहे आणि तो मी मिळवणारच! — लोकमान्य बाळ गंगाधर टिळक' },
+      { cat: 'reformers', author: 'लोकमान्य बाळ गंगाधर टिळक', scene: 'reformers', text: 'आपली परिस्थिती बदलण्याची ताकद आपल्याच विचारांत आणि प्रयत्नांत असते. — लोकमान्य टिळक' },
       { cat: 'reformers', author: 'राजर्षी शाहू महाराज', scene: 'reformers', text: 'सामाजिक समता आणि शिक्षणाशिवाय देशाची खरी प्रगती शक्य नाही. — राजर्षी शाहू महाराज' },
+      { cat: 'reformers', author: 'राजर्षी शाहू महाराज', scene: 'reformers', text: 'प्रत्येक समाजातील शेवटच्या घटकाला न्याय व संधी मिळाली पाहिजे, हेच खरे लोककल्याण! — राजर्षी शाहू महाराज' },
 
       // ४. थोर शास्त्रज्ञ व विचारवंतांची वाक्ये
       { cat: 'scientists', author: 'डॉ. ए. पी. जे. अब्दुल कलाम', scene: 'scientists', text: 'स्वप्ने ती नाहीत जी तुम्हाला झोपेत पडतात; स्वप्ने ती आहेत जी तुम्हाला झोपू देत नाहीत! — डॉ. ए. पी. जे. अब्दुल कलाम' },
       { cat: 'scientists', author: 'डॉ. ए. पी. जे. अब्दुल कलाम', scene: 'scientists', text: 'जर तुम्हाला सूर्यासारखे चमकायचे असेल, तर आधी सूर्यासारखे जळायला शिका. — डॉ. ए. पी. जे. अब्दुल कलाम' },
+      { cat: 'scientists', author: 'डॉ. ए. पी. जे. अब्दुल कलाम', scene: 'scientists', text: 'अपयश मला कधीच हरवू शकत नाही, कारण जिंकण्याचा माझा निर्धार त्याहून अधिक मजबूत आहे. — डॉ. ए. पी. जे. अब्दुल कलाम' },
+      { cat: 'scientists', author: 'डॉ. ए. पी. जे. अब्दुल कलाम', scene: 'scientists', text: 'आकाशाकडे पाहा, आपण एकटे नाही; संपूर्ण ब्रह्मांड स्वप्ने पाहणाऱ्यांना साथ देते. — डॉ. ए. पी. जे. अब्दुल कलाम' },
       { cat: 'scientists', author: 'अल्बर्ट आइन्स्टाइन', scene: 'scientists', text: 'कल्पनाशक्ती ही ज्ञानापेक्षा अधिक महत्त्वाची असते, कारण ती नव्या शोधांची जननी आहे. — अल्बर्ट आइन्स्टाइन' },
+      { cat: 'scientists', author: 'अल्बर्ट आइन्स्टाइन', scene: 'scientists', text: 'ज्या व्यक्तीने कधीच चूक केली नाही, तिने कधीच काहीतरी नवीन करण्याचा प्रयत्न केला नाही. — अल्बर्ट आइन्स्टाइन' },
+      { cat: 'scientists', author: 'अल्बर्ट आइन्स्टाइन', scene: 'scientists', text: 'आयुष्य हे सायकल चालवण्यासारखे आहे; संतुलन टिकवण्यासाठी सतत पुढे चालत राहावे लागते. — अल्बर्ट आइन्स्टाइन' },
       { cat: 'scientists', author: 'डॉ. सी. व्ही. रमण', scene: 'scientists', text: 'जिज्ञासा, निरीक्षण आणि प्रामाणिक प्रयोग हेच विज्ञानाचे खरे बळ आहे. — डॉ. सी. व्ही. रमण' },
+      { cat: 'scientists', author: 'डॉ. सी. व्ही. रमण', scene: 'scientists', text: 'विज्ञानाचे खरे सौंदर्य महागड्या उपकरणांत नाही, तर तीक्ष्ण विचारशक्तीत असते. — डॉ. सी. व्ही. रमण' },
       { cat: 'scientists', author: 'मेरी क्युरी', scene: 'scientists', text: 'आयुष्यात घाबरण्यासारखे काहीच नसते, फक्त प्रत्येक गोष्टीला समजून घेण्याची गरज असते. — मेरी क्युरी' },
+      { cat: 'scientists', author: 'मेरी क्युरी', scene: 'scientists', text: 'प्रगतीचा मार्ग कधीच सोपा नसतो, पण चिकाटीने कोणतेही शिखर गाठता येते. — मेरी क्युरी' },
       { cat: 'scientists', author: 'डॉ. होमी भाभा', scene: 'scientists', text: 'प्रगत विज्ञान आणि स्वावलंबन हेच बलशाली राष्ट्राचे खरे आधारस्तंभ आहेत. — डॉ. होमी भाभा' },
 
-      // ५. थोर साहित्यिक व कवी
-      { cat: 'literature', author: 'कुसुमाग्रज', scene: 'inspiration', text: 'ओळखलंत का सर मला? पावसात आला कोणी... अनंत आमुची ध्येयासक्ती, अनंत आमुची आशा! — कुसुमाग्रज' },
+      // ५. थोर साहित्यिक व कलाक्षेत्रातील विचार
+      { cat: 'literature', author: 'कुसुमाग्रज', scene: 'inspiration', text: 'अनंत आमुची ध्येयासक्ती, अनंत आमुची आशा! किनारा तुला पामराला... — कुसुमाग्रज' },
+      { cat: 'literature', author: 'कुसुमाग्रज', scene: 'inspiration', text: 'माणसाचे मोठेपण त्याच्या पदात नसून त्याच्या संवेदनशील मनात असते. — कुसुमाग्रज' },
       { cat: 'literature', author: 'पु. ल. देशपांडे', scene: 'inspiration', text: 'जीवन हे आनंदाने जगायचे असते; हसऱ्या मनाने संकटेही छोटी होतात. — पु. ल. देशपांडे' },
+      { cat: 'literature', author: 'पु. ल. देशपांडे', scene: 'inspiration', text: 'ज्याला दुसऱ्याच्या दुःखात सहभागी होता येते, तोच खरा रसिक आणि खरा माणूस! — पु. ल. देशपांडे' },
+      { cat: 'literature', author: 'पु. ल. देशपांडे', scene: 'inspiration', text: 'जगण्यावर प्रेम करा; प्रत्येक छोट्या आनंदात मोठे सुख लपलेले असते. — पु. ल. देशपांडे' },
       { cat: 'literature', author: 'साने गुरुजी', scene: 'saints', text: 'खरा तो एकचि धर्म, जगाला प्रेम अर्पावे! — साने गुरुजी' },
+      { cat: 'literature', author: 'साने गुरुजी', scene: 'saints', text: 'सुंदर विचार, गोड बोलणे आणि सेवेची वृत्ती हेच जीवनाचे खरे अलंकार आहेत. — साने गुरुजी' },
       { cat: 'literature', author: 'वि. स. खांडेकर', scene: 'inspiration', text: 'माणुसकी हाच सर्वात मोठा दागिना आहे; तो जपणाराच खरा श्रीमंत असतो. — वि. स. खांडेकर' },
+      { cat: 'literature', author: 'वि. स. खांडेकर', scene: 'inspiration', text: 'काट्यांमधून चालल्याशिवाय गुलाबाचे खरे सौंदर्य कधीच कळत नाही. — वि. स. खांडेकर' },
 
       // ६. यश, मेहनत व जीवनमूल्ये
       { cat: 'inspiration', author: 'यश व जिद्द', scene: 'inspiration', text: 'यश हे एका रात्रीत मिळत नाही; ते दररोज केलेल्या प्रामाणिक प्रयत्नांचे फळ असते.' },
       { cat: 'inspiration', author: 'यश व जिद्द', scene: 'inspiration', text: 'संकटे ही माणसाला खचवण्यासाठी नाही, तर त्याची खरी क्षमता सिद्ध करण्यासाठी येतात.' },
+      { cat: 'inspiration', author: 'यश व जिद्द', scene: 'inspiration', text: 'प्रयत्नांमध्ये सातत्य असेल तर अशक्य वाटणारी गोष्टही एक दिवस शक्य होते.' },
+      { cat: 'inspiration', author: 'यश व जिद्द', scene: 'inspiration', text: 'स्वतःवर विश्वास ठेवा; तुम्ही जे मनापासून ठरवता ते पूर्ण करण्याची ताकद तुमच्यात आहे.' },
       { cat: 'inspiration', author: 'वेळ व शिस्त', scene: 'morning', text: 'वेळ आणि शब्द जपून वापरा, कारण गेलेली वेळ आणि बोललेला शब्द पुन्हा परत येत नाही.' },
+      { cat: 'inspiration', author: 'वेळ व शिस्त', scene: 'morning', text: 'वेळेचा योग्य वापर करणारा माणूसच आयुष्यात मोठी उंची गाठतो.' },
       { cat: 'inspiration', author: 'ज्ञान व नम्रता', scene: 'saints', text: 'ज्ञान ही अशी संपत्ती आहे जी वाटल्याने कमी होत नाही, तर अधिकच समृद्ध होते.' },
+      { cat: 'inspiration', author: 'ज्ञान व नम्रता', scene: 'saints', text: 'ज्या वृक्षावर फळे अधिक असतात, तो वृक्ष नेहमीच नम्रपणे झुकलेला असतो.' },
 
       // ७. नाती, संस्कार व मैत्री
       { cat: 'family_values', author: 'कुटुंब व आई-वडील', scene: 'evening', text: 'आई-वडिलांचा आशीर्वाद आणि कुटुंबाचा आधार ही जगातील सर्वात मोठी श्रीमंती आहे.' },
       { cat: 'family_values', author: 'कुटुंब व आई-वडील', scene: 'evening', text: 'कौटुंबिक जिव्हाळा आणि स्नेहाचे दोन शब्द थकलेल्या मनाला नवी ऊर्जा देतात.' },
+      { cat: 'family_values', author: 'कुटुंब व आई-वडील', scene: 'evening', text: 'घरातील वडीलधाऱ्यांचा अनुभव आणि आदर हेच सुखी कुटुंबाचे खरे गमक आहे.' },
       { cat: 'family_values', author: 'मैत्री व स्नेह', scene: 'afternoon', text: 'मैत्री आणि स्नेह हे अंतर मोजत नाहीत, ते मनापासून जपले जातात.' },
-      { cat: 'family_values', author: 'संस्कार व आदर', scene: 'saints', text: 'नम्रता, आदर आणि कृतज्ञता हे तीन गुण कोणत्याही व्यक्तीला महान बनवतात.' }
+      { cat: 'family_values', author: 'मैत्री व स्नेह', scene: 'afternoon', text: 'खरा मित्र तोच जो संकटाच्या काळातही सावलीसारखा सोबत उभा राहतो.' },
+      { cat: 'family_values', author: 'संस्कार व आदर', scene: 'saints', text: 'नम्रता, आदर आणि कृतज्ञता हे तीन गुण कोणत्याही व्यक्तीला महान बनवतात.' },
+      { cat: 'family_values', author: 'संस्कार व आदर', scene: 'saints', text: 'चांगले संस्कार ही अशी ठेव आहे जी पिढ्यान्पिढ्या कुटुंबाची ओळख टिकवून ठेवते.' }
     ];
     const SUVICHAR_LIST = SUVICHAR_CATALOG.map(x => x.text);
 
@@ -6135,10 +6183,11 @@
 
       const footerH = Math.round(170 * u);
       const footerY = H - footerH - Math.round(44 * u);
-      const quoteH = Math.round(72 * u);
-      const quoteY = footerY - quoteH - Math.round(14 * u);
+      const showBottomQuoteStrip = state.mode !== 'suvichar';
+      const quoteH = showBottomQuoteStrip ? Math.round(72 * u) : 0;
+      const quoteY = footerY - quoteH - (showBottomQuoteStrip ? Math.round(14 * u) : 0);
       const bodyTopY = headerY + headerH + Math.round(18 * u);
-      const bodyBottomY = quoteY - Math.round(16 * u);
+      const bodyBottomY = showBottomQuoteStrip ? (quoteY - Math.round(16 * u)) : (footerY - Math.round(16 * u));
       const bodyAvailH = Math.max(260, bodyBottomY - bodyTopY);
 
       // ================= MODE 1: DINVISHESH LAYOUT =================
@@ -6501,15 +6550,19 @@
           ctx.restore();
 
           const textX = innerX + Math.round(42 * u);
-          const textStartY = bodyTopY + Math.round(38 * u) + sFontPx;
+          const pFontPx = Math.round(56 * u * sPct);
+          const pLineH = Math.round(74 * u * sPct);
+          const textStartY = bodyTopY + Math.round(38 * u) + pFontPx;
           ctx.fillStyle = '#9a3412';
-          ctx.font = buildCanvasFontString('suvichar', 50, u);
-          const obsBox = { x: pX - Math.round(24 * u), y: pY - Math.round(16 * u), w: pW + Math.round(24 * u), h: pH + Math.round(24 * u) };
-          const wrapped = layoutTextAroundPhoto(ctx, suvTextMarathi, textX, textStartY, sBoxW, sLineH, obsBox, 10);
+          ctx.font = buildCanvasFontString('suvichar', 56, u);
+          const photoRect = { side: 'right', left: pX, right: pX + pW, top: pY - Math.round(12 * u), bot: pY + pH + Math.round(12 * u) };
+          const wrapped = layoutTextAroundPhoto(ctx, suvTextMarathi, textX, sBoxW, textStartY, pLineH, 11, photoRect, u);
           ctx.textAlign = 'left';
           wrapped.forEach(item => {
-            ctx.fillText(item.line, item.x, item.y, item.w);
-            drawnEndY = Math.max(drawnEndY, item.y);
+            if (item && item.text) {
+              ctx.fillText(item.text, item.x, item.y, item.w);
+              drawnEndY = Math.max(drawnEndY, item.y);
+            }
           });
           drawnEndY = Math.max(drawnEndY, pY + pH);
         } else {
@@ -6875,6 +6928,7 @@
       }
 
       // ================= BANNER QUOTE STRIP (CONTEXTUAL SUVICHAR / OCCASION MESSAGE) =================
+      if (showBottomQuoteStrip) {
       ctx.save();
       const isTributeQuote = state.mode === 'birthday' && (state.bdayOccasion === 'tribute' || state.bdayOccasion === 'punyatithi');
       ctx.fillStyle = isTributeQuote ? 'rgba(245, 245, 244, 0.96)' : 'rgba(254, 243, 199, 0.95)';
@@ -6899,6 +6953,7 @@
         underline: state.suvicharUnderline
       });
       ctx.restore();
+      }
 
       // ================= FOOTER SENDER STRIP =================
       const senderInfo = getFormattedSenderInfo();
