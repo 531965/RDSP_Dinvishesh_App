@@ -1,4 +1,4 @@
-Copyright (c) 2026 Shri Ramesh Dattatray Patil (RDSP)
+Copyright (c) 2026 Shri Ramesh Dattatraya Patil (RDSP)
 Sawaldade, Tal. Shirpur, Dist. Dhule, Maharashtra, India
 All Rights Reserved.
 
@@ -9,7 +9,7 @@ NOTICE:
 All source code, HTML, CSS, JavaScript, design layouts, visual assets,
 curated Marathi Dinvishesh content, Suvichar collections, and related
 documentation in this repository are the exclusive intellectual property
-of Shri Ramesh Dattatray Patil (RDSP).
+of Shri Ramesh Dattatraya Patil (RDSP).
 
 No part of this software or its contents may be copied, reproduced,
 modified, redistributed, republished, forked for commercial or public
