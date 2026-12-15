@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.069</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.073</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -127,30 +127,33 @@
   <!-- Main Content Container -->
   <main class="w-full max-w-full flex-1 p-2.5 sm:px-5 sm:py-4 lg:px-8">
 
-    <!-- Live Community Stats & Feedback Bar (V1.043) -->
-    <div id="liveCommunityStatsBar" class="mb-2 flex items-center justify-between gap-1.5 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-2.5 py-1.5 shadow-sm sm:px-3">
-      <div class="flex items-center gap-1.5 text-[10px] font-bold text-stone-700 sm:gap-2 sm:text-xs overflow-x-auto no-scrollbar">
-        <span class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-white px-1.5 py-0.5 border border-amber-200 shadow-2xs">
+    <!-- Live Community Stats & Feedback Bar (V1.071) -->
+    <div id="liveCommunityStatsBar" class="mb-2 flex flex-wrap items-center justify-between gap-1.5 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50 px-2.5 py-1.5 shadow-sm sm:px-3">
+      <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold text-stone-700 sm:gap-2 sm:text-xs">
+        <span class="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-1.5 py-0.5 border border-amber-200 shadow-sm">
           <span>👀</span>
-          <span id="liveVisitsCount" class="font-extrabold text-amber-900">—</span>
+          <span>भेटी:</span>
+          <span id="liveVisitsCount" class="font-extrabold text-amber-900">३८</span>
         </span>
-        <span class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-white px-1.5 py-0.5 border border-amber-200 shadow-2xs">
+        <span class="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-1.5 py-0.5 border border-amber-200 shadow-sm">
           <span>⭐</span>
-          <span id="liveAvgRatingText" class="font-extrabold text-amber-800">—</span>
+          <span>रेटिंग:</span>
+          <span id="liveAvgRatingText" class="font-extrabold text-amber-800">५</span>
           <span class="text-stone-500">/५</span>
         </span>
-        <span class="hidden sm:inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2 py-0.5 border border-emerald-200 shadow-2xs">
+        <span class="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-1.5 py-0.5 border border-emerald-200 shadow-sm">
           <span>💚</span>
           <span>पसंती:</span>
-          <span id="liveSatisfactionText" class="font-extrabold text-emerald-700">—%</span>
+          <span id="liveSatisfactionText" class="font-extrabold text-emerald-700">१००%</span>
         </span>
-        <span class="inline-flex shrink-0 items-center gap-0.5 rounded-lg bg-white px-1.5 py-0.5 border border-stone-200 shadow-2xs">
+        <span class="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-1.5 py-0.5 border border-stone-200 shadow-sm">
           <span>💬</span>
-          <span id="liveTotalReviewsCount" class="font-extrabold text-stone-800">—</span>
+          <span>रिव्ह्यू:</span>
+          <span id="liveTotalReviewsCount" class="font-extrabold text-stone-800">३</span>
         </span>
       </div>
       <button id="btnOpenFeedbackModal" type="button" class="shrink-0 rounded-xl bg-amber-700 px-2.5 py-1 text-[10px] font-extrabold text-white shadow-sm hover:bg-amber-800 transition sm:px-3 sm:py-1.5 sm:text-xs">
-        ⭐ रेटिंग द्या
+        ⭐ रेटिंग / अभिप्राय द्या
       </button>
     </div>
 
@@ -334,7 +337,9 @@
                 <option value="saints">🙏 थोर संत व महात्मे</option>
                 <option value="reformers">🔥 थोर समाजसुधारक व क्रांतिकारक</option>
                 <option value="scientists">🔬 थोर शास्त्रज्ञ व विचारवंत</option>
-                <option value="inspiration">🌟 जीवनमूल्ये व प्रेरणादायी</option>
+                <option value="literature">📖 थोर साहित्यिक व कवी</option>
+                <option value="inspiration">🌟 यश, मेहनत व जीवनमूल्ये</option>
+                <option value="family_values">🏡 नाती, संस्कार व मैत्री</option>
               </select>
               <button id="btnNextSuvichar" type="button" class="rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900 hover:bg-amber-200">🔄 पुढील सुविचार</button>
             </div>
@@ -867,7 +872,7 @@
         </div>
       </div>
 
-      <!-- Suvichar Banner Quick Switcher (Category + Prev/Next + Dropdown) -->
+      <!-- Suvichar Banner Quick Switcher (Category + Person/Time Sub-Dropdown + Prev/Next + Quote Dropdown) -->
       <div id="bannerSuvicharSwitcherBar" class="hidden rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 p-2.5 shadow-sm space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <label for="bannerSuvicharCategorySelect" class="text-[11px] font-extrabold text-amber-950">🌸 सुविचार / विचार प्रकार निवडा:</label>
@@ -879,8 +884,14 @@
           <option value="saints">🙏 थोर संत व महात्मे यांचे विचार</option>
           <option value="reformers">🔥 थोर समाजसुधारक व क्रांतिकारक वाक्ये</option>
           <option value="scientists">🔬 थोर शास्त्रज्ञ व विचारवंतांची वाक्ये</option>
-          <option value="inspiration">🌟 जीवनमूल्ये, यश व प्रेरणादायी सुविचार</option>
+          <option value="literature">📖 थोर साहित्यिक व कवी यांचे विचार</option>
+          <option value="inspiration">🌟 यश, मेहनत व जीवनमूल्ये</option>
+          <option value="family_values">🏡 नाती, संस्कार व मैत्री</option>
         </select>
+        <div id="bannerSuvicharAuthorWrap" class="hidden space-y-1">
+          <label id="bannerSuvicharAuthorLabel" for="bannerSuvicharAuthorSelect" class="block text-[11px] font-extrabold text-orange-950">👤 व्यक्ती / उपप्रकार निवडा:</label>
+          <select id="bannerSuvicharAuthorSelect" class="w-full rounded-xl border-2 border-orange-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stone-900 focus:border-orange-600 focus:outline-none"></select>
+        </div>
         <div class="flex items-center gap-1.5">
           <button id="btnBannerPrevSuv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">◀ मागील</button>
           <select id="bannerSuvicharSelect" class="min-w-0 flex-1 rounded-xl border-2 border-amber-400 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stone-900 focus:border-amber-600 focus:outline-none"></select>
@@ -1275,11 +1286,18 @@
 
   </main>
 
-  <!-- Floating Quick Preview Button (Visible on Create Tab) -->
-  <button id="btnFloatingPreviewBanner" type="button" title="तयार बॅनर पहा" class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-600 to-red-700 px-4 py-2.5 text-xs font-extrabold text-white shadow-xl hover:from-amber-500 hover:to-red-600 active:scale-95 transition">
-    <span>🖼️</span>
-    <span>बॅनर पहा</span>
-  </button>
+  <!-- Floating Quick Navigation Dock (Right-Side Vertical Center • Shows the other 2 main tabs) -->
+  <div id="floatingNavDock" class="fixed right-1.5 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2">
+    <button id="btnFloatCreate" type="button" title="तयार करा" class="hidden inline-flex items-center gap-1 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-600 to-orange-700 px-2.5 py-2 text-[11px] font-extrabold text-white shadow-xl hover:opacity-95 active:scale-95 transition">
+      <span>📝</span><span>तयार करा</span>
+    </button>
+    <button id="btnFloatBanner" type="button" title="बॅनर प्रिव्ह्यू" class="hidden inline-flex items-center gap-1 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-600 to-red-700 px-2.5 py-2 text-[11px] font-extrabold text-white shadow-xl hover:opacity-95 active:scale-95 transition">
+      <span>🖼️</span><span>बॅनर पहा</span>
+    </button>
+    <button id="btnFloatMessage" type="button" title="मेसेज प्रिव्ह्यू" class="hidden inline-flex items-center gap-1 rounded-full border-2 border-emerald-300 bg-gradient-to-r from-emerald-600 to-teal-700 px-2.5 py-2 text-[11px] font-extrabold text-white shadow-xl hover:opacity-95 active:scale-95 transition">
+      <span>💬</span><span>मेसेज पहा</span>
+    </button>
+  </div>
 
   <footer class="mt-auto border-t border-amber-200 bg-white/90 py-2 px-3 flex items-center justify-center gap-3 text-[11px] text-stone-700">
     <img id="footerCreatorPhoto" src="" alt="क्रियेटर" class="h-12 w-12 shrink-0 rounded-xl border-2 border-amber-500 object-cover shadow-sm" />
@@ -1465,7 +1483,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.069</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.073</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1698,7 +1716,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.069';
+    const APP_VERSION = 'V1.073';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -1859,46 +1877,68 @@
     }
 
     const SUVICHAR_CATALOG = [
-      // वेळेनुसार शुभ संदेश व सुविचार
-      { cat: 'time_wish', scene: 'morning', text: 'सुप्रभात! प्रत्येक नवीन पहाट नवीन संधी, नवा उत्साह आणि नवीन आशा घेऊन येते.' },
-      { cat: 'time_wish', scene: 'morning', text: 'सकाळची सकारात्मक सुरुवात संपूर्ण दिवसाला यशस्वी, आनंदी आणि मंगलमय बनवते.' },
-      { cat: 'time_wish', scene: 'morning', text: 'सूर्योदय आपल्याला शिकवतो की कितीही अंधार असला तरी नवी उज्ज्वल पहाट नक्की उगवते.' },
-      { cat: 'time_wish', scene: 'afternoon', text: 'शुभ दुपार! कठोर परिश्रम आणि शांत मन हेच दुपारच्या कामात यशाचे खरे गमक आहे.' },
-      { cat: 'time_wish', scene: 'afternoon', text: 'दुपारचा प्रखर सूर्य सांगतो की ध्येयाकडे वाटचाल करताना ऊर्जा आणि सातत्य कधीही कमी होऊ देऊ नका.' },
-      { cat: 'time_wish', scene: 'evening', text: 'शुभ संध्याकाळ! ही शांत सायंकाळ आपल्या कुटुंबात सुख, समाधान आणि सौख्य घेऊन येवो.' },
-      { cat: 'time_wish', scene: 'evening', text: 'संध्याकाळचा दिवा आठवण करून देतो की दिवसभराच्या धावपळीनंतर कुटुंबासोबतचा जिव्हाळा हाच खरा आनंद आहे.' },
-      { cat: 'time_wish', scene: 'night', text: 'शुभ रात्री! रात्रीची शांतता दिवसभरातील चांगल्या गोष्टींबद्दल आभार मानण्याची संधी देते.' },
-      { cat: 'time_wish', scene: 'night', text: 'शांत झोप आणि उद्याच्या नव्या स्वप्नांची गोड उमेद हीच खरी रात्रीची विश्रांती आहे. शुभ रात्री!' },
+      // १. वेळेनुसार शुभ संदेश व सुविचार
+      { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'सुप्रभात! प्रत्येक नवीन पहाट नवीन संधी, नवा उत्साह आणि नवीन आशा घेऊन येते.' },
+      { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'सकाळची सकारात्मक सुरुवात संपूर्ण दिवसाला यशस्वी, आनंदी आणि मंगलमय बनवते.' },
+      { cat: 'time_wish', author: 'सकाळ (५ ते ११:३०)', timeSlot: 'morning', scene: 'morning', text: 'सूर्योदय आपल्याला शिकवतो की कितीही अंधार असला तरी नवी उज्ज्वल पहाट नक्की उगवते.' },
+      { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'शुभ दुपार! कठोर परिश्रम आणि शांत मन हेच दुपारच्या कामात यशाचे खरे गमक आहे.' },
+      { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'दुपारचा प्रखर सूर्य सांगतो की ध्येयाकडे वाटचाल करताना ऊर्जा आणि सातत्य कधीही कमी होऊ देऊ नका.' },
+      { cat: 'time_wish', author: 'दुपार (११:३० ते ५)', timeSlot: 'afternoon', scene: 'afternoon', text: 'तुमची आजची मेहनत उद्याच्या सुखाचा पाया घडवते — शुभ दुपार!' },
+      { cat: 'time_wish', author: 'संध्याकाळ (५ ते ८)', timeSlot: 'evening', scene: 'evening', text: 'शुभ संध्याकाळ! ही शांत सायंकाळ आपल्या कुटुंबात सुख, समाधान आणि सौख्य घेऊन येवो.' },
+      { cat: 'time_wish', author: 'संध्याकाळ (५ ते ८)', timeSlot: 'evening', scene: 'evening', text: 'संध्याकाळचा दिवा आठवण करून देतो की दिवसभराच्या धावपळीनंतर कुटुंबासोबतचा जिव्हाळा हाच खरा आनंद आहे.' },
+      { cat: 'time_wish', author: 'रात्र (८ ते ५)', timeSlot: 'night', scene: 'night', text: 'शुभ रात्री! रात्रीची शांतता दिवसभरातील चांगल्या गोष्टींबद्दल आभार मानण्याची संधी देते.' },
+      { cat: 'time_wish', author: 'रात्र (८ ते ५)', timeSlot: 'night', scene: 'night', text: 'शांत झोप आणि उद्याच्या नव्या स्वप्नांची गोड उमेद हीच खरी रात्रीची विश्रांती आहे. शुभ रात्री!' },
 
-      // थोर संत व महात्मे यांचे विचार
-      { cat: 'saints', scene: 'saints', text: 'जे का रंजले गांजले, त्यासी म्हणे जो आपुले। तोचि साधु ओळखावा, देव तेथेचि जाणावा॥ — संत तुकाराम महाराज' },
-      { cat: 'saints', scene: 'saints', text: 'जो जे वांछिल तो ते लाहो, प्राणिजात। विश्वस्वधर्मसूर्ये पाहो॥ — संत ज्ञानेश्वर महाराज' },
-      { cat: 'saints', scene: 'saints', text: 'उठा, जागे व्हा आणि ध्येय साध्य होईपर्यंत थांबू नका! — स्वामी विवेकानंद' },
-      { cat: 'saints', scene: 'saints', text: 'जगात तुम्हाला जो बदल पाहायचा आहे, त्याची सुरुवात स्वतःपासून करा. — महात्मा गांधी' },
-      { cat: 'saints', scene: 'saints', text: 'अत्त दीप भव — स्वतःचा मार्ग स्वतःच्या ज्ञानाच्या प्रकाशाने उजळून टाका. — भगवान गौतम बुद्ध' },
-      { cat: 'saints', scene: 'saints', text: 'केल्याने होत आहे रे, आधी केलेची पाहिजे। यत्न तो देव जाणावा, अंतरी धरिता बरे॥ — समर्थ रामदास स्वामी' },
+      // २. थोर संत व महात्मे यांचे विचार
+      { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'जे का रंजले गांजले, त्यासी म्हणे जो आपुले। तोचि साधु ओळखावा, देव तेथेचि जाणावा॥ — संत तुकाराम महाराज' },
+      { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'वृक्षवल्ली आम्हां सोयरीं वनचरें। पक्षी ही सुस्वरें आळविती॥ — संत तुकाराम महाराज' },
+      { cat: 'saints', author: 'संत तुकाराम महाराज', scene: 'saints', text: 'बोले तैसा चाले त्याची वंदावी पाऊलें। — संत तुकाराम महाराज' },
+      { cat: 'saints', author: 'संत ज्ञानेश्वर महाराज', scene: 'saints', text: 'जो जे वांछिल तो ते लाहो, प्राणिजात। विश्वस्वधर्मसूर्ये पाहो॥ — संत ज्ञानेश्वर महाराज' },
+      { cat: 'saints', author: 'संत ज्ञानेश्वर महाराज', scene: 'saints', text: 'हे विश्वचि माझे घर, ऐसी मती जयाची स्थिर। किंबहुना चराचर, आपणचि जाहला॥ — संत ज्ञानेश्वर महाराज' },
+      { cat: 'saints', author: 'समर्थ रामदास स्वामी', scene: 'saints', text: 'केल्याने होत आहे रे, आधी केलेची पाहिजे। यत्न तो देव जाणावा, अंतरी धरिता बरे॥ — समर्थ रामदास स्वामी' },
+      { cat: 'saints', author: 'समर्थ रामदास स्वामी', scene: 'saints', text: 'मना सज्जना भक्तीपंथेचि जावे। तरी श्रीहरी पाविजेतो स्वभावे॥ — समर्थ रामदास स्वामी' },
+      { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'उठा, जागे व्हा आणि ध्येय साध्य होईपर्यंत थांबू नका! — स्वामी विवेकानंद' },
+      { cat: 'saints', author: 'स्वामी विवेकानंद', scene: 'saints', text: 'सर्व शक्ती तुमच्या आत आहे; तुम्ही काहीही करू शकता, फक्त स्वतःवर विश्वास ठेवा. — स्वामी विवेकानंद' },
+      { cat: 'saints', author: 'महात्मा गांधी', scene: 'saints', text: 'जगात तुम्हाला जो बदल पाहायचा आहे, त्याची सुरुवात स्वतःपासून करा. — महात्मा गांधी' },
+      { cat: 'saints', author: 'भगवान गौतम बुद्ध', scene: 'saints', text: 'अत्त दीप भव — स्वतःचा मार्ग स्वतःच्या ज्ञानाच्या प्रकाशाने उजळून टाका. — भगवान गौतम बुद्ध' },
+      { cat: 'saints', author: 'संत गाडगे महाराज', scene: 'saints', text: 'देव दगडात नसून तो दीन-दुबळ्या माणसांच्या सेवेत आहे. — संत गाडगे महाराज' },
 
-      // थोर समाजसुधारक व क्रांतिकारक वाक्ये
-      { cat: 'reformers', scene: 'reformers', text: 'शिक्षण हे वाघिणीचे दूध आहे; जो ते प्राशन करेल तो गुरगुरल्याशिवाय राहणार नाही! — डॉ. बाबासाहेब आंबेडकर' },
-      { cat: 'reformers', scene: 'reformers', text: 'विद्येविना मती गेली, मतीविना नीती गेली; इतके अनर्थ एका अविद्येने केले! — महात्मा जोतीराव फुले' },
-      { cat: 'reformers', scene: 'reformers', text: 'स्वाभिमानाने जगण्यासाठी शिक्षण घ्या आणि अज्ञानाचा अंधार दूर करा. — क्रांतिज्योती सावित्रीबाई फुले' },
-      { cat: 'reformers', scene: 'reformers', text: 'स्वराज्य हा माझा जन्मसिद्ध हक्क आहे आणि तो मी मिळवणारच! — लोकमान्य बाळ गंगाधर टिळक' },
-      { cat: 'reformers', scene: 'reformers', text: 'शत्रूच्या संख्येपेक्षा स्वतःच्या ध्येयावरील निष्ठा आणि धैर्य मोठे असते. — छत्रपती शिवाजी महाराज' },
-      { cat: 'reformers', scene: 'reformers', text: 'सामाजिक समता आणि शिक्षणाशिवाय देशाची खरी प्रगती शक्य नाही. — राजर्षी शाहू महाराज' },
+      // ३. थोर समाजसुधारक व क्रांतिकारक वाक्ये
+      { cat: 'reformers', author: 'छत्रपती शिवाजी महाराज', scene: 'reformers', text: 'शत्रूच्या संख्येपेक्षा स्वतःच्या ध्येयावरील निष्ठा आणि धैर्य मोठे असते. — छत्रपती शिवाजी महाराज' },
+      { cat: 'reformers', author: 'छत्रपती शिवाजी महाराज', scene: 'reformers', text: 'रयतेच्या भाजीच्या देठालाही धक्का लागता कामा नये, हीच खरी स्वराज्याची नीती! — छत्रपती शिवाजी महाराज' },
+      { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'शिक्षण हे वाघिणीचे दूध आहे; जो ते प्राशन करेल तो गुरगुरल्याशिवाय राहणार नाही! — डॉ. बाबासाहेब आंबेडकर' },
+      { cat: 'reformers', author: 'डॉ. बाबासाहेब आंबेडकर', scene: 'reformers', text: 'शिका, संघटित व्हा आणि संघर्ष करा! — डॉ. बाबासाहेब आंबेडकर' },
+      { cat: 'reformers', author: 'महात्मा जोतीराव फुले', scene: 'reformers', text: 'विद्येविना मती गेली, मतीविना नीती गेली; इतके अनर्थ एका अविद्येने केले! — महात्मा जोतीराव फुले' },
+      { cat: 'reformers', author: 'महात्मा जोतीराव फुले', scene: 'reformers', text: 'सत्य हाच खरा धर्म आणि समता हाच मानवतेचा आधार आहे. — महात्मा जोतीराव फुले' },
+      { cat: 'reformers', author: 'क्रांतिज्योती सावित्रीबाई फुले', scene: 'reformers', text: 'स्वाभिमानाने जगण्यासाठी शिक्षण घ्या आणि अज्ञानाचा अंधार दूर करा. — क्रांतिज्योती सावित्रीबाई फुले' },
+      { cat: 'reformers', author: 'लोकमान्य बाळ गंगाधर टिळक', scene: 'reformers', text: 'स्वराज्य हा माझा जन्मसिद्ध हक्क आहे आणि तो मी मिळवणारच! — लोकमान्य बाळ गंगाधर टिळक' },
+      { cat: 'reformers', author: 'राजर्षी शाहू महाराज', scene: 'reformers', text: 'सामाजिक समता आणि शिक्षणाशिवाय देशाची खरी प्रगती शक्य नाही. — राजर्षी शाहू महाराज' },
 
-      // थोर शास्त्रज्ञ व विचारवंतांची वाक्ये
-      { cat: 'scientists', scene: 'scientists', text: 'स्वप्ने ती नाहीत जी तुम्हाला झोपेत पडतात; स्वप्ने ती आहेत जी तुम्हाला झोपू देत नाहीत! — डॉ. ए. पी. जे. अब्दुल कलाम' },
-      { cat: 'scientists', scene: 'scientists', text: 'कल्पनाशक्ती ही ज्ञानापेक्षा अधिक महत्त्वाची असते, कारण ती नव्या शोधांची जननी आहे. — अल्बर्ट आइन्स्टाइन' },
-      { cat: 'scientists', scene: 'scientists', text: 'जिज्ञासा, निरीक्षण आणि प्रामाणिक प्रयोग हेच विज्ञानाचे खरे बळ आहे. — डॉ. सी. व्ही. रमण' },
-      { cat: 'scientists', scene: 'scientists', text: 'आयुष्यात घाबरण्यासारखे काहीच नसते, फक्त प्रत्येक गोष्टीला समजून घेण्याची गरज असते. — मेरी क्युरी' },
-      { cat: 'scientists', scene: 'scientists', text: 'प्रगत विज्ञान आणि स्वावलंबन हेच बलशाली राष्ट्राचे खरे आधारस्तंभ आहेत. — डॉ. होमी भाभा' },
+      // ४. थोर शास्त्रज्ञ व विचारवंतांची वाक्ये
+      { cat: 'scientists', author: 'डॉ. ए. पी. जे. अब्दुल कलाम', scene: 'scientists', text: 'स्वप्ने ती नाहीत जी तुम्हाला झोपेत पडतात; स्वप्ने ती आहेत जी तुम्हाला झोपू देत नाहीत! — डॉ. ए. पी. जे. अब्दुल कलाम' },
+      { cat: 'scientists', author: 'डॉ. ए. पी. जे. अब्दुल कलाम', scene: 'scientists', text: 'जर तुम्हाला सूर्यासारखे चमकायचे असेल, तर आधी सूर्यासारखे जळायला शिका. — डॉ. ए. पी. जे. अब्दुल कलाम' },
+      { cat: 'scientists', author: 'अल्बर्ट आइन्स्टाइन', scene: 'scientists', text: 'कल्पनाशक्ती ही ज्ञानापेक्षा अधिक महत्त्वाची असते, कारण ती नव्या शोधांची जननी आहे. — अल्बर्ट आइन्स्टाइन' },
+      { cat: 'scientists', author: 'डॉ. सी. व्ही. रमण', scene: 'scientists', text: 'जिज्ञासा, निरीक्षण आणि प्रामाणिक प्रयोग हेच विज्ञानाचे खरे बळ आहे. — डॉ. सी. व्ही. रमण' },
+      { cat: 'scientists', author: 'मेरी क्युरी', scene: 'scientists', text: 'आयुष्यात घाबरण्यासारखे काहीच नसते, फक्त प्रत्येक गोष्टीला समजून घेण्याची गरज असते. — मेरी क्युरी' },
+      { cat: 'scientists', author: 'डॉ. होमी भाभा', scene: 'scientists', text: 'प्रगत विज्ञान आणि स्वावलंबन हेच बलशाली राष्ट्राचे खरे आधारस्तंभ आहेत. — डॉ. होमी भाभा' },
 
-      // जीवनमूल्ये, यश व प्रेरणादायी सुविचार
-      { cat: 'inspiration', scene: 'inspiration', text: 'यश हे एका रात्रीत मिळत नाही; ते दररोज केलेल्या प्रामाणिक प्रयत्नांचे फळ असते.' },
-      { cat: 'inspiration', scene: 'inspiration', text: 'संकटे ही माणसाला खचवण्यासाठी नाही, तर त्याची खरी क्षमता सिद्ध करण्यासाठी येतात.' },
-      { cat: 'inspiration', scene: 'inspiration', text: 'वेळ आणि शब्द जपून वापरा, कारण गेलेली वेळ आणि बोललेला शब्द पुन्हा परत येत नाही.' },
-      { cat: 'inspiration', scene: 'inspiration', text: 'ज्ञान ही अशी संपत्ती आहे जी वाटल्याने कमी होत नाही, तर अधिकच समृद्ध होते.' },
-      { cat: 'inspiration', scene: 'inspiration', text: 'नम्रता, प्रामाणिकपणा आणि सातत्य हेच आयुष्यात उंच शिखरावर पोहोचण्याचे खरे मार्ग आहेत.' }
+      // ५. थोर साहित्यिक व कवी
+      { cat: 'literature', author: 'कुसुमाग्रज', scene: 'inspiration', text: 'ओळखलंत का सर मला? पावसात आला कोणी... अनंत आमुची ध्येयासक्ती, अनंत आमुची आशा! — कुसुमाग्रज' },
+      { cat: 'literature', author: 'पु. ल. देशपांडे', scene: 'inspiration', text: 'जीवन हे आनंदाने जगायचे असते; हसऱ्या मनाने संकटेही छोटी होतात. — पु. ल. देशपांडे' },
+      { cat: 'literature', author: 'साने गुरुजी', scene: 'saints', text: 'खरा तो एकचि धर्म, जगाला प्रेम अर्पावे! — साने गुरुजी' },
+      { cat: 'literature', author: 'वि. स. खांडेकर', scene: 'inspiration', text: 'माणुसकी हाच सर्वात मोठा दागिना आहे; तो जपणाराच खरा श्रीमंत असतो. — वि. स. खांडेकर' },
+
+      // ६. यश, मेहनत व जीवनमूल्ये
+      { cat: 'inspiration', author: 'यश व जिद्द', scene: 'inspiration', text: 'यश हे एका रात्रीत मिळत नाही; ते दररोज केलेल्या प्रामाणिक प्रयत्नांचे फळ असते.' },
+      { cat: 'inspiration', author: 'यश व जिद्द', scene: 'inspiration', text: 'संकटे ही माणसाला खचवण्यासाठी नाही, तर त्याची खरी क्षमता सिद्ध करण्यासाठी येतात.' },
+      { cat: 'inspiration', author: 'वेळ व शिस्त', scene: 'morning', text: 'वेळ आणि शब्द जपून वापरा, कारण गेलेली वेळ आणि बोललेला शब्द पुन्हा परत येत नाही.' },
+      { cat: 'inspiration', author: 'ज्ञान व नम्रता', scene: 'saints', text: 'ज्ञान ही अशी संपत्ती आहे जी वाटल्याने कमी होत नाही, तर अधिकच समृद्ध होते.' },
+
+      // ७. नाती, संस्कार व मैत्री
+      { cat: 'family_values', author: 'कुटुंब व आई-वडील', scene: 'evening', text: 'आई-वडिलांचा आशीर्वाद आणि कुटुंबाचा आधार ही जगातील सर्वात मोठी श्रीमंती आहे.' },
+      { cat: 'family_values', author: 'कुटुंब व आई-वडील', scene: 'evening', text: 'कौटुंबिक जिव्हाळा आणि स्नेहाचे दोन शब्द थकलेल्या मनाला नवी ऊर्जा देतात.' },
+      { cat: 'family_values', author: 'मैत्री व स्नेह', scene: 'afternoon', text: 'मैत्री आणि स्नेह हे अंतर मोजत नाहीत, ते मनापासून जपले जातात.' },
+      { cat: 'family_values', author: 'संस्कार व आदर', scene: 'saints', text: 'नम्रता, आदर आणि कृतज्ञता हे तीन गुण कोणत्याही व्यक्तीला महान बनवतात.' }
     ];
     const SUVICHAR_LIST = SUVICHAR_CATALOG.map(x => x.text);
 
@@ -3806,7 +3846,43 @@
       fetchFestivalPhotosForSelected(true);
     }
 
+    function getRelativeISO(offsetDays) {
+      const base = new Date();
+      base.setHours(12, 0, 0, 0);
+      base.setDate(base.getDate() + offsetDays);
+      const y = base.getFullYear();
+      const m = String(base.getMonth() + 1).padStart(2, '0');
+      const d = String(base.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    function isDateAllowedForStandardDinvishesh(isoStr) {
+      if (state && state.creatorModeUnlocked) return true;
+      const target = (isoStr || getTodayISO()).slice(0, 10);
+      return target === getRelativeISO(-1) || target === getRelativeISO(0) || target === getRelativeISO(1);
+    }
+    function syncDateInputLimits() {
+      const dtEl = document.getElementById('postDateInput');
+      if (!dtEl) return;
+      if (state && state.creatorModeUnlocked) {
+        dtEl.removeAttribute('min');
+        dtEl.removeAttribute('max');
+      } else {
+        dtEl.min = getRelativeISO(-1);
+        dtEl.max = getRelativeISO(1);
+      }
+    }
+
     function loadDinvisheshForDate(isoStr, preserveCustom = false) {
+      syncDateInputLimits();
+      if (!isDateAllowedForStandardDinvishesh(isoStr)) {
+        state.dvEvents = [];
+        state.dvBannerIndices = [];
+        state.dvMsgIndices = [];
+        if (typeof renderDinvisheshList === 'function') renderDinvisheshList();
+        if (typeof window.renderBannerSwitcherBar === 'function') window.renderBannerSwitcherBar();
+        if (typeof showToast === 'function') showToast('🔒 सामान्य युजरसाठी फक्त काल, आज व उद्या या ३ दिवसांचेच दिनविशेष उपलब्ध आहेत.');
+        return;
+      }
       const fresh = buildEventsForDate(isoStr);
       if (preserveCustom && Array.isArray(state.dvEvents)) {
         const customs = state.dvEvents.filter(ev => ev.isCustom);
@@ -4877,13 +4953,59 @@
       } else ctx.arc(cx, cy, r, 0, Math.PI * 2);
     }
 
+    const SUVICHAR_AUTHOR_WIKI = {
+      'संत तुकाराम महाराज': 'Tukaram',
+      'संत ज्ञानेश्वर महाराज': 'Dnyaneshwar',
+      'समर्थ रामदास स्वामी': 'Samarth_Ramdas',
+      'स्वामी विवेकानंद': 'Swami_Vivekananda',
+      'महात्मा गांधी': 'Mahatma_Gandhi',
+      'भगवान गौतम बुद्ध': 'Gautama_Buddha',
+      'संत गाडगे महाराज': 'Gadge_Maharaj',
+      'छत्रपती शिवाजी महाराज': 'Shivaji',
+      'डॉ. बाबासाहेब आंबेडकर': 'B._R._Ambedkar',
+      'महात्मा जोतीराव फुले': 'Jyotirao_Phule',
+      'क्रांतिज्योती सावित्रीबाई फुले': 'Savitribai_Phule',
+      'लोकमान्य बाळ गंगाधर टिळक': 'Bal_Gangadhar_Tilak',
+      'राजर्षी शाहू महाराज': 'Shahu_of_Kolhapur',
+      'डॉ. ए. पी. जे. अब्दुल कलाम': 'A._P._J._Abdul_Kalam',
+      'अल्बर्ट आइन्स्टाइन': 'Albert_Einstein',
+      'डॉ. सी. व्ही. रमण': 'C._V._Raman',
+      'मेरी क्युरी': 'Marie_Curie',
+      'डॉ. होमी भाभा': 'Homi_J._Bhabha',
+      'कुसुमाग्रज': 'Kusumagraj',
+      'पु. ल. देशपांडे': 'Purushottam_Laxman_Deshpande',
+      'साने गुरुजी': 'Pandurang_Sadashiv_Sane',
+      'वि. स. खांडेकर': 'Vishnu_Sakharam_Khandekar'
+    };
+    const _suvicharAuthorPhotoUrlCache = {};
+    const _suvicharAuthorPhotoPending = {};
+    function getActiveSuvicharItem() {
+      return SUVICHAR_CATALOG.find(x => x.text.trim() === (state.suvicharText || '').trim()) || null;
+    }
+    function ensureSuvicharAuthorPhoto(authorName) {
+      if (!authorName || !SUVICHAR_AUTHOR_WIKI[authorName]) return '';
+      if (_suvicharAuthorPhotoUrlCache[authorName] !== undefined) return _suvicharAuthorPhotoUrlCache[authorName];
+      if (!_suvicharAuthorPhotoPending[authorName]) {
+        _suvicharAuthorPhotoPending[authorName] = true;
+        fetchWikipediaSummaryPhoto(SUVICHAR_AUTHOR_WIKI[authorName], 'en')
+          .then(list => {
+            _suvicharAuthorPhotoUrlCache[authorName] = (list && list[0] && list[0].url) ? list[0].url : '';
+            if (_suvicharAuthorPhotoUrlCache[authorName] && state.mode === 'suvichar') {
+              drawBanner();
+            }
+          })
+          .catch(() => { _suvicharAuthorPhotoUrlCache[authorName] = ''; });
+      }
+      return '';
+    }
     const _suvicharSceneCache = {};
     function getSuvicharTimeSlotByHour() {
-      const h = new Date().getHours();
-      if (h >= 5 && h < 12) return 'morning';
-      if (h >= 12 && h < 17) return 'afternoon';
-      if (h >= 17 && h < 20) return 'evening';
-      return 'night';
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (mins >= 300 && mins < 690) return 'morning';    // ५:०० ते ११:३० सकाळ
+      if (mins >= 690 && mins < 1020) return 'afternoon'; // ११:३० ते ५:०० दुपार
+      if (mins >= 1020 && mins < 1200) return 'evening';  // ५:०० ते ८:०० संध्याकाळ
+      return 'night';                                      // ८:०० ते ५:०० रात्री
     }
     function getSuvicharDefaultSandeshByHour() {
       const slot = getSuvicharTimeSlotByHour();
@@ -5905,10 +6027,10 @@
         ctx.font = buildCanvasFontString('suvichar', 58, u);
         const sLines = wrapCanvasLines(ctx, toMarathiDigits(state.suvicharText), innerWEst - Math.round(96 * u), 8);
         const hasSuvVisual = Boolean(state.suvicharPhotoData) || (state.suvicharGraphic !== 'none');
-        const suvVisualH = hasSuvVisual ? Math.round(((state.suvicharPhotoSize || 200) + 46) * u) : 0;
-        const sandeshH = (state.suvicharSandesh || '').trim() ? Math.round(115 * u) : 0;
-        const chromeH = Math.round(490 * u);
-        H = Math.max(Math.round(860 * u), Math.min(Math.round(1750 * u), chromeH + suvVisualH + sLines.length * sLineH + sandeshH));
+        const suvVisualH = hasSuvVisual ? Math.round(440 * u) : 0;
+        const sandeshH = (state.suvicharSandesh || '').trim() ? Math.round(140 * u) : 0;
+        const chromeH = Math.round(520 * u);
+        H = Math.max(Math.round(980 * u), Math.min(Math.round(1750 * u), chromeH + suvVisualH + sLines.length * sLineH + sandeshH));
       }
 
       if (canvas.width !== W) canvas.width = W;
@@ -6324,70 +6446,145 @@
         ctx.stroke();
         ctx.restore();
 
-        const suvImg = state.suvicharPhotoData ? getLoadedImage(state.suvicharPhotoData, drawBanner) : null;
-        const showSuvVisual = Boolean(state.suvicharPhotoData) || (state.suvicharGraphic !== 'none');
-        let sVisualBottomY = bodyTopY + Math.round(44 * u);
-        if (showSuvVisual) {
-          const heroW = innerW - Math.round(64 * u);
-          const heroH = Math.min(Math.round(heroW * 0.48), Math.round(bodyAvailH * 0.48));
-          const heroX = innerX + Math.round(32 * u);
-          const heroY = bodyTopY + Math.round(24 * u);
-          const sceneImg = suvImg || getSuvicharSceneCanvas(getSuvicharSceneKey());
+        const activeSuvItem = getActiveSuvicharItem();
+        const authorPhotoUrl = (activeSuvItem && activeSuvItem.author) ? ensureSuvicharAuthorPhoto(activeSuvItem.author) : '';
+        const authorImg = authorPhotoUrl ? getLoadedImage(authorPhotoUrl, drawBanner) : null;
+        const customSuvImg = state.suvicharPhotoData ? getLoadedImage(state.suvicharPhotoData, drawBanner) : null;
+        const realPhotoImg = customSuvImg || authorImg;
+        const showSuvVisual = Boolean(realPhotoImg) || (state.suvicharGraphic !== 'none');
+
+        const sPct = state.suvicharSizePct / 100;
+        const sFontPx = Math.round(50 * u * sPct);
+        const sLineH = Math.round(68 * u * sPct);
+        const sBoxW = innerW - Math.round(88 * u);
+        const suvTextMarathi = toMarathiDigits(state.suvicharText);
+        const sandeshTxt = toMarathiDigits((state.suvicharSandesh || '').trim());
+        const sandeshReserveH = sandeshTxt ? Math.round(126 * u) : Math.round(24 * u);
+        const cardContentBottom = bodyTopY + bodyAvailH - sandeshReserveH;
+
+        let photoAsp = 1.9;
+        let isPortraitPhoto = false;
+        if (realPhotoImg) {
+          const rw = realPhotoImg.naturalWidth || realPhotoImg.width || 800;
+          const rh = realPhotoImg.naturalHeight || realPhotoImg.height || 600;
+          photoAsp = rw / Math.max(1, rh);
+          isPortraitPhoto = photoAsp < 1.05;
+        }
+
+        let drawnEndY = bodyTopY + Math.round(44 * u);
+
+        if (showSuvVisual && isPortraitPhoto && realPhotoImg) {
+          // PORTRAIT PHOTO: Place cleanly at bottom-right in natural aspect ratio (cover-top) with text wrapping left & top
+          const maxTextAreaH = Math.max(200, cardContentBottom - (bodyTopY + Math.round(32 * u)));
+          const pW = Math.round(innerW * 0.36);
+          const pH = Math.min(Math.round(pW / Math.max(0.55, photoAsp)), Math.round(maxTextAreaH * 0.80));
+          const pX = innerX + innerW - Math.round(32 * u) - pW;
+          const pY = cardContentBottom - pH - Math.round(12 * u);
+
           ctx.save();
           ctx.beginPath();
-          ctx.roundRect(heroX, heroY, heroW, heroH, Math.round(22 * u));
+          ctx.roundRect(pX, pY, pW, pH, Math.round(20 * u));
           ctx.clip();
-          const iw = sceneImg.naturalWidth || sceneImg.width || 960;
-          const ih = sceneImg.naturalHeight || sceneImg.height || 480;
-          const scale = Math.max(heroW / iw, heroH / ih);
-          const dw = iw * scale;
-          const dh = ih * scale;
-          ctx.drawImage(sceneImg, heroX + (heroW - dw) / 2, heroY + (heroH - dh) * 0.25, dw, dh);
+          const iw = realPhotoImg.naturalWidth || realPhotoImg.width || 600;
+          const ih = realPhotoImg.naturalHeight || realPhotoImg.height || 800;
+          const sc = Math.max(pW / iw, pH / ih);
+          const dw = iw * sc;
+          const dh = ih * sc;
+          ctx.drawImage(realPhotoImg, pX + (pW - dw) / 2, pY + Math.min(0, (pH - dh) * 0.12), dw, dh);
           ctx.restore();
           ctx.save();
           ctx.strokeStyle = pal.accent;
           ctx.lineWidth = Math.max(2, Math.round(4 * u));
           ctx.beginPath();
-          ctx.roundRect(heroX, heroY, heroW, heroH, Math.round(22 * u));
+          ctx.roundRect(pX, pY, pW, pH, Math.round(20 * u));
           ctx.stroke();
           ctx.restore();
-          sVisualBottomY = heroY + heroH + Math.round(26 * u);
+
+          const textX = innerX + Math.round(42 * u);
+          const textStartY = bodyTopY + Math.round(38 * u) + sFontPx;
+          ctx.fillStyle = '#9a3412';
+          ctx.font = buildCanvasFontString('suvichar', 50, u);
+          const obsBox = { x: pX - Math.round(24 * u), y: pY - Math.round(16 * u), w: pW + Math.round(24 * u), h: pH + Math.round(24 * u) };
+          const wrapped = layoutTextAroundPhoto(ctx, suvTextMarathi, textX, textStartY, sBoxW, sLineH, obsBox, 10);
+          ctx.textAlign = 'left';
+          wrapped.forEach(item => {
+            ctx.fillText(item.line, item.x, item.y, item.w);
+            drawnEndY = Math.max(drawnEndY, item.y);
+          });
+          drawnEndY = Math.max(drawnEndY, pY + pH);
+        } else {
+          // LANDSCAPE PHOTO OR SCENIC ILLUSTRATION: Full-width at top (zero blur), quote cleanly below
+          let sVisualBottomY = bodyTopY + Math.round(36 * u);
+          if (showSuvVisual) {
+            const heroW = innerW - Math.round(64 * u);
+            const sceneImg = realPhotoImg || getSuvicharSceneCanvas(getSuvicharSceneKey());
+            const iw = sceneImg.naturalWidth || sceneImg.width || 960;
+            const ih = sceneImg.naturalHeight || sceneImg.height || 480;
+            const natH = Math.round(heroW * (ih / Math.max(1, iw)));
+            const heroH = Math.min(Math.max(Math.round(260 * u), natH), Math.round(bodyAvailH * 0.48));
+            const heroX = innerX + Math.round(32 * u);
+            const heroY = bodyTopY + Math.round(24 * u);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(heroX, heroY, heroW, heroH, Math.round(22 * u));
+            ctx.clip();
+            const scale = Math.max(heroW / iw, heroH / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            ctx.drawImage(sceneImg, heroX + (heroW - dw) / 2, heroY + (heroH - dh) * 0.22, dw, dh);
+            ctx.restore();
+            ctx.save();
+            ctx.strokeStyle = pal.accent;
+            ctx.lineWidth = Math.max(2, Math.round(4 * u));
+            ctx.beginPath();
+            ctx.roundRect(heroX, heroY, heroW, heroH, Math.round(22 * u));
+            ctx.stroke();
+            ctx.restore();
+            sVisualBottomY = heroY + heroH + Math.round(28 * u);
+          }
+
+          ctx.fillStyle = '#9a3412';
+          ctx.font = buildCanvasFontString('suvichar', 50, u);
+          const sLines = wrapCanvasLines(ctx, suvTextMarathi, sBoxW, 8);
+          const sBlockH = sLines.length * sLineH;
+          const sTopPad = sVisualBottomY + Math.round(18 * u) + sFontPx;
+          const sAvailH = Math.max(sBlockH, cardContentBottom - sTopPad);
+          const sVAlign = getSectionVerticalAlign('suvichar');
+          let sStartY = sTopPad;
+          let sEffLineH = sLineH;
+          if (sVAlign === 'middle') {
+            sStartY = sTopPad + Math.max(0, Math.round((sAvailH - sBlockH) / 2));
+          } else if (sVAlign === 'bottom') {
+            sStartY = sTopPad + Math.max(0, sAvailH - sBlockH);
+          } else if (sVAlign === 'justify' && sLines.length > 1) {
+            sEffLineH = Math.min(Math.round(96 * u), Math.floor(sAvailH / sLines.length));
+          }
+          drawnEndY = drawStyledAlignedText(ctx, suvTextMarathi, innerX + Math.round(44 * u), sStartY, sBoxW, sEffLineH, {
+            align: state.suvicharAlign,
+            maxLines: 8,
+            underline: state.suvicharUnderline
+          });
         }
 
-        const sPct = state.suvicharSizePct / 100;
-        const sLineH = Math.round(74 * u * sPct);
-        const sBoxW = innerW - Math.round(84 * u);
-        const suvTextMarathi = toMarathiDigits(state.suvicharText);
-        ctx.fillStyle = '#9a3412';
-        ctx.font = buildCanvasFontString('suvichar', 58, u);
-        const sLines = wrapCanvasLines(ctx, suvTextMarathi, sBoxW, 8);
-        const sBlockH = sLines.length * sLineH;
-        const sandeshTxt = toMarathiDigits((state.suvicharSandesh || '').trim());
-        const sandeshReserveH = sandeshTxt ? Math.round(110 * u) : Math.round(24 * u);
-        const sTopPad = sVisualBottomY + Math.round(18 * u);
-        const sAvailH = Math.max(sBlockH, (bodyTopY + bodyAvailH - sandeshReserveH) - sTopPad);
-        const sVAlign = getSectionVerticalAlign('suvichar');
-        let sStartY = sTopPad;
-        let sEffLineH = sLineH;
-        if (sVAlign === 'middle') {
-          sStartY = sTopPad + Math.max(0, Math.round((sAvailH - sBlockH) / 2));
-        } else if (sVAlign === 'bottom') {
-          sStartY = sTopPad + Math.max(0, sAvailH - sBlockH);
-        } else if (sVAlign === 'justify' && sLines.length > 1) {
-          sEffLineH = Math.min(Math.round(108 * u), Math.floor(sAvailH / sLines.length));
-        }
-        const drawnY = drawStyledAlignedText(ctx, suvTextMarathi, innerX + Math.round(42 * u), sStartY, sBoxW, sEffLineH, {
-          align: state.suvicharAlign,
-          maxLines: 8,
-          underline: state.suvicharUnderline
-        });
         if (sandeshTxt) {
-          const sandeshTop = Math.min(bodyTopY + bodyAvailH - Math.round(92 * u), Math.max(drawnY + Math.round(20 * u), sStartY + sBlockH + Math.round(20 * u)));
-          ctx.fillStyle = '#b45309';
-          ctx.font = `700 ${Math.round(33 * u)}px ${CANVAS_FONT_FAMILY}`;
-          drawStyledAlignedText(ctx, `🌞 ${sandeshTxt}`, innerX + Math.round(42 * u), sandeshTop, sBoxW, Math.round(42 * u), {
-            align: state.suvicharAlign || 'center',
-            maxLines: 3
+          const pillH = Math.round(92 * u);
+          const pillTop = bodyTopY + bodyAvailH - pillH - Math.round(18 * u);
+          ctx.save();
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.94)';
+          ctx.beginPath();
+          ctx.roundRect(innerX + Math.round(28 * u), pillTop, innerW - Math.round(56 * u), pillH, Math.round(18 * u));
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.4)';
+          ctx.lineWidth = Math.max(1.5, Math.round(2 * u));
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#92400e';
+          ctx.font = `700 ${Math.round(28 * u)}px "Noto Sans Devanagari", sans-serif`;
+          drawStyledAlignedText(ctx, `🌞 ${sandeshTxt}`, innerX + Math.round(44 * u), pillTop + Math.round(38 * u), innerW - Math.round(88 * u), Math.round(34 * u), {
+            align: 'center',
+            maxLines: 2
           });
         }
       }
@@ -7035,10 +7232,13 @@
           : 'main-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 rounded-xl bg-white/5 px-1.5 py-2 text-[11px] font-bold text-amber-100/80 hover:bg-white/10 transition sm:text-xs';
       });
 
-      const floatPreviewBtn = document.getElementById('btnFloatingPreviewBanner');
-      if (floatPreviewBtn) {
-        if (tabName === 'create') floatPreviewBtn.classList.remove('hidden');
-        else floatPreviewBtn.classList.add('hidden');
+      const bFC = document.getElementById('btnFloatCreate');
+      const bFB = document.getElementById('btnFloatBanner');
+      const bFM = document.getElementById('btnFloatMessage');
+      if (bFC && bFB && bFM) {
+        bFC.classList.toggle('hidden', tabName === 'create');
+        bFB.classList.toggle('hidden', tabName === 'banner');
+        bFM.classList.toggle('hidden', tabName === 'message');
       }
       if (tabName === 'banner') { syncTypographyControlsUI(); drawBanner(); }
       if (tabName === 'message') { syncTypographyControlsUI(); generateWhatsAppMessage(); }
@@ -7154,6 +7354,7 @@
 
     async function syncRemoteDailyDinvishesh(isoDate) {
       try {
+        if (!isDateAllowedForStandardDinvishesh(isoDate)) return;
         if (typeof fetch !== 'function') return;
         const mmdd = (isoDate || getTodayISO()).slice(5);
         const feedCandidates = [];
@@ -7274,8 +7475,12 @@
       // About App & Creator Modal bindings
       document.getElementById('btnAboutCreator').addEventListener('click', () => openAboutCreatorModal(false));
 
-      // Floating "🖼️ बॅनर पहा" button
-      document.getElementById('btnFloatingPreviewBanner')?.addEventListener('click', () => {
+      // Floating Right-Center Navigation Dock buttons
+      document.getElementById('btnFloatCreate')?.addEventListener('click', () => {
+        switchTab('create');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('btnFloatBanner')?.addEventListener('click', () => {
         switchTab('banner');
         const canvasEl = document.getElementById('bannerCanvas');
         if (canvasEl && canvasEl.scrollIntoView) {
@@ -7283,6 +7488,10 @@
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+      });
+      document.getElementById('btnFloatMessage')?.addEventListener('click', () => {
+        switchTab('message');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       // WhatsApp App Link Share Toggle
@@ -7577,11 +7786,13 @@
         syncTypographyControlsUI();
         updateSenderAndProfileUI();
         updateAllPhotoPreviewsUI();
-        switchMode(state.mode);
-        switchTab(state.activeTab);
+        switchMode(state.mode, false);
+        switchTab(state.creatorModeUnlocked ? state.activeTab : 'create');
         generateWhatsAppMessage();
         drawBanner();
         syncRemoteDailyDinvishesh(state.dateISO);
+      } catch (initPreErr) { console.error("Pre-init warning:", initPreErr); }
+      try {
         initLiveStatsAndFeedback();
         initWelcomeOnboarding();
         initAnalyticsTracking();
@@ -7713,6 +7924,9 @@
         if (_pdb && e.target.value) _pdb.textContent = formatMarathiDate(e.target.value).full;
         state.dateISO = e.target.value || getTodayISO();
         loadDinvisheshForDate(state.dateISO, false);
+        if (isDateAllowedForStandardDinvishesh(state.dateISO)) {
+          syncRemoteDailyDinvishesh(state.dateISO);
+        }
         saveState();
         drawBanner();
         generateWhatsAppMessage();
@@ -8407,6 +8621,7 @@
         document.querySelectorAll('.creator-only-font-ui').forEach((el) => {
           el.classList.toggle('hidden', !unlocked);
         });
+        if (typeof syncDateInputLimits === 'function') syncDateInputLimits();
         if (typeof switchMode === 'function' && state && state.mode) {
           const bottomWrap = document.getElementById('createBottomActionWrap');
           document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
@@ -8483,7 +8698,22 @@
       window.renderBannerSwitcherBar = renderBannerSwitcherBar;
       renderBannerSwitcherBar();
 
-      // Suvichar Banner Quick Switcher (Category + Prev/Next + Dropdown)
+      // Suvichar Banner Quick Switcher (Category + Person/Time Sub-Dropdown + Prev/Next + Quote Dropdown)
+      const getSuvicharFilteredList = () => {
+        const cat = state.suvicharCategory || 'all';
+        const author = state.suvicharAuthorFilter || '__auto__';
+        const byCat = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+        if (cat === 'time_wish') {
+          const slot = (author === '__auto__' || !author) ? getSuvicharTimeSlotByHour() : author;
+          const timeFiltered = byCat.filter(x => x.timeSlot === slot);
+          return timeFiltered.length ? timeFiltered : byCat;
+        }
+        if (author && author !== '__all__' && author !== '__auto__') {
+          const byAuthor = byCat.filter(x => x.author === author);
+          if (byAuthor.length) return byAuthor;
+        }
+        return byCat;
+      };
       const renderBannerSuvicharBar = () => {
         const bar = document.getElementById('bannerSuvicharSwitcherBar');
         if (!bar) return;
@@ -8495,7 +8725,59 @@
         const cat = state.suvicharCategory || 'all';
         const catSel = document.getElementById('bannerSuvicharCategorySelect');
         if (catSel) catSel.value = cat;
-        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+
+        // Populate 2nd Dropdown (Person / Time-slot)
+        const authorWrap = document.getElementById('bannerSuvicharAuthorWrap');
+        const authorLabel = document.getElementById('bannerSuvicharAuthorLabel');
+        const authorSel = document.getElementById('bannerSuvicharAuthorSelect');
+        if (authorWrap && authorSel) {
+          if (cat === 'all') {
+            authorWrap.classList.add('hidden');
+          } else if (cat === 'time_wish') {
+            authorWrap.classList.remove('hidden');
+            if (authorLabel) authorLabel.textContent = '⏰ वेळेनुसार निवडा (सध्याची वेळ आपोआप):';
+            const curSlot = (state.suvicharAuthorFilter && state.suvicharAuthorFilter !== '__all__' && state.suvicharAuthorFilter !== '__auto__')
+              ? state.suvicharAuthorFilter
+              : getSuvicharTimeSlotByHour();
+            authorSel.innerHTML = '';
+            [
+              { val: 'morning', label: '🌅 सकाळ (५ ते ११:३०)' },
+              { val: 'afternoon', label: '☀️ दुपार (११:३० ते ५)' },
+              { val: 'evening', label: '🌇 संध्याकाळ (५ ते ८)' },
+              { val: 'night', label: '🌙 रात्री (८ ते ५)' }
+            ].forEach(o => {
+              const opt = document.createElement('option');
+              opt.value = o.val;
+              opt.textContent = o.label;
+              if (o.val === curSlot) opt.selected = true;
+              authorSel.appendChild(opt);
+            });
+          } else {
+            const authors = [...new Set(SUVICHAR_CATALOG.filter(x => x.cat === cat && x.author).map(x => x.author))];
+            if (authors.length > 0) {
+              authorWrap.classList.remove('hidden');
+              if (authorLabel) authorLabel.textContent = '👤 व्यक्ती / विषय निवडा:';
+              const curAuth = state.suvicharAuthorFilter || '__all__';
+              authorSel.innerHTML = '';
+              const allOpt = document.createElement('option');
+              allOpt.value = '__all__';
+              allOpt.textContent = '🌐 सर्व (या प्रकारातील सर्व विचार)';
+              if (curAuth === '__all__' || curAuth === '__auto__') allOpt.selected = true;
+              authorSel.appendChild(allOpt);
+              authors.forEach(a => {
+                const opt = document.createElement('option');
+                opt.value = a;
+                opt.textContent = a;
+                if (a === curAuth) opt.selected = true;
+                authorSel.appendChild(opt);
+              });
+            } else {
+              authorWrap.classList.add('hidden');
+            }
+          }
+        }
+
+        const filtered = getSuvicharFilteredList();
         const sel = document.getElementById('bannerSuvicharSelect');
         const counterEl = document.getElementById('bannerSuvicharCounter');
         let curPos = filtered.findIndex(x => x.idx === state.suvicharIdx || x.text.trim() === (state.suvicharText || '').trim());
@@ -8544,9 +8826,19 @@
       };
       document.getElementById('bannerSuvicharCategorySelect')?.addEventListener('change', (e) => {
         state.suvicharCategory = e.target.value;
+        state.suvicharAuthorFilter = (state.suvicharCategory === 'time_wish') ? getSuvicharTimeSlotByHour() : '__all__';
         const createCat = document.getElementById('suvicharCategorySelect');
         if (createCat) createCat.value = state.suvicharCategory;
-        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => state.suvicharCategory === 'all' || item.cat === state.suvicharCategory);
+        const filtered = getSuvicharFilteredList();
+        if (filtered.length > 0) {
+          selectSuvicharByCatalogIdx(filtered[0].idx);
+        } else {
+          renderBannerSuvicharBar();
+        }
+      });
+      document.getElementById('bannerSuvicharAuthorSelect')?.addEventListener('change', (e) => {
+        state.suvicharAuthorFilter = e.target.value;
+        const filtered = getSuvicharFilteredList();
         if (filtered.length > 0) {
           selectSuvicharByCatalogIdx(filtered[0].idx);
         } else {
@@ -8557,8 +8849,7 @@
         selectSuvicharByCatalogIdx(Number(e.target.value) || 0);
       });
       document.getElementById('btnBannerPrevSuv')?.addEventListener('click', () => {
-        const cat = state.suvicharCategory || 'all';
-        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+        const filtered = getSuvicharFilteredList();
         if (!filtered.length) return;
         let curPos = filtered.findIndex(x => x.idx === state.suvicharIdx || x.text.trim() === (state.suvicharText || '').trim());
         if (curPos < 0) curPos = 0;
@@ -8566,8 +8857,7 @@
         selectSuvicharByCatalogIdx(prev.idx);
       });
       document.getElementById('btnBannerNextSuv')?.addEventListener('click', () => {
-        const cat = state.suvicharCategory || 'all';
-        const filtered = SUVICHAR_CATALOG.map((item, idx) => ({ ...item, idx })).filter(item => cat === 'all' || item.cat === cat);
+        const filtered = getSuvicharFilteredList();
         if (!filtered.length) return;
         let curPos = filtered.findIndex(x => x.idx === state.suvicharIdx || x.text.trim() === (state.suvicharText || '').trim());
         if (curPos < 0) curPos = 0;
@@ -8581,7 +8871,7 @@
         if (state.creatorModeUnlocked) {
           state.creatorModeUnlocked = false;
           if (state.dvBannerIndices.length > 1) state.dvBannerIndices = [state.dvBannerIndices[0]];
-          saveState(); updateCreatorModeBtnUI(); renderDinvisheshList(); drawBanner(); renderBannerSwitcherBar();
+          saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
           showToast('🔒 सामान्य युजर मोड चालू (बॅनरवर १ दिनविशेष)');
         } else {
           const entered = prompt('निर्माता मोड (३–४+ दिनविशेष बॅनरवर व प्रगत फॉन्ट सेटिंग्ज) अनलॉक करण्यासाठी तुमचा गुप्त Creator PIN टाका:');
@@ -8589,7 +8879,7 @@
           const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
           if (entered !== null && cleanPin && sha256Hex(cleanPin) === activeHash) {
             state.creatorModeUnlocked = true;
-            saveState(); updateCreatorModeBtnUI(); renderDinvisheshList(); renderBannerSwitcherBar();
+            saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); syncRemoteDailyDinvishesh(state.dateISO); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
             showToast('🔓 निर्माता मोड अनलॉक! आता प्रगत फॉन्ट सेटिंग्ज व ३–४+ दिनविशेष निवडता येतील.');
           } else if (entered !== null) {
             showToast('❌ चुकीचा Creator PIN!');
