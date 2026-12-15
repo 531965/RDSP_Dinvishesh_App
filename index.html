@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.059</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.060</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -686,7 +686,7 @@
         </div>
 
         <!-- 2. MS Word / Google Docs Style Typography & Formatting Studio (Collapsible for cleaner view) -->
-        <details id="bannerTypographyAccordion" class="group rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-slate-50 via-indigo-50/50 to-amber-50/40 overflow-hidden">
+        <details id="bannerTypographyAccordion" class="creator-only-font-ui hidden group rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-slate-50 via-indigo-50/50 to-amber-50/40 overflow-hidden">
           <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-1.5 px-3 py-2.5 hover:bg-indigo-100/40 transition">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-extrabold text-indigo-950">⚙️ प्रगत फॉन्ट, साईझ % व अलाइनमेंट सेटिंग्ज (पर्यायी)</span>
@@ -706,6 +706,7 @@
                 <option value="title">🏷️ मुख्य शीर्षक (Title)</option>
                 <option value="body">📝 माहिती / मजकूर (Body Text)</option>
                 <option value="suvichar">✨ आजचा सुविचार (Suvichar)</option>
+                <option value="sender">🙏 खालचा शुभेच्छुक पट्टी (Sender Strip)</option>
               </select>
             </div>
 
@@ -800,6 +801,19 @@
         </details>
       </div>
 
+      <!-- Dinvishesh Banner Quick Switcher (Swipe/Flip Between Ready Banners) -->
+      <div id="bannerQuickSwitcherBar" class="mx-auto mb-2.5 max-w-xl rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 p-2.5 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <button id="btnBannerPrevDv" type="button" class="rounded-xl border border-amber-400 bg-white px-3 py-1.5 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">◀ मागील</button>
+          <div class="min-w-0 text-center">
+            <div class="text-[11px] font-extrabold text-amber-950">🖼️ दिनविशेष बॅनर बदला (<span id="bannerSwitcherCounter">१ / १</span>)</div>
+            <div id="bannerSwitcherActiveTitle" class="truncate text-[10px] font-bold text-orange-800"></div>
+          </div>
+          <button id="btnBannerNextDv" type="button" class="rounded-xl border border-amber-400 bg-white px-3 py-1.5 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">पुढील ▶</button>
+        </div>
+        <div id="bannerSwitcherPills" class="mt-2 flex gap-1.5 overflow-x-auto pb-0.5"></div>
+      </div>
+
       <!-- Canvas Wrapper -->
       <div class="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-stone-300 bg-stone-900 p-2 shadow-xl">
         <canvas id="bannerCanvas" width="1080" height="1350" class="h-auto max-h-[76vh] w-auto max-w-full rounded-xl bg-white shadow-lg"></canvas>
@@ -809,15 +823,15 @@
       <!-- Quick Controls Window Directly Below Banner Canvas -->
       <div id="bannerBottomQuickWindow" class="mx-auto mt-3 max-w-4xl rounded-2xl border border-amber-300 bg-white p-3 shadow-sm sm:p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-1.5">
-          <h3 class="text-xs font-extrabold text-amber-950 sm:text-sm">🎛️ मुख्य दिनविशेष फॉन्ट साईझ, फोटो व उभी मांडणी (Vertical Alignment)</h3>
+          <h3 class="text-xs font-extrabold text-amber-950 sm:text-sm">🖼️ फोटो साईझ, जागा व आकार <span class="creator-only-font-ui hidden text-indigo-900">(+ फॉन्ट व उभी मांडणी)</span></h3>
           <div class="flex flex-wrap items-center gap-1.5">
-            <button id="btnQuickLargeText150" type="button" class="rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-950 hover:bg-indigo-100 transition" title="सर्व कार्डचे अक्षर मोठे करा (१५०%)">🔍 मोठे अक्षर (१५०%)</button>
-            <button id="btnQuickLargeText200" type="button" class="rounded-full border border-purple-300 bg-purple-50 px-2.5 py-0.5 text-[10px] font-extrabold text-purple-950 hover:bg-purple-100 transition" title="लांबून वाचता येण्याजोगे भव्य अक्षर (२००%)">🔎 भव्य अक्षर (२००%)</button>
-            <button id="btnQuickResetText100" type="button" class="rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-stone-100 transition" title="मानक साईझ (१००%)">↺ १००%</button>
+            <button id="btnQuickLargeText150" type="button" class="creator-only-font-ui hidden rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-950 hover:bg-indigo-100 transition" title="सर्व कार्डचे अक्षर मोठे करा (१५०%)">🔍 मोठे अक्षर (१५०%)</button>
+            <button id="btnQuickLargeText200" type="button" class="creator-only-font-ui hidden rounded-full border border-purple-300 bg-purple-50 px-2.5 py-0.5 text-[10px] font-extrabold text-purple-950 hover:bg-purple-100 transition" title="लांबून वाचता येण्याजोगे भव्य अक्षर (२००%)">🔎 भव्य अक्षर (२००%)</button>
+            <button id="btnQuickResetText100" type="button" class="creator-only-font-ui hidden rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-stone-100 transition" title="मानक साईझ (१००%)">↺ १००%</button>
             <button id="btnQuickFullPhotoSize" type="button" class="rounded-full border border-orange-300 bg-orange-50 px-2.5 py-0.5 text-[10px] font-extrabold text-orange-950 hover:bg-orange-100 transition" title="बॅनरवरील फोटो पूर्ण साईझवर मोठा करा">🖼️ फोटो पूर्ण साईझ</button>
           </div>
         </div>
-        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+        <div class="creator-only-font-ui hidden grid grid-cols-1 gap-2.5 sm:grid-cols-4">
           <div>
             <label for="verticalAlignTargetSelect" class="mb-0.5 block text-[10px] font-extrabold text-amber-950">🎯 उभी मांडणी विभाग (Section):</label>
             <select id="verticalAlignTargetSelect" class="w-full rounded-lg border border-amber-300 bg-amber-50/40 px-2 py-1.5 text-[11px] font-bold text-stone-800">
@@ -1372,7 +1386,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.059</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.060</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1605,7 +1619,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.059';
+    const APP_VERSION = 'V1.060';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -2838,9 +2852,11 @@
       titleFont: 'Noto Sans Devanagari',
       bodyFont: 'Amita',
       suvicharFont: 'Tiro Devanagari Marathi',
+      senderFont: 'Noto Sans Devanagari',
       titleSizePct: 100,
       bodySizePct: 100,
       suvicharSizePct: 100,
+      senderSizePct: 100,
       titleBold: true,
       titleItalic: false,
       titleUnderline: false,
@@ -2850,9 +2866,13 @@
       suvicharBold: true,
       suvicharItalic: false,
       suvicharUnderline: false,
+      senderBold: true,
+      senderItalic: false,
+      senderUnderline: false,
       titleAlign: 'center',
       bodyAlign: 'justify',
       suvicharAlign: 'center',
+      senderAlign: 'center',
       verticalAlign: 'middle',
       verticalAlignTarget: 'all',
       verticalAlignMap: { hero: 'middle', cards: 'middle', suvichar: 'middle', birthday: 'middle', sender: 'middle' },
@@ -3763,6 +3783,13 @@
         isI = state.suvicharItalic;
         isU = state.suvicharUnderline;
         alignVal = state.suvicharAlign;
+      } else if (target === 'sender') {
+        fontVal = state.senderFont || 'Noto Sans Devanagari';
+        sizeVal = state.senderSizePct || 100;
+        isB = state.senderBold !== false;
+        isI = !!state.senderItalic;
+        isU = !!state.senderUnderline;
+        alignVal = state.senderAlign || 'center';
       }
 
       document.getElementById('typoFontFamily').value = fontVal;
@@ -3810,7 +3837,7 @@
       };
 
       if (target === 'all') {
-        ['title', 'body', 'suvichar'].forEach(applyTo);
+        ['title', 'body', 'suvichar', 'sender'].forEach(applyTo);
       } else {
         applyTo(target);
       }
@@ -4718,10 +4745,11 @@
     function buildCanvasFontString(section, basePx, u) {
       const isTitle = section === 'title';
       const isSuv = section === 'suvichar';
-      const fontName = isTitle ? state.titleFont : (isSuv ? state.suvicharFont : state.bodyFont);
-      const pct = (isTitle ? state.titleSizePct : (isSuv ? state.suvicharSizePct : state.bodySizePct)) / 100;
-      const isBold = isTitle ? state.titleBold : (isSuv ? state.suvicharBold : state.bodyBold);
-      const isItalic = isTitle ? state.titleItalic : (isSuv ? state.suvicharItalic : state.bodyItalic);
+      const isSender = section === 'sender';
+      const fontName = isTitle ? state.titleFont : (isSuv ? state.suvicharFont : (isSender ? (state.senderFont || 'Noto Sans Devanagari') : state.bodyFont));
+      const pct = (isTitle ? state.titleSizePct : (isSuv ? state.suvicharSizePct : (isSender ? (state.senderSizePct || 100) : state.bodySizePct))) / 100;
+      const isBold = isTitle ? state.titleBold : (isSuv ? state.suvicharBold : (isSender ? (state.senderBold !== false) : state.bodyBold));
+      const isItalic = isTitle ? state.titleItalic : (isSuv ? state.suvicharItalic : (isSender ? !!state.senderItalic : state.bodyItalic));
 
       const styleStr = isItalic ? 'italic ' : '';
       const weightStr = isBold ? '800 ' : '500 ';
@@ -5186,7 +5214,7 @@
         const mainEv = selected[0] || state.dvEvents[0];
         const secEvs = selected.slice(1);
 
-        const singleCardBoost = selected.length <= 1 ? 1.20 : (selected.length === 2 ? 1.10 : 1.0);
+        const singleCardBoost = selected.length <= 1 ? 1.48 : (selected.length === 2 ? 1.22 : 1.0);
         const tPctH = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100) * singleCardBoost;
         const bPctH = (state.bodySizePct / 100) * ((state.heroBodySizePct || 100) / 100) * singleCardBoost;
         const heroTitleSz = Math.round(35 * tPctH);
@@ -5234,8 +5262,9 @@
         const sumSecOnlyH = secCardHeights.reduce((a, b) => a + b, 0);
         const eqGapEst = Math.round(16 * u);
         const chromeH = Math.round(456 * u);
-        const secWithEqGapsH = secEvs.length ? ((secEvs.length + 1) * eqGapEst + sumSecOnlyH) : Math.round(16 * u);
-        H = Math.max(Math.round(920 * u), Math.min(Math.round(3800 * u), chromeH + heroNeededH + secWithEqGapsH));
+        const secWithEqGapsH = secEvs.length ? ((secEvs.length + 1) * eqGapEst + sumSecOnlyH) : Math.round(14 * u);
+        const minAutoH = secEvs.length === 0 ? Math.round(680 * u) : Math.round(920 * u);
+        H = Math.max(minAutoH, Math.min(Math.round(3800 * u), chromeH + heroNeededH + secWithEqGapsH));
         autoMeasured = { heroNeededH, secCardHeights, secGap, heroTitleSz, heroBodySz, heroTitleLH, heroBodyLH, secTitleSz, secBodySz, secTitleLH, secBodyLH };
       } else if (isAutoSize && state.mode === 'birthday') {
         u = W / 1080;
@@ -5330,6 +5359,7 @@
         ctx.strokeRect(pad + Math.round(10 * u), pad + Math.round(10 * u), W - (pad + Math.round(10 * u)) * 2, H - (pad + Math.round(10 * u)) * 2);
       }
 
+      if (typeof window.renderBannerSwitcherBar === 'function') window.renderBannerSwitcherBar();
       const dateInfo = formatMarathiDate(state.dateISO);
       const innerX = Math.round(48 * u);
       const innerW = W - innerX * 2;
@@ -5463,10 +5493,11 @@
         if (mainEv) {
           const tPct = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100);
           const bPct = (state.bodySizePct / 100) * ((state.heroBodySizePct || 100) / 100);
-          const tFontSz = autoMeasured ? Math.round(autoMeasured.heroTitleSz / Math.max(0.5, state.titleSizePct / 100)) : Math.round(33 * ((state.heroTitleSizePct || 100) / 100));
-          const bFontSz = autoMeasured ? Math.round(autoMeasured.heroBodySz / Math.max(0.5, state.bodySizePct / 100)) : Math.round(27 * ((state.heroBodySizePct || 100) / 100));
-          const tLineH = autoMeasured ? autoMeasured.heroTitleLH : Math.round(42 * u * tPct);
-          const bLineH = autoMeasured ? autoMeasured.heroBodyLH : Math.round(35 * u * bPct);
+          const fixedSingleBoost = (!autoMeasured && secondaryEvs.length === 0) ? 1.32 : 1.0;
+          const tFontSz = autoMeasured ? Math.round(autoMeasured.heroTitleSz / Math.max(0.5, state.titleSizePct / 100)) : Math.round(33 * ((state.heroTitleSizePct || 100) / 100) * fixedSingleBoost);
+          const bFontSz = autoMeasured ? Math.round(autoMeasured.heroBodySz / Math.max(0.5, state.bodySizePct / 100)) : Math.round(27 * ((state.heroBodySizePct || 100) / 100) * fixedSingleBoost);
+          const tLineH = autoMeasured ? autoMeasured.heroTitleLH : Math.round(42 * u * tPct * fixedSingleBoost);
+          const bLineH = autoMeasured ? autoMeasured.heroBodyLH : Math.round(35 * u * bPct * fixedSingleBoost);
 
           ctx.font = buildCanvasFontString('title', tFontSz, u);
           const tLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), textW).slice(0, autoMeasured ? 4 : 3);
@@ -5905,11 +5936,12 @@
       const sTextCenterX = Math.round((sTextLeft + sTextRight) / 2);
 
       const senderVAlign = getSectionVerticalAlign('sender');
+      const sPct = Math.max(0.75, Math.min(2.0, (state.senderSizePct || 100) / 100));
       const sLineCount = senderInfo.role ? 3 : 2;
-      const sTotalH = sLineCount === 3 ? Math.round(82 * u) : Math.round(48 * u);
+      const sTotalH = Math.round((sLineCount === 3 ? 82 : 48) * u * Math.min(1.35, sPct));
       let sBaseY = footerY + Math.round(42 * u);
-      let sStep1 = Math.round(42 * u);
-      let sStep2 = Math.round(36 * u);
+      let sStep1 = Math.round(40 * u * Math.min(1.28, sPct));
+      let sStep2 = Math.round(34 * u * Math.min(1.28, sPct));
       if (senderVAlign === 'middle') {
         sBaseY = footerY + Math.round((footerH - sTotalH) / 2) + Math.round(14 * u);
       } else if (senderVAlign === 'bottom') {
@@ -5921,20 +5953,19 @@
       }
 
       ctx.fillStyle = '#fde047';
-      ctx.textAlign = 'center';
-      ctx.font = `700 ${Math.round(22 * u)}px "Noto Sans Devanagari", sans-serif`;
-      ctx.fillText(`${senderInfo.prefix} : 🙏🙏`, sTextCenterX, sBaseY, sTextMaxW);
+      ctx.textAlign = (state.senderAlign === 'left' || state.senderAlign === 'right') ? state.senderAlign : 'center';
+      const sAnchorX = ctx.textAlign === 'left' ? sTextLeft : (ctx.textAlign === 'right' ? sTextRight : sTextCenterX);
+      ctx.font = buildCanvasFontString('sender', 21, u);
+      ctx.fillText(`${senderInfo.prefix} : 🙏🙏`, sAnchorX, sBaseY, sTextMaxW);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = senderInfo.mainLine.length > 32
-        ? `900 ${Math.round(27 * u)}px "Noto Sans Devanagari", sans-serif`
-        : `900 ${Math.round(32 * u)}px "Noto Sans Devanagari", sans-serif`;
-      ctx.fillText(senderInfo.mainLine, sTextCenterX, sBaseY + sStep1, sTextMaxW);
+      ctx.font = buildCanvasFontString('sender', senderInfo.mainLine.length > 32 ? 26 : 31, u);
+      ctx.fillText(senderInfo.mainLine, sAnchorX, sBaseY + sStep1, sTextMaxW);
 
       if (senderInfo.role) {
         ctx.fillStyle = '#fde68a';
-        ctx.font = `600 ${Math.round(23 * u)}px "Noto Sans Devanagari", sans-serif`;
-        ctx.fillText(senderInfo.role, sTextCenterX, sBaseY + sStep1 + sStep2, sTextMaxW);
+        ctx.font = buildCanvasFontString('sender', 22, u);
+        ctx.fillText(senderInfo.role, sAnchorX, sBaseY + sStep1 + sStep2, sTextMaxW);
       }
       ctx.restore();
     }
@@ -6420,8 +6451,12 @@
           setTimeout(() => document.getElementById('aboutPinInput').focus(), 50);
         }
       });
+      const normalizePinDigits = (val) => {
+        const map = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9' };
+        return String(val || '').replace(/[०-९]/g, ch => map[ch] || ch).trim();
+      };
       const verifyAndUnlockAbout = () => {
-        const entered = (document.getElementById('aboutPinInput').value || '').trim();
+        const entered = normalizePinDigits(document.getElementById('aboutPinInput').value);
         const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
         if (entered && sha256Hex(entered) === activeHash) {
           state.creatorModeUnlocked = true; saveState(); if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI(); openAboutCreatorModal(true);
@@ -6438,24 +6473,27 @@
         document.getElementById('aboutPinError').classList.add('hidden');
       });
       document.getElementById('btnChangeCreatorPin').addEventListener('click', () => {
-        const oldPin = (document.getElementById('editOldPin').value || '').trim();
-        const newPin = (document.getElementById('editNewPin').value || '').trim();
-        const confirmPin = (document.getElementById('editConfirmPin').value || '').trim();
+        const oldPin = normalizePinDigits(document.getElementById('editOldPin').value);
+        const newPin = normalizePinDigits(document.getElementById('editNewPin').value);
+        const confirmPin = normalizePinDigits(document.getElementById('editConfirmPin').value);
         const msgEl = document.getElementById('pinChangeMsg');
         const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
         if (!oldPin || sha256Hex(oldPin) !== activeHash) {
-          msgEl.className = 'text-[11px] font-bold text-red-700';
+          msgEl.className = 'mt-1 rounded-xl border border-red-400 bg-red-100 px-3 py-1.5 text-xs font-extrabold text-red-900';
           msgEl.textContent = '❌ सध्याचा गुप्त कोड चुकीचा आहे!';
+          msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           return;
         }
         if (newPin.length < 4) {
-          msgEl.className = 'text-[11px] font-bold text-red-700';
+          msgEl.className = 'mt-1 rounded-xl border border-red-400 bg-red-100 px-3 py-1.5 text-xs font-extrabold text-red-900';
           msgEl.textContent = '❌ नवीन कोड किमान ४ अंकांचा/अक्षरांचा असावा.';
+          msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           return;
         }
         if (newPin !== confirmPin) {
-          msgEl.className = 'text-[11px] font-bold text-red-700';
+          msgEl.className = 'mt-1 rounded-xl border border-red-400 bg-red-100 px-3 py-1.5 text-xs font-extrabold text-red-900';
           msgEl.textContent = '❌ नवीन कोड आणि पुष्टी कोड जुळत नाहीत!';
+          msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           return;
         }
         state.creatorPinHash = sha256Hex(newPin);
@@ -6463,9 +6501,11 @@
         document.getElementById('editOldPin').value = '';
         document.getElementById('editNewPin').value = '';
         document.getElementById('editConfirmPin').value = '';
-        msgEl.className = 'text-[11px] font-bold text-emerald-700';
-        msgEl.textContent = '✅ गुप्त कोड यशस्वीरित्या बदलला!';
-        showToast('गुप्त कोड यशस्वीरित्या अपडेट केला!');
+        msgEl.className = 'mt-1 rounded-xl border-2 border-emerald-500 bg-emerald-100 px-3 py-2 text-xs font-extrabold text-emerald-950 shadow-sm';
+        msgEl.textContent = '✅ नवीन गुप्त कोड (Creator PIN) यशस्वीरित्या सेव्ह झाला!';
+        msgEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showToast('✅ नवीन गुप्त कोड (Creator PIN) यशस्वीरित्या सेव्ह झाला!');
+        setTimeout(() => alert('✅ नवीन गुप्त कोड (Creator PIN) यशस्वीरित्या सेव्ह झाला!'), 80);
       });
       document.getElementById('btnCancelAboutEdit').addEventListener('click', () => openAboutCreatorModal(false));
       let pendingCreatorPhoto = null;
@@ -7422,32 +7462,102 @@
       // WhatsApp Message Tab Buttons
       document.getElementById('whatsappMessageTextarea').addEventListener('input', (e) => renderFormattedMessagePreview(e.target.value));
       document.getElementById('btnRegenerateMsg').addEventListener('click', () => { generateWhatsAppMessage(); showToast('🔄 मेसेज पुन्हा तयार झाला!'); });
-      // Creator Mode Toggle Button in Dinvishesh Toolbar
+      // Creator Mode Toggle Button & Creator-Only Font Controls Visibility
       const updateCreatorModeBtnUI = () => {
         const btn = document.getElementById('btnCreatorModeToggle');
-        if (!btn) return;
-        if (state.creatorModeUnlocked) {
-          btn.textContent = '🔓 निर्माता मोड चालू (बॅनर: अनेक)';
-          btn.className = 'rounded-full border border-emerald-400 bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-950 hover:bg-emerald-200 transition';
-        } else {
-          btn.textContent = '🔒 सामान्य मोड (बॅनर: १)';
-          btn.className = 'rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-900 hover:bg-indigo-100 transition';
+        const unlocked = !!state.creatorModeUnlocked;
+        if (btn) {
+          if (unlocked) {
+            btn.textContent = '🔓 निर्माता मोड चालू (बॅनर: अनेक)';
+            btn.className = 'rounded-full border border-emerald-400 bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-950 hover:bg-emerald-200 transition';
+          } else {
+            btn.textContent = '🔒 सामान्य मोड (बॅनर: १)';
+            btn.className = 'rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-900 hover:bg-indigo-100 transition';
+          }
         }
+        document.querySelectorAll('.creator-only-font-ui').forEach((el) => {
+          el.classList.toggle('hidden', !unlocked);
+        });
       };
       updateCreatorModeBtnUI();
+
+      // Dinvishesh Banner Quick Switcher (Swipe/Flip Between Ready Banners)
+      const renderBannerSwitcherBar = () => {
+        const bar = document.getElementById('bannerQuickSwitcherBar');
+        if (!bar) return;
+        const evs = state.dvEvents || [];
+        if (state.mode !== 'dinvishesh' || evs.length === 0) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        const activeIdx = (state.dvBannerIndices && state.dvBannerIndices.length > 0 && evs[state.dvBannerIndices[0]])
+          ? state.dvBannerIndices[0]
+          : 0;
+        const counterEl = document.getElementById('bannerSwitcherCounter');
+        const titleEl = document.getElementById('bannerSwitcherActiveTitle');
+        const pillsEl = document.getElementById('bannerSwitcherPills');
+        if (counterEl) counterEl.textContent = `${toMarathiDigits(activeIdx + 1)} / ${toMarathiDigits(evs.length)}`;
+        if (titleEl) titleEl.textContent = evs[activeIdx] ? toMarathiDigits(evs[activeIdx].title) : '';
+        if (pillsEl) {
+          pillsEl.innerHTML = '';
+          evs.forEach((ev, idx) => {
+            const isActive = idx === activeIdx;
+            const isSelectedBanner = (state.dvBannerIndices || []).includes(idx);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = isActive
+              ? 'shrink-0 rounded-full border-2 border-amber-600 bg-amber-600 px-2.5 py-1 text-[10px] font-extrabold text-white shadow-sm transition'
+              : (isSelectedBanner
+                ? 'shrink-0 rounded-full border border-amber-500 bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-950 hover:bg-amber-200 transition'
+                : 'shrink-0 rounded-full border border-stone-300 bg-white px-2.5 py-1 text-[10px] font-bold text-stone-700 hover:bg-amber-50 transition');
+            const shortTitle = (ev.title || '').length > 22 ? (ev.title.slice(0, 22) + '…') : (ev.title || '');
+            btn.textContent = `${toMarathiDigits(idx + 1)}. ${toMarathiDigits(shortTitle)}`;
+            btn.addEventListener('click', () => selectBannerByIndex(idx));
+            pillsEl.appendChild(btn);
+          });
+        }
+      };
+      const selectBannerByIndex = (idx) => {
+        const evs = state.dvEvents || [];
+        if (!evs.length) return;
+        const targetIdx = ((idx % evs.length) + evs.length) % evs.length;
+        if (state.creatorModeUnlocked && (state.dvBannerIndices || []).length > 1) {
+          state.dvBannerIndices = [targetIdx, ...state.dvBannerIndices.filter(i => i !== targetIdx)];
+        } else {
+          state.dvBannerIndices = [targetIdx];
+        }
+        saveState();
+        renderDinvisheshList();
+        drawBanner();
+        generateWhatsAppMessage();
+        renderBannerSwitcherBar();
+      };
+      document.getElementById('btnBannerPrevDv')?.addEventListener('click', () => {
+        const cur = (state.dvBannerIndices && state.dvBannerIndices.length > 0) ? state.dvBannerIndices[0] : 0;
+        selectBannerByIndex(cur - 1);
+      });
+      document.getElementById('btnBannerNextDv')?.addEventListener('click', () => {
+        const cur = (state.dvBannerIndices && state.dvBannerIndices.length > 0) ? state.dvBannerIndices[0] : 0;
+        selectBannerByIndex(cur + 1);
+      });
+      window.renderBannerSwitcherBar = renderBannerSwitcherBar;
+      renderBannerSwitcherBar();
+
       document.getElementById('btnCreatorModeToggle')?.addEventListener('click', () => {
         if (state.creatorModeUnlocked) {
           state.creatorModeUnlocked = false;
           if (state.dvBannerIndices.length > 1) state.dvBannerIndices = [state.dvBannerIndices[0]];
-          saveState(); updateCreatorModeBtnUI(); renderDinvisheshList(); drawBanner();
+          saveState(); updateCreatorModeBtnUI(); renderDinvisheshList(); drawBanner(); renderBannerSwitcherBar();
           showToast('🔒 सामान्य युजर मोड चालू (बॅनरवर १ दिनविशेष)');
         } else {
-          const entered = prompt('निर्माता मोड (३–४+ दिनविशेष बॅनरवर) अनलॉक करण्यासाठी तुमचा गुप्त Creator PIN टाका:');
+          const entered = prompt('निर्माता मोड (३–४+ दिनविशेष बॅनरवर व प्रगत फॉन्ट सेटिंग्ज) अनलॉक करण्यासाठी तुमचा गुप्त Creator PIN टाका:');
+          const cleanPin = normalizePinDigits(entered);
           const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
-          if (entered && sha256Hex(entered.trim()) === activeHash) {
+          if (entered !== null && cleanPin && sha256Hex(cleanPin) === activeHash) {
             state.creatorModeUnlocked = true;
-            saveState(); updateCreatorModeBtnUI(); renderDinvisheshList();
-            showToast('🔓 निर्माता मोड अनलॉक! आता बॅनरवर ३–४+ दिनविशेष निवडता येतील.');
+            saveState(); updateCreatorModeBtnUI(); renderDinvisheshList(); renderBannerSwitcherBar();
+            showToast('🔓 निर्माता मोड अनलॉक! आता प्रगत फॉन्ट सेटिंग्ज व ३–४+ दिनविशेष निवडता येतील.');
           } else if (entered !== null) {
             showToast('❌ चुकीचा Creator PIN!');
           }
