@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.077</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.078</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -1287,7 +1287,7 @@
   </main>
 
   <!-- Floating Quick Navigation Dock (Right-Side Vertical Center • Shows the other 2 main tabs) -->
-  <div id="floatingNavDock" class="fixed bottom-2 left-2 z-40 flex flex-row gap-1.5">
+  <div id="floatingNavDock" class="fixed right-1.5 top-[75%] -translate-y-1/2 z-40 flex flex-col gap-1.5">
     <button id="btnFloatCreate" type="button" title="तयार करा" class="hidden inline-flex items-center gap-1 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-600 to-orange-700 px-2.5 py-2 text-[11px] font-extrabold text-white shadow-xl hover:opacity-95 active:scale-95 transition">
       <span>📝</span><span>तयार करा</span>
     </button>
@@ -1487,7 +1487,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.077</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.078</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1752,7 +1752,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.077';
+    const APP_VERSION = 'V1.078';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -7354,6 +7354,11 @@ code or content is strictly prohibited.</pre>
         bFB.classList.toggle('hidden', tabName === 'banner');
         bFM.classList.toggle('hidden', tabName === 'message');
       }
+      if (tabName === 'create' && !state.creatorModeUnlocked) {
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
+        const bottomWrap = document.getElementById('createBottomActionWrap');
+        if (bottomWrap) bottomWrap.classList.add('hidden');
+      }
       if (tabName === 'banner') { syncTypographyControlsUI(); drawBanner(); }
       if (tabName === 'message') { syncTypographyControlsUI(); generateWhatsAppMessage(); }
       if (tabName === 'profile') updateSenderAndProfileUI();
@@ -7908,6 +7913,9 @@ code or content is strictly prohibited.</pre>
         syncTypographyControlsUI();
         updateSenderAndProfileUI();
         updateAllPhotoPreviewsUI();
+        if (!state.creatorModeUnlocked) {
+          state.mode = 'dinvishesh';
+        }
         switchMode(state.mode, false);
         switchTab(state.creatorModeUnlocked ? state.activeTab : 'create');
         generateWhatsAppMessage();
