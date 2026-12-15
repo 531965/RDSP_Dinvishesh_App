@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.075</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.076</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -1287,7 +1287,7 @@
   </main>
 
   <!-- Floating Quick Navigation Dock (Right-Side Vertical Center • Shows the other 2 main tabs) -->
-  <div id="floatingNavDock" class="fixed left-1.5 top-[75%] -translate-y-1/2 z-40 flex flex-col gap-1.5">
+  <div id="floatingNavDock" class="fixed bottom-2 left-2 z-40 flex flex-row gap-1.5">
     <button id="btnFloatCreate" type="button" title="तयार करा" class="hidden inline-flex items-center gap-1 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-600 to-orange-700 px-2.5 py-2 text-[11px] font-extrabold text-white shadow-xl hover:opacity-95 active:scale-95 transition">
       <span>📝</span><span>तयार करा</span>
     </button>
@@ -1483,7 +1483,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.075</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.076</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1716,7 +1716,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.075';
+    const APP_VERSION = 'V1.076';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -5616,8 +5616,9 @@
         if (resp.ok) {
           const data = await resp.json();
           const src = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || '';
+          const descLow = `${data.description || ''} ${data.extract || ''}`.toLowerCase();
           if (src && !isBadWikiThumbnail(src)) {
-            const res = [{ title: data.title || wikiTitle.replace(/_/g, ' '), url: src, lang }];
+            const res = [{ title: data.title || wikiTitle.replace(/_/g, ' '), url: src, lang, desc: descLow }];
             _wikiPhotoCache[key] = res;
             return res;
           }
@@ -5626,7 +5627,19 @@
       return [];
     }
 
-    async function searchWikipediaPhotos(query, knownWikiTitle = '') {
+    function isContextuallyMismatchedWikiPhoto(contextTitle, wikiItem) {
+      if (!wikiItem || !wikiItem.desc) return false;
+      const ctx = String(contextTitle || '').toLowerCase();
+      const desc = String(wikiItem.desc || '').toLowerCase();
+      const isAgencyOrGovOrLaw = /यंत्रणा|संस्था|सरकार|कायदा|मंत्रिमंडळ|न्यायालय|आयोग|investigation|agency|ministry|act|commission|parliament|संविधान/.test(ctx);
+      const isEntertainer = /american singer|american actress|american actor|rapper|hip hop|pop singer|television personality|actress and singer|reality television|musical artist|song by|album by/.test(desc);
+      if (isAgencyOrGovOrLaw && isEntertainer) return true;
+      const isIndianOrMarathiCtx = /भारत|महाराष्ट्र|मुंबई|दिल्ली|पुणे|राष्ट्रीय|मराठी|स्वातंत्र्य|संविधान/.test(ctx);
+      if (isIndianOrMarathiCtx && /american singer|american rapper|american actress|british singer/.test(desc)) return true;
+      return false;
+    }
+
+    async function searchWikipediaPhotos(query, knownWikiTitle = '', contextTitle = '') {
       const q = (query || '').trim();
       const cacheKey = `${knownWikiTitle}|${q}`;
       if (!q && !knownWikiTitle) return [];
@@ -5637,7 +5650,10 @@
       if (knownWikiTitle) {
         const exact = await fetchWikipediaSummaryPhoto(knownWikiTitle, 'en');
         for (const item of exact) {
-          if (!seen.has(item.url)) { seen.add(item.url); results.push(item); }
+          if (!seen.has(item.url) && !isContextuallyMismatchedWikiPhoto(contextTitle || q, item)) {
+            seen.add(item.url);
+            results.push(item);
+          }
         }
       }
 
@@ -6508,7 +6524,7 @@
         const sBoxW = innerW - Math.round(88 * u);
         const suvTextMarathi = toMarathiDigits(state.suvicharText);
         const sandeshTxt = toMarathiDigits((state.suvicharSandesh || '').trim());
-        const sandeshReserveH = sandeshTxt ? Math.round(126 * u) : Math.round(24 * u);
+        const sandeshReserveH = sandeshTxt ? Math.round(150 * u) : Math.round(24 * u);
         const cardContentBottom = bodyTopY + bodyAvailH - sandeshReserveH;
 
         let photoAsp = 1.9;
@@ -6523,46 +6539,53 @@
         let drawnEndY = bodyTopY + Math.round(44 * u);
 
         if (showSuvVisual && isPortraitPhoto && realPhotoImg) {
-          // PORTRAIT PHOTO: Place cleanly at bottom-right in natural aspect ratio (cover-top) with text wrapping left & top
-          const maxTextAreaH = Math.max(200, cardContentBottom - (bodyTopY + Math.round(32 * u)));
-          const pW = Math.round(innerW * 0.36);
-          const pH = Math.min(Math.round(pW / Math.max(0.55, photoAsp)), Math.round(maxTextAreaH * 0.80));
-          const pX = innerX + innerW - Math.round(32 * u) - pW;
-          const pY = cardContentBottom - pH - Math.round(12 * u);
+          // PORTRAIT PHOTO: Balanced side-by-side layout (large vertically centered quote on left, portrait on right)
+          const areaTop = bodyTopY + Math.round(26 * u);
+          const areaH = Math.max(240, cardContentBottom - areaTop - Math.round(14 * u));
+          const pW = Math.round(innerW * 0.39);
+          const pH = Math.min(Math.round(pW / Math.max(0.60, photoAsp)), Math.round(areaH * 0.90));
+          const pX = innerX + innerW - Math.round(30 * u) - pW;
+          const pY = areaTop + Math.round((areaH - pH) / 2);
 
           ctx.save();
           ctx.beginPath();
-          ctx.roundRect(pX, pY, pW, pH, Math.round(20 * u));
+          ctx.roundRect(pX, pY, pW, pH, Math.round(22 * u));
           ctx.clip();
           const iw = realPhotoImg.naturalWidth || realPhotoImg.width || 600;
           const ih = realPhotoImg.naturalHeight || realPhotoImg.height || 800;
           const sc = Math.max(pW / iw, pH / ih);
           const dw = iw * sc;
           const dh = ih * sc;
-          ctx.drawImage(realPhotoImg, pX + (pW - dw) / 2, pY + Math.min(0, (pH - dh) * 0.12), dw, dh);
+          ctx.drawImage(realPhotoImg, pX + (pW - dw) / 2, pY + Math.min(0, (pH - dh) * 0.10), dw, dh);
           ctx.restore();
           ctx.save();
           ctx.strokeStyle = pal.accent;
           ctx.lineWidth = Math.max(2, Math.round(4 * u));
           ctx.beginPath();
-          ctx.roundRect(pX, pY, pW, pH, Math.round(20 * u));
+          ctx.roundRect(pX, pY, pW, pH, Math.round(22 * u));
           ctx.stroke();
           ctx.restore();
 
-          const textX = innerX + Math.round(42 * u);
-          const pFontPx = Math.round(56 * u * sPct);
-          const pLineH = Math.round(74 * u * sPct);
-          const textStartY = bodyTopY + Math.round(38 * u) + pFontPx;
+          const leftColX = innerX + Math.round(38 * u);
+          const leftColW = Math.max(260, pX - leftColX - Math.round(26 * u));
+          let pBaseSize = 64;
+          ctx.font = buildCanvasFontString('suvichar', pBaseSize, u);
+          let pLines = wrapCanvasLines(ctx, suvTextMarathi, leftColW, 9);
+          if (pLines.length > 6) {
+            pBaseSize = 54;
+            ctx.font = buildCanvasFontString('suvichar', pBaseSize, u);
+            pLines = wrapCanvasLines(ctx, suvTextMarathi, leftColW, 10);
+          }
+          const pFontPx = Math.round(pBaseSize * u * sPct);
+          const pLineH = Math.round((pBaseSize + 20) * u * sPct);
+          const blockH = pLines.length * pLineH;
+          const textStartY = areaTop + Math.max(pFontPx, Math.round((areaH - blockH) / 2) + Math.round(pFontPx * 0.78));
+
           ctx.fillStyle = '#9a3412';
-          ctx.font = buildCanvasFontString('suvichar', 56, u);
-          const photoRect = { side: 'right', left: pX, right: pX + pW, top: pY - Math.round(12 * u), bot: pY + pH + Math.round(12 * u) };
-          const wrapped = layoutTextAroundPhoto(ctx, suvTextMarathi, textX, sBoxW, textStartY, pLineH, 11, photoRect, u);
-          ctx.textAlign = 'left';
-          wrapped.forEach(item => {
-            if (item && item.text) {
-              ctx.fillText(item.text, item.x, item.y, item.w);
-              drawnEndY = Math.max(drawnEndY, item.y);
-            }
+          drawnEndY = drawStyledAlignedText(ctx, suvTextMarathi, leftColX, textStartY, leftColW, pLineH, {
+            align: state.suvicharAlign === 'center' ? 'center' : 'left',
+            maxLines: 10,
+            underline: state.suvicharUnderline
           });
           drawnEndY = Math.max(drawnEndY, pY + pH);
         } else {
@@ -6621,21 +6644,21 @@
         }
 
         if (sandeshTxt) {
-          const pillH = Math.round(92 * u);
+          const pillH = Math.round(118 * u);
           const pillTop = bodyTopY + bodyAvailH - pillH - Math.round(18 * u);
           ctx.save();
-          ctx.fillStyle = 'rgba(254, 243, 199, 0.94)';
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.95)';
           ctx.beginPath();
-          ctx.roundRect(innerX + Math.round(28 * u), pillTop, innerW - Math.round(56 * u), pillH, Math.round(18 * u));
+          ctx.roundRect(innerX + Math.round(28 * u), pillTop, innerW - Math.round(56 * u), pillH, Math.round(20 * u));
           ctx.fill();
-          ctx.strokeStyle = 'rgba(217, 119, 6, 0.4)';
-          ctx.lineWidth = Math.max(1.5, Math.round(2 * u));
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+          ctx.lineWidth = Math.max(1.5, Math.round(2.5 * u));
           ctx.stroke();
           ctx.restore();
 
           ctx.fillStyle = '#92400e';
-          ctx.font = `700 ${Math.round(28 * u)}px "Noto Sans Devanagari", sans-serif`;
-          drawStyledAlignedText(ctx, `🌞 ${sandeshTxt}`, innerX + Math.round(44 * u), pillTop + Math.round(38 * u), innerW - Math.round(88 * u), Math.round(34 * u), {
+          ctx.font = `800 ${Math.round(36 * u)}px "Noto Sans Devanagari", sans-serif`;
+          drawStyledAlignedText(ctx, `🌞 ${sandeshTxt}`, innerX + Math.round(42 * u), pillTop + Math.round(46 * u), innerW - Math.round(84 * u), Math.round(44 * u), {
             align: 'center',
             maxLines: 2
           });
@@ -8636,8 +8659,13 @@
           bCanvas.toBlob(async (blob) => {
             if (navigator.share && blob) {
               const file = new File([blob], `Dinvishesh_${state.dateISO}.jpg`, { type: 'image/jpeg' });
-              const payload = includeMsg
-                ? { files: [file], title: 'दिनविशेष व शुभेच्छा बॅनर', text: msgText }
+              const includeLink = document.getElementById('chkIncludeAppLinkInMsg')?.checked !== false;
+              const appInstallText = includeLink
+                ? '📲 हे सुंदर दिनविशेष व शुभेच्छा ॲप आपल्या मोबाईलवर मोफत वापरा व इन्स्टॉल करा:\nhttps://531965.github.io/RDSP_Dinvishesh_App/'
+                : '';
+              const shareText = includeMsg ? msgText : appInstallText;
+              const payload = shareText
+                ? { files: [file], title: 'दिनविशेष व शुभेच्छा बॅनर', text: shareText }
                 : { files: [file] };
               try {
                 await navigator.share(payload);
