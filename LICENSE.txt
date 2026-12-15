@@ -1,0 +1,20 @@
+Copyright (c) 2026 Shri Ramesh Dattatray Patil (RDSP)
+Sawaldade, Tal. Shirpur, Dist. Dhule, Maharashtra, India
+All Rights Reserved.
+
+Project: Dinvishesh & Shubhechha Banner Studio (RDSP_Dinvishesh_App)
+Live URL: https://531965.github.io/RDSP_Dinvishesh_App/
+
+NOTICE:
+All source code, HTML, CSS, JavaScript, design layouts, visual assets,
+curated Marathi Dinvishesh content, Suvichar collections, and related
+documentation in this repository are the exclusive intellectual property
+of Shri Ramesh Dattatray Patil (RDSP).
+
+No part of this software or its contents may be copied, reproduced,
+modified, redistributed, republished, forked for commercial or public
+rebranding, or used in whole or in part without the prior explicit
+written permission of the copyright holder.
+
+Unauthorized copying, scraping, rebranding, or redistribution of this
+code or content is strictly prohibited.
