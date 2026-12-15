@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.061</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.062</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -485,8 +485,9 @@
               <div>
                 <label for="wishStyleSelect" class="mb-0.5 block text-[10px] font-extrabold text-indigo-950">✍️ मजकुराचा प्रकार:</label>
                 <select id="wishStyleSelect" class="w-full rounded-lg border border-indigo-200 bg-amber-50/50 px-2 py-1 text-[11px] font-bold text-stone-800">
-                  <option value="prose">📝 भावस्पर्शी गद्य (आकर्षक वाक्यरचना)</option>
-                  <option value="poem">🌸 काव्यरूप (४ ओळींची सुंदर कविता/चारोळी)</option>
+                  <option value="prose">📝 भावस्पर्शी गद्य (Justify)</option>
+                  <option value="poem">🌸 काव्यरूप (४ ओळींची कविता • Center)</option>
+                  <option value="both">✨ गद्य + काव्य दोन्ही एकत्र (Prose + Poem)</option>
                 </select>
               </div>
             </div>
@@ -1420,7 +1421,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.061</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.062</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1653,7 +1654,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.061';
+    const APP_VERSION = 'V1.062';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -4177,8 +4178,87 @@
       const style = state.wishStyle || 'prose';
       const vIdx = Math.abs(state.wishVariantIdx || 0);
 
+      const buildPoemOptions = () => {
+        let pOpts = [];
+        if (occ === 'birthday') {
+          if (tone === 'young') {
+            pOpts = [
+              `${t1} अन् ${t2} गुणांचा तुझ्या अंगी वास,
+आशीर्वादांचा हाच गोडवा राहो तुझ्या पाठीशी खास!
+उदंड आयुष्य, उत्तम आरोग्य लाभो तुला सदोदित,
+${subjectIntro} तुझ्या स्वप्नांना मिळो यशाची नवी उंच भरारी नित्य!`,
+              `हसत राहावे, खुलत राहावे, उजळत राहो तुझे जीवन,
+${t1} आणि ${t2} या गुणांनी बहरत राहो तुझे मन!
+वाढदिवसाच्या लाख लाख शुभाशीर्वाद तुला लाडक्या,
+यश-कीर्तीच्या शिखरावर चमकू दे तुझे सुंदर जीवन!`
+            ];
+          } else if (tone === 'peer') {
+            pOpts = [
+              `${t1} अन् ${t2} असा हा आपला खास यार,
+मैत्रीच्या नात्यात सदैव राहो आनंदाचा बहार!
+वाढदिवसाच्या खूप खूप हार्दिक शुभेच्छा तुम्हाला,
+तुमच्या प्रत्येक स्वप्नाला मिळो यशाचा सुंदर आकार!`,
+              `जीवनाच्या वाटेवर सदैव हसत राहो तुमचा चेहरा,
+${joinedTraits} या गुणांनी राहो नेहमीच तुमचा रूबाब न्यारा!
+उत्तम आरोग्य, सुख-समृद्धी लाभो तुम्हाला हीच सदिच्छा,
+या खास दिवशी मनःपूर्वक वाढदिवसाच्या लक्ष शुभेच्छा!`
+            ];
+          } else {
+            pOpts = [
+              `${t1} अन् ${t2} गुणांचा अद्वितीय असा हा संगम,
+तुमच्या मार्गदर्शनाने होतो आम्हा सर्वांचाच उत्कर्ष उत्तम!
+उदंड आयुष्य, उत्तम आरोग्य लाभो आपणास सदैव,
+${subjectIntro} आपणास वाढदिवसाच्या आदरपूर्वक लक्ष शुभेच्छा!`,
+              `कर्तृत्वाचा तेजोमय दीप सदा तेवत राहो आपला,
+${joinedTraits} या सद्गुणांनी आदर्श घडविला आपण सगळा!
+सुख-शांती, समृद्धी नांदो आपल्या जीवनी निरंतर,
+वाढदिवसानिमित्त चरणी अर्पितो शुभेच्छांचे सुमनांजली सुंदर!`
+            ];
+          }
+        } else if (occ === 'anniversary') {
+          pOpts = [
+            `${t1} आणि ${t2} या सद्गुणांनी बहरला संसार,
+प्रेम, विश्वास अन् आपुलकीचा हा सुंदर आकार!
+लग्नाच्या वाढदिवसाच्या मनःपूर्वक शुभेच्छा आपणास,
+सहजीवनाचा हा गोड प्रवास राहो सुखी अखंड खास!`,
+            `नात्यातील गोडवा अन् समर्पणाची ही सुंदर गाथा,
+${joinedTraits} गुणांनी सजली संसाराची अनमोल कथा!
+अखंड सौभाग्य, उत्तम आरोग्य लाभो तुम्हाला सदैव,
+सहजीवनाच्या मंगल पर्वावर हार्दिक शुभेच्छा देई देव!`
+          ];
+        } else if (occ === 'punyatithi' || occ === 'tribute') {
+          pOpts = [
+            `${t1} अन् ${t2} गुणांची अमिट ठेवून गेलात ओळख,
+तुमच्या पावन स्मृतींनी आजही उजळतो मार्ग निखळ!
+भावपूर्ण श्रद्धांजली अर्पितो आज या स्मृतिदिनी,
+चिरशांती लाभो तुमच्या आत्म्यास हीच प्रार्थना ईश्वरचरणी!`,
+            `देह जरी गेला दूर तरी आठवणींची ज्योत तेवते अंतरी,
+${joinedTraits} हेच सद्गुण आजही आमच्या हृदयात वास करी!
+${subjectIntro} यांच्या पावन स्मृतीस कोटी-कोटी वंदन,
+श्रद्धासुमने अर्पून करतो आज विनम्र अभिवादन!`
+          ];
+        } else if (occ === 'jayanti') {
+          pOpts = [
+            `${t1} अन् ${t2} या महान विचारांचा तेजोमय वारसा,
+समाजाला दिली आपण नेहमीच उन्नतीची नवी दिशा!
+${subjectIntro} यांच्या पावन जयंतीदिनी विनम्र अभिवादन,
+आपले कार्य आणि आदर्श सदैव राहील आमचे प्रेरणास्थान!`
+          ];
+        } else {
+          pOpts = [
+            `${t1} अन् ${t2} गुणांच्या जोरावर जिंकले आपण शिखर,
+मेहनत आणि चिकाटीने घडवले यशाचे हे सुंदर घर!
+${subjectIntro} यांचे मनःपूर्वक खूप खूप अभिनंदन,
+पुढील प्रत्येक वाटचालीस यशस्वी होवो हे सुंदर जीवन!`
+          ];
+        }
+        return pOpts;
+      };
+
       let options = [];
       if (style === 'poem') {
+        options = buildPoemOptions().map(p => `❝ ${p} ❞`);
+      } else {
         if (occ === 'birthday') {
           if (tone === 'young') {
             options = [
@@ -4215,7 +4295,8 @@
             `${t1} अन् ${t2} गुणांच्या जोरावर जिंकले आपण शिखर,\nमेहनत आणि चिकाटीने घडवले यशाचे हे सुंदर घर!\n${subjectIntro} यांचे मनःपूर्वक खूप खूप अभिनंदन,\nपुढील प्रत्येक वाटचालीस यशस्वी होवो हे सुंदर जीवन!`
           ];
         }
-      } else {
+      }
+      if (style !== 'poem') {
         // Prose templates by Occasion + Tone
         if (occ === 'birthday') {
           if (tone === 'young') {
@@ -4270,6 +4351,12 @@
         }
       }
 
+      if (style === 'both') {
+        const poemList = buildPoemOptions();
+        options = options.map((pr, idx) => `${pr}
+
+❝ ${poemList[idx % poemList.length]} ❞`);
+      }
       const composed = options[vIdx % options.length];
       state.bdayWishText = composed;
       const wishTa = document.getElementById('bdayWishText');
@@ -4713,23 +4800,35 @@
     }
 
     function wrapCanvasLines(ctx, text, maxWidth, maxLines = 20) {
-      const words = (text || '').split(/\s+/).filter(Boolean);
-      if (words.length === 0) return [];
+      const raw = String(text || '');
+      if (!raw.trim()) return [];
+      const paragraphs = raw.split(/\r?\n/);
       const lines = [];
-      let currentLine = words[0];
 
-      for (let i = 1; i < words.length; i++) {
-        const testLine = currentLine + ' ' + words[i];
-        if (ctx.measureText(testLine).width <= maxWidth) {
-          currentLine = testLine;
-        } else {
-          lines.push(currentLine);
-          currentLine = words[i];
-          if (lines.length >= maxLines) break;
+      for (let p = 0; p < paragraphs.length; p++) {
+        const para = paragraphs[p].trim();
+        if (!para) {
+          if (lines.length > 0 && lines.length < maxLines) lines.push('');
+          continue;
         }
+        const words = para.split(/\s+/).filter(Boolean);
+        if (words.length === 0) continue;
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const testLine = currentLine + ' ' + words[i];
+          if (ctx.measureText(testLine).width <= maxWidth) {
+            currentLine = testLine;
+          } else {
+            lines.push(currentLine);
+            currentLine = words[i];
+            if (lines.length >= maxLines) break;
+          }
+        }
+        if (lines.length < maxLines) lines.push(currentLine);
+        if (lines.length >= maxLines) break;
       }
-      if (lines.length < maxLines) lines.push(currentLine);
-      return lines;
+      while (lines.length > 0 && lines[lines.length - 1] === '') lines.pop();
+      return lines.slice(0, maxLines);
     }
 
     function drawStyledAlignedText(ctx, text, x, y, maxWidth, lineHeight, opts) {
@@ -4751,7 +4850,8 @@
 
       lines.forEach((line, idx) => {
         const ly = y + idx * lineHeight;
-        const isLastLine = idx === lines.length - 1;
+        if (!line) return;
+        const isLastLine = idx === lines.length - 1 || lines[idx + 1] === '';
         const lineW = ctx.measureText(line).width;
 
         if (align === 'center') {
@@ -5337,7 +5437,8 @@
         ctx.font = buildCanvasFontString('title', 44, u);
         const nLines = wrapCanvasLines(ctx, toMarathiDigits(personName), Math.max(240, textBoxWEst), 2);
         ctx.font = buildCanvasFontString('body', 28, u);
-        const wLines = wrapCanvasLines(ctx, toMarathiDigits(state.bdayWishText), Math.max(240, textBoxWEst), 6);
+        const wishMaxL = (state.wishStyle === 'both') ? 13 : ((state.wishStyle === 'poem') ? 8 : 7);
+        const wLines = wrapCanvasLines(ctx, toMarathiDigits(state.bdayWishText), Math.max(240, textBoxWEst), wishMaxL);
         const roleH = state.bdayRole ? Math.round(42 * u) : 0;
         const textNeededH = nLines.length * nameLH + roleH + Math.round(56 * u) + wLines.length * wishLH;
 
@@ -5355,7 +5456,7 @@
         }
         const chromeH = Math.round(470 * u);
         const bodyEst = isSideLayout ? Math.max(photoEstH + Math.round(50 * u), textNeededH + Math.round(40 * u)) : (photoEstH + textNeededH);
-        H = Math.max(Math.round(840 * u), Math.min(Math.round(1950 * u), chromeH + bodyEst));
+        H = Math.max(Math.round(820 * u), Math.min(Math.round(2150 * u), chromeH + bodyEst));
       } else if (isAutoSize && state.mode === 'suvichar') {
         u = W / 1080;
         const innerWEst = W - Math.round(96 * u);
@@ -5831,7 +5932,9 @@
           let px = W / 2;
           let py = bodyTopY + Math.round(bodyAvailH * 0.26);
           const pos = state.recipientPhotoPos || 'center';
-          const canSide = !isAnniv && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right');
+          const isPoemMode = state.wishStyle === 'poem' || state.wishStyle === 'both' || (state.bdayWishText || '').includes('❝');
+          const canSide = !isAnniv && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right' || (!isFest && isPoemMode && pos === 'center'));
+          const effSidePos = (pos === 'center' && !isFest && isPoemMode) ? 'left' : pos;
 
           if (isAnniv && img1 && img2) {
             const pairSize = Math.min(pSize, Math.round(220 * u));
@@ -5885,7 +5988,7 @@
               dSize = Math.min(dSize, Math.round(410 * u), Math.round(innerW * 0.44), Math.round(bodyAvailH * 0.68));
               const sidePad = Math.round(34 * u);
               const colGap = Math.round(28 * u);
-              if (pos === 'left' || pos === 'top-left') {
+              if (effSidePos === 'left' || effSidePos === 'top-left') {
                 px = innerX + sidePad + dSize / 2;
                 textColX = innerX + sidePad + dSize + colGap;
                 textColW = innerW - sidePad * 2 - dSize - colGap;
@@ -5894,7 +5997,7 @@
                 textColX = innerX + sidePad;
                 textColW = innerW - sidePad * 2 - dSize - colGap;
               }
-              py = (pos === 'top-left' || pos === 'top-right')
+              py = (effSidePos === 'top-left' || effSidePos === 'top-right')
                 ? (bodyTopY + dSize / 2 + Math.round(32 * u))
                 : (bodyTopY + Math.round(bodyAvailH / 2));
               photoBottomY = bodyTopY + Math.round(28 * u);
@@ -5917,15 +6020,31 @@
         const roleMarathi = toMarathiDigits(state.bdayRole || '');
         const nameLH = Math.round(54 * u * tPct);
         const wishLH = Math.round(40 * u * bPct);
+
+        // Split Prose vs Poem parts if text contains a poetic stanza (❝ ... ❞ or multi-line poem)
+        let prosePart = '';
+        let poemPart = '';
+        const quoteIdx = wishTextMarathi.indexOf('❝');
+        if (quoteIdx > 0) {
+          prosePart = wishTextMarathi.slice(0, quoteIdx).trim();
+          poemPart = wishTextMarathi.slice(quoteIdx).trim();
+        } else if (state.wishStyle === 'poem' || quoteIdx === 0 || (wishTextMarathi.match(/\n/g) || []).length >= 2) {
+          poemPart = wishTextMarathi;
+        } else {
+          prosePart = wishTextMarathi;
+        }
+
         ctx.font = buildCanvasFontString('title', 44, u);
         const nLines = wrapCanvasLines(ctx, personName, Math.max(200, textColW), 2);
         ctx.font = buildCanvasFontString('body', 28, u);
-        const wLines = wrapCanvasLines(ctx, wishTextMarathi, Math.max(200, textColW), 6);
+        const proseLines = prosePart ? wrapCanvasLines(ctx, prosePart, Math.max(200, textColW), 7) : [];
+        const poemLines = poemPart ? wrapCanvasLines(ctx, poemPart, Math.max(200, textColW), 8) : [];
         const roleH = roleMarathi ? Math.round(40 * u) : 0;
-        const totalBdayTextH = nLines.length * nameLH + roleH + Math.round(24 * u) + wLines.length * wishLH;
-        const bdayTopBase = isSideBySide ? (bodyTopY + Math.round(36 * u)) : (photoBottomY + Math.round(12 * u));
+        const betweenProsePoemGap = (proseLines.length && poemLines.length) ? Math.round(18 * u) : 0;
+        const totalBdayTextH = nLines.length * nameLH + roleH + Math.round(24 * u) + proseLines.length * wishLH + betweenProsePoemGap + poemLines.length * wishLH;
+        const bdayTopBase = isSideBySide ? (bodyTopY + Math.round(32 * u)) : (photoBottomY + Math.round(12 * u));
         const bdayAvailH = Math.max(totalBdayTextH, bdayMaxBottomY - bdayTopBase);
-        const bVAlign = isSideBySide ? 'middle' : getSectionVerticalAlign('birthday');
+        const bVAlign = getSectionVerticalAlign('birthday');
         let bNameStartY = bdayTopBase;
         let bWishGap = state.bdayRole ? Math.round(52 * u) : Math.round(42 * u);
         if (bVAlign === 'middle') {
@@ -5933,7 +6052,7 @@
         } else if (bVAlign === 'bottom') {
           bNameStartY = bdayTopBase + Math.max(0, bdayAvailH - totalBdayTextH);
         } else if (bVAlign === 'justify') {
-          bWishGap = Math.max(bWishGap, Math.min(Math.round(110 * u), bWishGap + (bdayAvailH - totalBdayTextH)));
+          bWishGap = Math.max(bWishGap, Math.min(Math.round(96 * u), bWishGap + Math.round((bdayAvailH - totalBdayTextH) * 0.55)));
         }
 
         ctx.fillStyle = '#7c2d12';
@@ -5954,13 +6073,26 @@
           });
         }
 
-        ctx.fillStyle = pal.text;
-        ctx.font = buildCanvasFontString('body', 28, u);
-        drawStyledAlignedText(ctx, wishTextMarathi, textColX, wishStartY, textColW, wishLH, {
-          align: state.bodyAlign,
-          maxLines: 6,
-          underline: state.bodyUnderline
-        });
+        let nextTextY = wishStartY;
+        if (proseLines.length > 0) {
+          ctx.fillStyle = pal.text;
+          ctx.font = buildCanvasFontString('body', 28, u);
+          nextTextY = drawStyledAlignedText(ctx, prosePart, textColX, wishStartY, textColW, wishLH, {
+            align: 'justify',
+            maxLines: 7,
+            underline: state.bodyUnderline
+          });
+          if (poemLines.length > 0) nextTextY += Math.round(18 * u);
+        }
+        if (poemLines.length > 0) {
+          ctx.fillStyle = '#7c2d12';
+          ctx.font = buildCanvasFontString('body', 27, u);
+          drawStyledAlignedText(ctx, poemPart, textColX, nextTextY, textColW, wishLH, {
+            align: 'center',
+            maxLines: 8,
+            underline: state.bodyUnderline
+          });
+        }
       }
 
       // ================= BANNER QUOTE STRIP (CONTEXTUAL SUVICHAR / OCCASION MESSAGE) =================
