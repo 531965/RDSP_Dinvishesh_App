@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.062</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.063</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -488,6 +488,25 @@
                   <option value="prose">📝 भावस्पर्शी गद्य (Justify)</option>
                   <option value="poem">🌸 काव्यरूप (४ ओळींची कविता • Center)</option>
                   <option value="both">✨ गद्य + काव्य दोन्ही एकत्र (Prose + Poem)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl border border-amber-200/80 bg-amber-50/50 p-2">
+              <div>
+                <label for="bdayProseAlignSelect" class="mb-0.5 block text-[10px] font-extrabold text-amber-950">📝 गद्य मांडणी (Prose Align):</label>
+                <select id="bdayProseAlignSelect" class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1 text-[11px] font-bold text-stone-800">
+                  <option value="justify" selected>☰ समसमान (Justify)</option>
+                  <option value="center">↔️ मध्यभागी (Center)</option>
+                  <option value="left">⬅️ डावीकडे (Left)</option>
+                </select>
+              </div>
+              <div>
+                <label for="bdayPoemAlignSelect" class="mb-0.5 block text-[10px] font-extrabold text-amber-950">🌸 काव्य मांडणी (Poem Align):</label>
+                <select id="bdayPoemAlignSelect" class="w-full rounded-lg border border-amber-300 bg-white px-2 py-1 text-[11px] font-bold text-stone-800">
+                  <option value="center" selected>↔️ मध्यभागी (Center)</option>
+                  <option value="left">⬅️ डावीकडे (Left)</option>
+                  <option value="right">➡️ उजवीकडे (Right)</option>
                 </select>
               </div>
             </div>
@@ -1421,7 +1440,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.062</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.063</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1654,7 +1673,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.062';
+    const APP_VERSION = 'V1.063';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -2963,6 +2982,8 @@
       wishTone: 'auto',
       wishStyle: 'prose',
       wishVariantIdx: 0,
+      bdayProseAlign: 'justify',
+      bdayPoemAlign: 'center',
       customDinvisheshFeedUrl: '',
       customTraits: [],
       bdayWishText: 'आपणास उदंड आयुष्य, उत्तम आरोग्य व सुख-समृद्धी लाभो हीच सदिच्छा!',
@@ -4183,73 +4204,44 @@
         if (occ === 'birthday') {
           if (tone === 'young') {
             pOpts = [
-              `${t1} अन् ${t2} गुणांचा तुझ्या अंगी वास,
-आशीर्वादांचा हाच गोडवा राहो तुझ्या पाठीशी खास!
-उदंड आयुष्य, उत्तम आरोग्य लाभो तुला सदोदित,
-${subjectIntro} तुझ्या स्वप्नांना मिळो यशाची नवी उंच भरारी नित्य!`,
-              `हसत राहावे, खुलत राहावे, उजळत राहो तुझे जीवन,
-${t1} आणि ${t2} या गुणांनी बहरत राहो तुझे मन!
-वाढदिवसाच्या लाख लाख शुभाशीर्वाद तुला लाडक्या,
-यश-कीर्तीच्या शिखरावर चमकू दे तुझे सुंदर जीवन!`
+              `हसरा चेहरा, गोड स्वभाव,\n${t1} आणि ${t2} गुणांचा प्रभाव!\nसुख, आरोग्य, यश लाभो अपार,\nआशीर्वादांचा राहो अखंड बहार!`,
+              `सूर्यतेज तळपावे जीवनवाटेवरी,\n${t1} अन् ${t2} खुलो अंतरी!\nउदंड आयुष्य लाभो तुला सदैव,\nस्वप्नपूर्तीचा बहरो नित्य सोहळा दिव्य!`,
+              `फुलांसारखे आयुष्य तुझे बहरावे,\nआनंदाचे चांदणे नित्य अंगणी उतरावे!\nकीर्तीच्या शिखरावर चमकू दे नाव,\nशुभाशीर्वादांचा हाच स्नेहपूर्ण भाव!`
             ];
           } else if (tone === 'peer') {
             pOpts = [
-              `${t1} अन् ${t2} असा हा आपला खास यार,
-मैत्रीच्या नात्यात सदैव राहो आनंदाचा बहार!
-वाढदिवसाच्या खूप खूप हार्दिक शुभेच्छा तुम्हाला,
-तुमच्या प्रत्येक स्वप्नाला मिळो यशाचा सुंदर आकार!`,
-              `जीवनाच्या वाटेवर सदैव हसत राहो तुमचा चेहरा,
-${joinedTraits} या गुणांनी राहो नेहमीच तुमचा रूबाब न्यारा!
-उत्तम आरोग्य, सुख-समृद्धी लाभो तुम्हाला हीच सदिच्छा,
-या खास दिवशी मनःपूर्वक वाढदिवसाच्या लक्ष शुभेच्छा!`
+              `${t1} अन् ${t2} गुणांचा संगम,\nमैत्रीच्या नात्यात आपुलकी उत्तम!\nसुख, समृद्धी, यश लाभो अपार,\nवाढदिवसाच्या शुभेच्छांचा स्नेहभार!`,
+              `हसरे जीवन, निर्मळ हा स्नेह,\nमैत्रीच्या बंधनात जपलेला देह!\nप्रत्येक पाऊल यशस्वी ठरो खास,\nआनंदमय होवो प्रत्येक श्वास!`,
+              `नव्या उमेदीने पहाट उगवावी,\nसंकल्पांची फुले नित्य बहरावी!\nउत्तम आरोग्य अन् दीर्घायुष्य लाभो,\nमैत्रीचा हा गोडवा सदैव राहो!`
             ];
           } else {
             pOpts = [
-              `${t1} अन् ${t2} गुणांचा अद्वितीय असा हा संगम,
-तुमच्या मार्गदर्शनाने होतो आम्हा सर्वांचाच उत्कर्ष उत्तम!
-उदंड आयुष्य, उत्तम आरोग्य लाभो आपणास सदैव,
-${subjectIntro} आपणास वाढदिवसाच्या आदरपूर्वक लक्ष शुभेच्छा!`,
-              `कर्तृत्वाचा तेजोमय दीप सदा तेवत राहो आपला,
-${joinedTraits} या सद्गुणांनी आदर्श घडविला आपण सगळा!
-सुख-शांती, समृद्धी नांदो आपल्या जीवनी निरंतर,
-वाढदिवसानिमित्त चरणी अर्पितो शुभेच्छांचे सुमनांजली सुंदर!`
+              `सूर्यतेज तळपावे, नित्य पहाट हसावी,\n${t1} गुणांची कीर्ती चहूकडे खुलावी!\nनिरामय दीर्घायुष्य, सुख-संपदा अपार,\nअखंड आनंदाने बहरो जीवनभार!`,
+              `शालीन वाणी, कर्तृत्व महान,\n${t1} अन् ${t2} हीच खरी ओळख छान!\nसुख, शांती, आरोग्य लाभो निरंतर,\nजन्मदिनी अर्पितो शुभेच्छा सुंदर!`,
+              `ज्ञान, संस्कार अन् स्नेहाचा झरा,\nआपला सहवास आमचा आधार खरा!\nईश्वरचरणी हीच विनम्र प्रार्थना आज,\nकीर्तीचा मुकुट शोभो आपल्या शिरावर आज!`
             ];
           }
         } else if (occ === 'anniversary') {
           pOpts = [
-            `${t1} आणि ${t2} या सद्गुणांनी बहरला संसार,
-प्रेम, विश्वास अन् आपुलकीचा हा सुंदर आकार!
-लग्नाच्या वाढदिवसाच्या मनःपूर्वक शुभेच्छा आपणास,
-सहजीवनाचा हा गोड प्रवास राहो सुखी अखंड खास!`,
-            `नात्यातील गोडवा अन् समर्पणाची ही सुंदर गाथा,
-${joinedTraits} गुणांनी सजली संसाराची अनमोल कथा!
-अखंड सौभाग्य, उत्तम आरोग्य लाभो तुम्हाला सदैव,
-सहजीवनाच्या मंगल पर्वावर हार्दिक शुभेच्छा देई देव!`
+            `प्रेमाचा हा गोड झरा वाहता राहो,\nविश्वासाच्या वाटेवर संसार सुखी राहो!\nसोनेरी सहजीवनाला लाभो शांती अपार,\nमंगलमय सदिच्छांचा हाच स्नेहभार!`,
+            `सप्तपदीच्या सात पावलांचा बंध,\n${t1} आणि ${t2} गुणांचा सुगंध!\nहसरा संसार, अखंड सौभाग्य लाभो,\nसहजीवनाचा प्रवास सदैव मंगल होवो!`,
+            `सुख-दुःखात साथ, मनाचे हे नाते,\nप्रेम अन् आपुलकीचे गाणे नित्य गाते!\nदाम्पत्य जीवनाची ही सुंदर कहाणी,\nअशीच बहरो नित्य ईश्वराच्या कृपेनी!`
           ];
         } else if (occ === 'punyatithi' || occ === 'tribute') {
           pOpts = [
-            `${t1} अन् ${t2} गुणांची अमिट ठेवून गेलात ओळख,
-तुमच्या पावन स्मृतींनी आजही उजळतो मार्ग निखळ!
-भावपूर्ण श्रद्धांजली अर्पितो आज या स्मृतिदिनी,
-चिरशांती लाभो तुमच्या आत्म्यास हीच प्रार्थना ईश्वरचरणी!`,
-            `देह जरी गेला दूर तरी आठवणींची ज्योत तेवते अंतरी,
-${joinedTraits} हेच सद्गुण आजही आमच्या हृदयात वास करी!
-${subjectIntro} यांच्या पावन स्मृतीस कोटी-कोटी वंदन,
-श्रद्धासुमने अर्पून करतो आज विनम्र अभिवादन!`
+            `देह जरी गेला दूर तरी स्मृती अंतरी,\n${t1} गुणांची ज्योत मार्ग उजळ करी!\nपावन स्मृतीस या कोटी-कोटी वंदन,\nचिरशांती लाभो आत्म्यास हेच नमन!`,
+            `संस्कारांची पुण्याई, स्नेहाचा आधार,\nआठवणींच्या आकाशी अढळ ध्रुवतारा थोर!\nअर्पितो आज या पावन दिनी श्रद्धासुमने,\nहृदयातून वाहतो भावपूर्ण अभिवादने!`,
+            `शब्द अपुरे पडती, इतके थोर ऋण,\n${t1} अन् ${t2} हेच आपले गुण!\nचिरंतन राहो आपली पवित्र आठवण,\nईश्वरचरणी हीच विनम्र श्रद्धांजली अर्पण!`
           ];
         } else if (occ === 'jayanti') {
           pOpts = [
-            `${t1} अन् ${t2} या महान विचारांचा तेजोमय वारसा,
-समाजाला दिली आपण नेहमीच उन्नतीची नवी दिशा!
-${subjectIntro} यांच्या पावन जयंतीदिनी विनम्र अभिवादन,
-आपले कार्य आणि आदर्श सदैव राहील आमचे प्रेरणास्थान!`
+            `ध्येयाची ही ज्योत तेजाने तळपावी,\n${t1} गुणांची गाथा नित्य गाजवावी!\nतेजस्वी विचारांचा वारसा हा थोर,\nपावन जयंतीदिनी वंदन करतो सादर!`,
+            `सत्य, निष्ठा अन् कर्माचा आदर्श,\nमानवतेच्या सेवेत वाहिला जीवनप्रवास!\nपावन जयंतीस या कोटी-कोटी नमन,\nप्रेरणादायी कार्यास विनम्र अभिवादन!`
           ];
         } else {
           pOpts = [
-            `${t1} अन् ${t2} गुणांच्या जोरावर जिंकले आपण शिखर,
-मेहनत आणि चिकाटीने घडवले यशाचे हे सुंदर घर!
-${subjectIntro} यांचे मनःपूर्वक खूप खूप अभिनंदन,
-पुढील प्रत्येक वाटचालीस यशस्वी होवो हे सुंदर जीवन!`
+            `जिद्द, मेहनत अन् कष्टांचे हे फळ,\n${t1} गुणांच्या बळावर यश मिळाले निखळ!\nगौरवशाली यशाचे मनःपूर्वक अभिनंदन,\nनव्या शिखरांकडे बहरो पुढील जीवन!`,
+            `प्रयत्नांची पराकाष्ठा, ध्येयाचा अचूक वेध,\nउज्ज्वल यशाने जिंकला आज प्रत्येक भेद!\nहार्दिक अभिनंदन अन् लक्ष-लक्ष शुभेच्छा,\nउत्कर्ष होत राहो हीच मनःपूर्वक इच्छा!`
           ];
         }
         return pOpts;
@@ -4258,99 +4250,61 @@ ${subjectIntro} यांचे मनःपूर्वक खूप खूप 
       let options = [];
       if (style === 'poem') {
         options = buildPoemOptions().map(p => `❝ ${p} ❞`);
-      } else {
-        if (occ === 'birthday') {
-          if (tone === 'young') {
-            options = [
-              `${t1} अन् ${t2} गुणांचा तुझ्या अंगी वास,\nआशीर्वादांचा हाच गोडवा राहो तुझ्या पाठीशी खास!\nउदंड आयुष्य, उत्तम आरोग्य लाभो तुला सदोदित,\n${subjectIntro} तुझ्या स्वप्नांना मिळो यशाची नवी उंच भरारी नित्य!`,
-              `हसत राहावे, खुलत राहावे, उजळत राहो तुझे जीवन,\n${t1} आणि ${t2} या गुणांनी बहरत राहो तुझे मन!\nवाढदिवसाच्या लाख लाख शुभाशीर्वाद तुला लाडक्या,\nयश-कीर्तीच्या शिखरावर चमकू दे तुझे सुंदर जीवन!`
-            ];
-          } else if (tone === 'peer') {
-            options = [
-              `${t1} अन् ${t2} असा हा आपला खास यार,\nमैत्रीच्या नात्यात सदैव राहो आनंदाचा बहार!\nवाढदिवसाच्या खूप खूप हार्दिक शुभेच्छा तुम्हाला,\nतुमच्या प्रत्येक स्वप्नाला मिळो यशाचा सुंदर आकार!`,
-              `जीवनाच्या वाटेवर सदैव हसत राहो तुमचा चेहरा,\n${joinedTraits} या गुणांनी राहो नेहमीच तुमचा रूबाब न्यारा!\nउत्तम आरोग्य, सुख-समृद्धी लाभो तुम्हाला हीच सदिच्छा,\nया खास दिवशी मनःपूर्वक वाढदिवसाच्या लक्ष शुभेच्छा!`
-            ];
-          } else {
-            options = [
-              `${t1} अन् ${t2} गुणांचा अद्वितीय असा हा संगम,\nतुमच्या मार्गदर्शनाने होतो आम्हा सर्वांचाच उत्कर्ष उत्तम!\nउदंड आयुष्य, उत्तम आरोग्य लाभो आपणास सदैव,\n${subjectIntro} आपणास वाढदिवसाच्या आदरपूर्वक लक्ष शुभेच्छा!`,
-              `कर्तृत्वाचा तेजोमय दीप सदा तेवत राहो आपला,\n${joinedTraits} या सद्गुणांनी आदर्श घडविला आपण सगळा!\nसुख-शांती, समृद्धी नांदो आपल्या जीवनी निरंतर,\nवाढदिवसानिमित्त चरणी अर्पितो शुभेच्छांचे सुमनांजली सुंदर!`
-            ];
-          }
-        } else if (occ === 'anniversary') {
-          options = [
-            `${t1} आणि ${t2} या सद्गुणांनी बहरला संसार,\nप्रेम, विश्वास अन् आपुलकीचा हा सुंदर आकार!\nलग्नाच्या वाढदिवसाच्या मनःपूर्वक शुभेच्छा आपणास,\nसहजीवनाचा हा गोड प्रवास राहो सुखी अखंड खास!`,
-            `नात्यातील गोडवा अन् समर्पणाची ही सुंदर गाथा,\n${joinedTraits} गुणांनी सजली संसाराची अनमोल कथा!\nअखंड सौभाग्य, उत्तम आरोग्य लाभो तुम्हाला सदैव,\nसहजीवनाच्या मंगल पर्वावर हार्दिक शुभेच्छा देई देव!`
-          ];
-        } else if (occ === 'punyatithi' || occ === 'tribute') {
-          options = [
-            `${t1} अन् ${t2} गुणांची अमिट ठेवून गेलात ओळख,\nतुमच्या पावन स्मृतींनी आजही उजळतो मार्ग निखळ!\nभावपूर्ण श्रद्धांजली अर्पितो आज या स्मृतिदिनी,\nचिरशांती लाभो तुमच्या आत्म्यास हीच प्रार्थना ईश्वरचरणी!`,
-            `देह जरी गेला दूर तरी आठवणींची ज्योत तेवते अंतरी,\n${joinedTraits} हेच सद्गुण आजही आमच्या हृदयात वास करी!\n${subjectIntro} यांच्या पावन स्मृतीस कोटी-कोटी वंदन,\nश्रद्धासुमने अर्पून करतो आज विनम्र अभिवादन!`
-          ];
-        } else if (occ === 'jayanti') {
-          options = [
-            `${t1} अन् ${t2} या महान विचारांचा तेजोमय वारसा,\nसमाजाला दिली आपण नेहमीच उन्नतीची नवी दिशा!\n${subjectIntro} यांच्या पावन जयंतीदिनी विनम्र अभिवादन,\nआपले कार्य आणि आदर्श सदैव राहील आमचे प्रेरणास्थान!`
-          ];
-        } else {
-          options = [
-            `${t1} अन् ${t2} गुणांच्या जोरावर जिंकले आपण शिखर,\nमेहनत आणि चिकाटीने घडवले यशाचे हे सुंदर घर!\n${subjectIntro} यांचे मनःपूर्वक खूप खूप अभिनंदन,\nपुढील प्रत्येक वाटचालीस यशस्वी होवो हे सुंदर जीवन!`
-          ];
-        }
       }
       if (style !== 'poem') {
-        // Prose templates by Occasion + Tone
+        // Literary Marathi Prose templates by Occasion + Tone
         if (occ === 'birthday') {
           if (tone === 'young') {
             options = [
-              `${joinedTraits} अशा सुंदर गुणांनी सजलेल्या आमच्या लाडक्या ${subjectIntro} ला वाढदिवसाच्या खूप खूप शुभेच्छा आणि मनःपूर्वक शुभाशीर्वाद! तुला उत्तम आरोग्य, दीर्घायुष्य आणि प्रत्येक क्षेत्रात उज्ज्वल यश लाभो हीच सदिच्छा!`,
-              `आमच्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! तुझ्या अंगी असलेले ${joinedTraits} हे गुण तुला आयुष्यात खूप मोठ्या उंचीवर नेवोत. तुझे जीवन सदैव हसरे व आनंदी राहो!`,
-              `वाढदिवसाच्या असीम शुभेच्छा व आशीर्वाद, ${subjectIntro}! ${joinedTraits} या सद्गुणांच्या बळावर तुझी सर्व स्वप्ने पूर्ण होवोत आणि तुझ्या आयुष्यात सुख-समृद्धीचा वर्षाव होवो हीच ईश्वरचरणी प्रार्थना!`
+              `${joinedTraits} या सद्गुणांनी सजलेल्या आमच्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या लक्ष लक्ष शुभेच्छा व अंतःकरणपूर्वक शुभाशीर्वाद! तुझ्या पावलागणिक यशाची नवी दालने उघडोत, निरामय आरोग्य लाभो आणि तुझे संपूर्ण जीवन आनंदाच्या चांदण्याने उजळून निघो हीच सदिच्छा!`,
+              `निरागस हास्य आणि ${joinedTraits} या सुंदर गुणांची शिदोरी घेऊन वाटचाल करणाऱ्या आमच्या लाडक्या ${subjectIntro} ला जन्मदिनानिमित्त असीम आशीर्वाद! आयुष्याच्या प्रत्येक वळणावर तुला ध्येयप्राप्ती, उत्तम आरोग्य आणि भरभरून सुख लाभो हीच ईश्वरचरणी प्रार्थना!`,
+              `आमच्या कुटुंबाचा अभिमान असणाऱ्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या अनंत शुभेच्छा! तुझ्यातील ${joinedTraits} हे गुण तुला सदैव यशाच्या उत्तुंग शिखरावर नेवोत आणि तुझा प्रत्येक दिवस नव्या उत्साहाने बहरून येवो!`
             ];
           } else if (tone === 'peer') {
             options = [
-              `${joinedTraits} अशा दिलखुलास व स्नेहपूर्ण स्वभावाच्या ${subjectIntro} यांना वाढदिवसाच्या मनःपूर्वक हार्दिक शुभेच्छा! तुमचा हाच उत्साह, आरोग्य आणि मैत्रीचा गोडवा आयुष्यभर असाच टिकून राहो!`,
-              `आमचे खास स्नेही ${subjectIntro} यांना वाढदिवसाच्या खूप खूप शुभेच्छा! ${joinedTraits} या गुणांमुळे तुम्ही सर्वांच्या मनात खास स्थान निर्माण केले आहे. तुम्हाला उत्तम आरोग्य व भरघोस यश लाभो!`,
-              `वाढदिवसानिमित्त अनेक शुभेच्छा, ${subjectIntro}! ${joinedTraits} या तुमच्या स्वभावामुळे प्रत्येक भेट आनंददायी ठरते. येणारे नवे वर्ष तुमच्या आयुष्यात नवी उभारी आणि सुख घेऊन येवो!`
+              `स्नेहाचा गोडवा आणि ${joinedTraits} या दिलखुलास स्वभावामुळे सर्वांच्या हृदयात खास स्थान निर्माण करणारे आमचे जिवलग स्नेही ${subjectIntro} यांना वाढदिवसाच्या मनःपूर्वक शुभेच्छा! आपल्या मैत्रीचा हा बंध सदैव असाच घट्ट राहो आणि येणारे नवे वर्ष आपणास उत्तम आरोग्य व भरघोस यश देवो!`,
+              `जीवनाच्या वाटेवर सदैव सकारात्मक ऊर्जा पेरणारे व ${joinedTraits} या गुणांनी परिपूर्ण असणारे ${subjectIntro} यांना जन्मदिनानिमित्त हार्दिक अभिष्टचिंतन! आपल्या सर्व मनोकामना पूर्ण होवोत आणि सुखाचा हा प्रवास अविरत बहरत राहो हीच सदिच्छा!`,
+              `सदैव हसरे, उत्साही आणि ${joinedTraits} स्वभावाने प्रत्येक क्षण आनंदमय करणारे स्नेही ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपणास निरामय दीर्घायुष्य आणि प्रत्येक कार्यात दैदिप्यमान यश लाभो!`
             ];
           } else {
             options = [
-              `${joinedTraits} अशा बहुआयामी गुणांनी परिपूर्ण असणारे ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपणास उदंड आयुष्य, उत्तम आरोग्य आणि उत्तरोत्तर प्रगती लाभो हीच ईश्वरचरणी प्रार्थना!`,
-              `समाजासाठी व कुटुंबासाठी प्रेरणादायी असणारे ${subjectIntro} यांना वाढदिवसाच्या आदरपूर्वक हार्दिक शुभेच्छा! आपल्यातील ${joinedTraits} हे गुण आम्हा सर्वांसाठी सदैव मार्गदर्शक आहेत. आपणास दीर्घायुष्य लाभो!`,
-              `${joinedTraits} या सद्गुणांनी सर्वांची मने जिंकणारे आदरणीय ${subjectIntro} यांना जन्मदिनाच्या कोटी कोटी शुभेच्छा! ईश्वर आपणास उत्तम आरोग्य, सुख, शांती आणि समृद्धी प्रदान करो हीच प्रार्थना.`
+              `व्यक्तिमत्त्वातला शालीनपणा, वाणीतला गोडवा आणि ${joinedTraits} या सद्गुणांनी ${subjectIntro} यांनी सर्वांच्या मनात अढळ व आदरणीय स्थान निर्माण केले आहे. आपल्या कर्तृत्वाचा हा सुगंध असाच चहूकडे दरवळत राहो आणि या मंगलमय जन्मदिनी आपणास निरामय दीर्घायुष्य व अखंड यश लाभो हीच ईश्वरचरणी प्रार्थना!`,
+              `कुटुंब आणि समाजासाठी सदैव दीपस्तंभासारखे मार्गदर्शन करणाऱ्या आदरणीय ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपल्यातील ${joinedTraits} हे गुण आम्हा सर्वांसाठीच प्रेरणादायी आहेत; ईश्वर आपणास उत्तम आरोग्य, सुख-शांती आणि समृद्धी प्रदान करो हीच प्रार्थना.`,
+              `आदरणीय ${subjectIntro} यांच्या ${joinedTraits} या बहुआयामी व्यक्तिमत्त्वाने अनेकांचे जीवन घडवले आहे. आजच्या या शुभ जन्मदिनी आपणास उदंड आयुष्य, निरोगी जीवन आणि उत्तरोत्तर उत्कर्ष लाभो या अंतःकरणपूर्वक सदिच्छा!`
             ];
           }
         } else if (occ === 'anniversary') {
           options = [
-            `${joinedTraits} अशा सुंदर गुणांनी बहरलेल्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या हार्दिक शुभेच्छा! आपल्या सहजीवनाचा हा आनंददायी प्रवास असाच सुख-समृद्धीने बहरत राहो हीच सदिच्छा!`,
-            `प्रेम, विश्वास आणि ${joinedTraits} या मूल्यांनी सजलेल्या आपल्या सहजीवनाला आज आणखी एक सोनेरी वर्ष पूर्ण होत आहे! ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या मनःपूर्वक शुभेच्छा!`,
-            `नात्यांमधील गोडवा आणि परस्पर स्नेहाचा सुंदर आदर्श घालून देणाऱ्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या अनंत शुभेच्छा! आपला संसार असाच सुखी आणि समृद्ध राहो!`
+            `सप्तपदीच्या सात पावलांतून बहरलेले प्रेम, परस्पर विश्वास आणि ${joinedTraits} या मूल्यांनी सजलेले ${subjectIntro} यांचे सहजीवन सर्वांसाठीच एक सुंदर आदर्श आहे. आपल्या या सुखी संसाराचा गोड प्रवास असाच सुख-शांती व समृद्धीने बहरत राहो हीच लग्नाच्या वाढदिवसानिमित्त मनःपूर्वक सदिच्छा!`,
+            `नात्यांमधील गोडवा, एकमेकांप्रती असलेला आदर आणि ${joinedTraits} या सद्गुणांनी नटलेल्या आपल्या सहजीवनाला आज आणखी एक सोनेरी वर्ष पूर्ण होत आहे! ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या लक्ष लक्ष शुभेच्छा व अखंड सौभाग्याचा आशीर्वाद!`,
+            `जीवनाच्या प्रत्येक सुख-दुःखात एकमेकांची भक्कम साथ निभावणाऱ्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या हार्दिक शुभेच्छा! आपल्या संसारात आनंदाचा, आरोग्याचा आणि आपुलकीचा बहर सदैव कायम राहो हीच ईश्वरचरणी प्रार्थना!`
           ];
         } else if (occ === 'jayanti') {
           options = [
-            `${joinedTraits} अशा महान गुणांनी समाजाला दिशा देणारे ${subjectIntro} यांच्या जयंतीनिमित्त त्यांच्या पवित्र स्मृतीस व कार्यास कोटी-कोटी वंदन व विनम्र अभिवादन!`,
-            `आपल्या ${joinedTraits} या असामान्य कर्तृत्वाने जनमानसात अढळ स्थान निर्माण करणाऱ्या ${subjectIntro} यांना जयंतीनिमित्त भावपूर्ण व शतशः नमन!`
+            `युगप्रवर्तक विचार, अदम्य ध्येयनिष्ठा आणि ${joinedTraits} या असामान्य गुणांनी समाजमनावर तेजस्वी आदर्श कोरणारे ${subjectIntro} यांच्या पावन जयंतीदिनी त्यांच्या कार्यास व पवित्र स्मृतीस कोटी-कोटी वंदन व विनम्र अभिवादन!`,
+            `आपल्या ${joinedTraits} या महान विचारांनी आणि निस्वार्थ राष्ट्र-समाजसेवेने मानवतेला नवी दिशा देणारे ${subjectIntro} यांना जयंतीनिमित्त शतशः नमन! त्यांचे विचार सदैव आम्हा सर्वांसाठी दीपस्तंभ बनून मार्ग दाखवत राहतील.`
           ];
         } else if (occ === 'punyatithi') {
           options = [
-            `${joinedTraits} अशा थोर गुणांनी सदैव स्मरणात राहणारे ${subjectIntro} यांच्या पुण्यतिथीनिमित्त त्यांच्या पवित्र स्मृतीस भावपूर्ण व विनम्र अभिवादन!`,
-            `आपल्या ${joinedTraits} या सद्गुणांनी आमच्या जीवनाला दिशा देणाऱ्या ${subjectIntro} यांच्या स्मृतिदिनी त्यांच्या पवित्र आठवणींना विनम्र वंदन!`
+            `काळाच्या पडद्याआड गेलात तरी संस्कारांच्या आणि ${joinedTraits} स्वभावाच्या ज्या अमिट पाऊलखुणा आपण मागे ठेवल्या आहेत, त्या आठवणींच्या आकाशात ध्रुवताऱ्यासारख्या सदैव अढळ राहतील. ${subjectIntro} यांच्या पावन पुण्यतिथीनिमित्त त्यांच्या पवित्र स्मृतीस विनम्र अभिवादन!`,
+            `आपल्या ${joinedTraits} या सद्गुणांनी आणि मायाळू मार्गदर्शनाने आमच्या जीवनाला सुसंस्कृत दिशा देणारे ${subjectIntro} यांच्या स्मृतिदिनी त्यांच्या पवित्र आठवणींना कोटी-कोटी वंदन व भावपूर्ण नमन!`
           ];
         } else if (occ === 'tribute') {
           options = [
-            `${joinedTraits} अशा प्रेमळ व आदर्श स्वभावाने सर्वांच्या हृदयात अढळ स्थान निर्माण करणारे ${subjectIntro} यांना भावपूर्ण श्रद्धांजली! ईश्वर त्यांच्या दिवंगत आत्म्यास चिरशांती देवो हीच प्रार्थना.`,
-            `आपली माया, आपुलकी आणि ${joinedTraits} हे गुण कधीही विसरता येणार नाहीत. ${subjectIntro} यांच्या पावन स्मृतीस भावपूर्ण श्रद्धांजली व विनम्र नमन!`
+            `काळाच्या पडद्याआड गेलात तरी आपल्या ${joinedTraits} स्वभावाच्या आणि निःस्वार्थ प्रेमाच्या पाऊलखुणा सदैव आमच्या अंतःकरणात जिवंत राहतील. शब्द अपुरे पडतील इतके आपले स्नेहाचे ऋण मोठे आहे; ${subjectIntro} यांना भावपूर्ण श्रद्धांजली! ईश्वर दिवंगत आत्म्यास चिरशांती देवो हीच प्रार्थना.`,
+            `आपला शांत स्वभाव, आपुलकी आणि ${joinedTraits} हे सद्गुण कधीही विसरता येणार नाहीत. आपल्या जाण्याने निर्माण झालेली पोकळी कधीही न भरून निघणारी आहे; ${subjectIntro} यांच्या पावन स्मृतीस कोटी-कोटी वंदन व भावपूर्ण श्रद्धांजली!`
           ];
         } else if (occ === 'congrats') {
           options = [
-            `${joinedTraits} या गुणांच्या जोरावर देदीप्यमान यश संपादन केल्याबद्दल ${subjectIntro} यांचे मनःपूर्वक हार्दिक अभिनंदन व पुढील वाटचालीस अनेक शुभेच्छा!`,
-            `कठोर परिश्रम आणि ${joinedTraits} या गुणांमुळे मिळालेले हे गौरवशाली यश सर्वांसाठी अभिमानास्पद आहे! ${subjectIntro} यांचे खूप खूप अभिनंदन!`
+            `अथक परिश्रम, अचूक ध्येयवेध आणि ${joinedTraits} या गुणांच्या बळावर गवसलेल्या या देदीप्यमान सुवर्णशिखरासाठी ${subjectIntro} यांचे मनःपूर्वक हार्दिक अभिनंदन! आपले हे गौरवशाली यश सर्वांसाठीच प्रेरणादायी असून पुढील वाटचालीत आणखी उत्तुंग भरारी लाभो हीच सदिच्छा!`,
+            `जिद्द, चिकाटी आणि ${joinedTraits} या सद्गुणांच्या जोरावर संपादन केलेले हे यश अत्यंत अभिमानास्पद आहे! ${subjectIntro} यांचे लक्ष लक्ष अभिनंदन व उज्ज्वल भविष्यासाठी अनेक शुभेच्छा!`
           ];
         } else {
           options = [
-            `${joinedTraits} अशा स्नेहपूर्ण व्यक्तिमत्त्व असणारे ${subjectIntro} यांना या मंगलमय सणाच्या हार्दिक शुभेच्छा! हा सण आपल्या जीवनात सुख, शांती व भरभराट घेऊन येवो.`
+            `स्नेह, आपुलकी आणि ${joinedTraits} या सुंदर गुणांनी नटलेल्या ${subjectIntro} यांना या मंगलमय सणाच्या मनःपूर्वक शुभेच्छा! हा पावन सण आपल्या कुटुंबात सुख, शांती, उत्तम आरोग्य आणि समृद्धीचा नवा प्रकाश घेऊन येवो हीच प्रार्थना.`
           ];
         }
       }
-
       if (style === 'both') {
         const poemList = buildPoemOptions();
         options = options.map((pr, idx) => `${pr}
@@ -5932,9 +5886,13 @@ ${subjectIntro} यांचे मनःपूर्वक खूप खूप 
           let px = W / 2;
           let py = bodyTopY + Math.round(bodyAvailH * 0.26);
           const pos = state.recipientPhotoPos || 'center';
-          const isPoemMode = state.wishStyle === 'poem' || state.wishStyle === 'both' || (state.bdayWishText || '').includes('❝');
-          const canSide = !isAnniv && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right' || (!isFest && isPoemMode && pos === 'center'));
-          const effSidePos = (pos === 'center' && !isFest && isPoemMode) ? 'left' : pos;
+          const wishRaw = state.bdayWishText || '';
+          const quotePos = wishRaw.indexOf('❝');
+          const hasProseAndPoem = quotePos > 0;
+          const isPoemOnly = !hasProseAndPoem && (state.wishStyle === 'poem' || quotePos === 0 || (wishRaw.match(/\n/g) || []).length >= 2);
+          const isPoemMode = hasProseAndPoem || isPoemOnly;
+          const canSide = !isAnniv && !hasProseAndPoem && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right' || (!isFest && isPoemOnly && pos === 'center'));
+          const effSidePos = (pos === 'center' && !isFest && isPoemOnly) ? 'left' : pos;
 
           if (isAnniv && img1 && img2) {
             const pairSize = Math.min(pSize, Math.round(220 * u));
@@ -5958,7 +5916,11 @@ ${subjectIntro} यांचे मनःपूर्वक खूप खूप 
               ? Math.min(maxCenterW, Math.max(pSize * 1.45, Math.round(360 * u)), Math.round(bodyAvailH * 0.56))
               : Math.min(maxCenterW, Math.max(pSize * 1.15, Math.round(200 * u)), Math.round(bodyAvailH * 0.54));
 
-            if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
+            if (hasProseAndPoem && !isFest) {
+              // In Prose + Poem mode, reserve photo to draw beside the Poem zone so Prose spans full width!
+              photoBottomY = bodyTopY + Math.round(24 * u);
+              window._pendingPoemSidePhoto = { activeImg, dSize, pos, pxCustom: state.recipientCustomX, pyCustom: state.recipientCustomY };
+            } else if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
               px = Math.max(innerX + Math.round(36 * u) + dSize / 2, Math.min(innerX + innerW - Math.round(36 * u) - dSize / 2, state.recipientCustomX * (W / 1080)));
               py = Math.max(bodyTopY + Math.round(24 * u) + dSize / 2, Math.min(bodyBottomY - Math.round(24 * u) - dSize / 2, state.recipientCustomY * (H / 1350)));
               const sidePad = Math.round(32 * u);
@@ -6005,10 +5967,14 @@ ${subjectIntro} यांचे मनःपूर्वक खूप खूप 
               py = bodyTopY + dSize / 2 + Math.round(26 * u);
               photoBottomY = py + dSize / 2 + Math.round(28 * u);
             }
-            drawFramedImageOrGraphic(ctx, activeImg, '', state.recipientPhotoShape, px, py, dSize, pal.accent);
-            _activeHeroDragRect = { cx: px, cy: py, r: dSize / 2 };
+            if (!(hasProseAndPoem && !isFest)) {
+              window._pendingPoemSidePhoto = null;
+              drawFramedImageOrGraphic(ctx, activeImg, '', state.recipientPhotoShape, px, py, dSize, pal.accent);
+              _activeHeroDragRect = { cx: px, cy: py, r: dSize / 2 };
+            }
           }
         } else {
+          window._pendingPoemSidePhoto = null;
           _activeHeroDragRect = null;
           photoBottomY = bodyTopY + Math.round(isFest ? 48 * u : bodyAvailH * 0.14);
         }
@@ -6074,21 +6040,61 @@ ${subjectIntro} यांचे मनःपूर्वक खूप खूप 
         }
 
         let nextTextY = wishStartY;
+        const proseAlignEff = state.bdayProseAlign || 'justify';
+        const poemAlignEff = state.bdayPoemAlign || 'center';
         if (proseLines.length > 0) {
           ctx.fillStyle = pal.text;
           ctx.font = buildCanvasFontString('body', 28, u);
           nextTextY = drawStyledAlignedText(ctx, prosePart, textColX, wishStartY, textColW, wishLH, {
-            align: 'justify',
-            maxLines: 7,
+            align: proseAlignEff,
+            maxLines: 8,
             underline: state.bodyUnderline
           });
-          if (poemLines.length > 0) nextTextY += Math.round(18 * u);
+          if (poemLines.length > 0) nextTextY += Math.round(20 * u);
         }
         if (poemLines.length > 0) {
+          let poemX = textColX;
+          let poemW = textColW;
+          let poemY = nextTextY;
+          const pSide = window._pendingPoemSidePhoto;
+          if (pSide && pSide.activeImg) {
+            const availZoneH = Math.max(Math.round(180 * u), bdayMaxBottomY - nextTextY);
+            const sideD = Math.min(pSide.dSize, Math.round(330 * u), Math.round(innerW * 0.36), Math.round(availZoneH * 0.92));
+            const sideGap = Math.round(24 * u);
+            let spx = innerX + Math.round(32 * u) + sideD / 2;
+            let spy = nextTextY + Math.max(sideD / 2, Math.round(availZoneH / 2));
+            let putLeft = (pSide.pos !== 'right' && pSide.pos !== 'top-right');
+            if (pSide.pxCustom !== null && pSide.pyCustom !== null) {
+              spx = Math.max(innerX + Math.round(28 * u) + sideD / 2, Math.min(innerX + innerW - Math.round(28 * u) - sideD / 2, pSide.pxCustom * (W / 1080)));
+              spy = Math.max(nextTextY + sideD / 2, Math.min(bdayMaxBottomY - sideD / 2, pSide.pyCustom * (H / 1350)));
+              putLeft = spx < W / 2;
+            }
+            if (putLeft) {
+              poemX = spx + sideD / 2 + sideGap;
+              poemW = Math.max(Math.round(260 * u), (innerX + innerW - Math.round(32 * u)) - poemX);
+            } else {
+              poemX = innerX + Math.round(32 * u);
+              poemW = Math.max(Math.round(260 * u), (spx - sideD / 2 - sideGap) - poemX);
+            }
+            drawFramedImageOrGraphic(ctx, pSide.activeImg, '', state.recipientPhotoShape, spx, spy, sideD, pal.accent);
+            _activeHeroDragRect = { cx: spx, cy: spy, r: sideD / 2 };
+            window._pendingPoemSidePhoto = null;
+          }
+
+          // Auto-Fit Poetic Line Font Size so NO poetic line wraps into an awkward orphan word
+          let poemBasePx = 27;
+          const rawPoemLines = poemPart.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          while (poemBasePx > 17) {
+            ctx.font = buildCanvasFontString('body', poemBasePx, u);
+            const tooWide = rawPoemLines.some(ln => ctx.measureText(ln).width > poemW - Math.round(8 * u));
+            if (!tooWide) break;
+            poemBasePx -= 1;
+          }
+          const poemLH = Math.round(wishLH * (poemBasePx / 27));
           ctx.fillStyle = '#7c2d12';
-          ctx.font = buildCanvasFontString('body', 27, u);
-          drawStyledAlignedText(ctx, poemPart, textColX, nextTextY, textColW, wishLH, {
-            align: 'center',
+          ctx.font = buildCanvasFontString('body', poemBasePx, u);
+          drawStyledAlignedText(ctx, poemPart, poemX, poemY, poemW, poemLH, {
+            align: poemAlignEff,
             maxLines: 8,
             underline: state.bodyUnderline
           });
@@ -7826,6 +7832,24 @@ ${subjectIntro} यांचे मनःपूर्वक खूप खूप 
         state.wishVariantIdx = (state.wishVariantIdx || 0) + 1;
         composeOccasionWishFromTraits(true);
       });
+      const proseAlignEl = document.getElementById('bdayProseAlignSelect');
+      if (proseAlignEl) {
+        proseAlignEl.value = state.bdayProseAlign || 'justify';
+        proseAlignEl.addEventListener('change', (e) => {
+          state.bdayProseAlign = e.target.value;
+          saveState();
+          drawBanner();
+        });
+      }
+      const poemAlignEl = document.getElementById('bdayPoemAlignSelect');
+      if (poemAlignEl) {
+        poemAlignEl.value = state.bdayPoemAlign || 'center';
+        poemAlignEl.addEventListener('change', (e) => {
+          state.bdayPoemAlign = e.target.value;
+          saveState();
+          drawBanner();
+        });
+      }
 
       // Quick Large Readable Text Buttons
       const applyQuickTextPct = (pctVal, msg) => {
