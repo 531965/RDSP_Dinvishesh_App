@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.057</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.059</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -204,10 +204,12 @@
 
           <!-- QUICK BULK SELECTION TOOLBAR -->
           <div class="mb-3 rounded-xl border border-amber-300/80 bg-gradient-to-r from-amber-50 via-orange-50/70 to-emerald-50/70 p-2.5 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-1">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
               <span class="text-[11px] font-extrabold text-amber-950">⚡ जलद निवड पट्टी (एक-क्लिक निवड):</span>
-              <span class="text-[10px] font-semibold text-amber-800 mr-1">(बॅनरवर स्टेटसमध्ये कमाल ८ व चौकोनीमध्ये ६; मेसेजमध्ये सर्व!)</span>
-            <span id="dvSelectionCounterBadge" class="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-stone-700 border border-stone-200">बॅनर: ३ | मेसेज: ३</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnCreatorModeToggle" type="button" class="rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-900 hover:bg-indigo-100 transition">🔒 सामान्य मोड (बॅनर: १)</button>
+                <span id="dvSelectionCounterBadge" class="rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-stone-700 border border-stone-200">बॅनर: १ | मेसेज: ३</span>
+              </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button id="btnSelectAllMsg" type="button" class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-extrabold text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition">
@@ -436,9 +438,31 @@
               <button id="btnAddCustomTrait" type="button" class="rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-indigo-700 active:scale-95 transition">➕ गुण जोडा</button>
             </div>
 
-            <div>
-              <button id="btnComposeFromTraits" type="button" class="w-full rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-600 py-2 text-xs font-extrabold text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition sm:text-sm">
-                ✨ निवडलेल्या गुणविशेषांवरून शुभेच्छा / अभिवादन मजकूर तयार करा
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl border border-indigo-200/80 bg-white/90 p-2">
+              <div>
+                <label for="wishToneSelect" class="mb-0.5 block text-[10px] font-extrabold text-indigo-950">🤝 नात्यानुसार संबोधन (मान/आपुलकी):</label>
+                <select id="wishToneSelect" class="w-full rounded-lg border border-indigo-200 bg-indigo-50/50 px-2 py-1 text-[11px] font-bold text-stone-800">
+                  <option value="auto">✨ नात्यावरून स्वयंचलित (Auto)</option>
+                  <option value="respect">🙏 ज्येष्ठ / मान्यवर (आपण / आपणास)</option>
+                  <option value="peer">🤝 मित्र / सहकारी (तुम्ही / तुम्हाला)</option>
+                  <option value="young">🥰 लहान / लाडके (तू / तुला - आशीर्वाद)</option>
+                </select>
+              </div>
+              <div>
+                <label for="wishStyleSelect" class="mb-0.5 block text-[10px] font-extrabold text-indigo-950">✍️ मजकुराचा प्रकार:</label>
+                <select id="wishStyleSelect" class="w-full rounded-lg border border-indigo-200 bg-amber-50/50 px-2 py-1 text-[11px] font-bold text-stone-800">
+                  <option value="prose">📝 भावस्पर्शी गद्य (आकर्षक वाक्यरचना)</option>
+                  <option value="poem">🌸 काव्यरूप (४ ओळींची सुंदर कविता/चारोळी)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <button id="btnComposeFromTraits" type="button" class="sm:col-span-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-amber-600 py-2 px-3 text-xs font-extrabold text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition sm:text-sm">
+                ✨ गुणविशेषांवरून मजकूर तयार करा
+              </button>
+              <button id="btnCycleWishVariant" type="button" class="rounded-xl border-2 border-indigo-400 bg-white py-2 px-2.5 text-xs font-extrabold text-indigo-900 hover:bg-indigo-50 active:scale-95 transition">
+                🔄 दुसरी वाक्यरचना
               </button>
             </div>
           </div>
@@ -712,8 +736,12 @@
                 <option value="115">115%</option>
                 <option value="120">120% (खूप मोठा)</option>
                 <option value="130">130%</option>
-                <option value="140">140%</option>
-                <option value="150">150% (भव्य)</option>
+                <option value="140">१४०%</option>
+                <option value="150">१५०% (भव्य)</option>
+                <option value="175">१७५% (खूप मोठा)</option>
+                <option value="200">२००% (लांबून वाचनीय)</option>
+                <option value="225">२२५% (महा-भव्य)</option>
+                <option value="250">२५०% (कमाल मोठा)</option>
               </select>
             </div>
           </div>
@@ -782,9 +810,11 @@
       <div id="bannerBottomQuickWindow" class="mx-auto mt-3 max-w-4xl rounded-2xl border border-amber-300 bg-white p-3 shadow-sm sm:p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-1.5">
           <h3 class="text-xs font-extrabold text-amber-950 sm:text-sm">🎛️ मुख्य दिनविशेष फॉन्ट साईझ, फोटो व उभी मांडणी (Vertical Alignment)</h3>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnQuickLargeText150" type="button" class="rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-950 hover:bg-indigo-100 transition" title="सर्व कार्डचे अक्षर मोठे करा (१५०%)">🔍 मोठे अक्षर (१५०%)</button>
+            <button id="btnQuickLargeText200" type="button" class="rounded-full border border-purple-300 bg-purple-50 px-2.5 py-0.5 text-[10px] font-extrabold text-purple-950 hover:bg-purple-100 transition" title="लांबून वाचता येण्याजोगे भव्य अक्षर (२००%)">🔎 भव्य अक्षर (२००%)</button>
+            <button id="btnQuickResetText100" type="button" class="rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-stone-100 transition" title="मानक साईझ (१००%)">↺ १००%</button>
             <button id="btnQuickFullPhotoSize" type="button" class="rounded-full border border-orange-300 bg-orange-50 px-2.5 py-0.5 text-[10px] font-extrabold text-orange-950 hover:bg-orange-100 transition" title="बॅनरवरील फोटो पूर्ण साईझवर मोठा करा">🖼️ फोटो पूर्ण साईझ</button>
-            <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">बॅनरवर थेट बदल</span>
           </div>
         </div>
         <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
@@ -941,19 +971,44 @@
         <!-- Unified Single-Flow Rich Message Preview Card -->
         <div id="formattedMessageLiveBox" class="rounded-2xl border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-amber-50/40 p-3.5 text-stone-900 shadow-inner space-y-1.5"></div>
 
-        <!-- Editable Raw WhatsApp Message Box -->
+        <!-- Editable Raw WhatsApp Message Box 1 (Main Dinvishesh / Occasion) -->
         <div>
-          <label for="whatsappMessageTextarea" class="mb-1 block text-xs font-bold text-stone-600">✍️ आवश्यक असल्यास येथे एकत्रित मेसेज संपादित करा:</label>
-          <textarea id="whatsappMessageTextarea" rows="13" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-xs leading-relaxed text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none sm:text-sm"></textarea>
+          <label for="whatsappMessageTextarea" class="mb-1 block text-xs font-bold text-stone-600">✍️ मेसेज १ — मुख्य मेसेज (पंचांगविरहित • आवश्यक असल्यास संपादित करा):</label>
+          <textarea id="whatsappMessageTextarea" rows="11" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-xs leading-relaxed text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none sm:text-sm"></textarea>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="btnCopyMessage" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-stone-800 py-3 text-xs font-extrabold text-white shadow hover:bg-stone-900 active:scale-95 transition sm:text-sm">
+          <button id="btnCopyMessage" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-stone-800 py-2.5 text-xs font-extrabold text-white shadow hover:bg-stone-900 active:scale-95 transition sm:text-sm">
             <span>📋</span> <span>मेसेज कॉपी करा</span>
           </button>
-          <button id="btnSendWhatsAppText" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-green-600 py-3 text-xs font-extrabold text-white shadow hover:bg-green-700 active:scale-95 transition sm:text-sm">
+          <button id="btnSendWhatsAppText" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-green-600 py-2.5 text-xs font-extrabold text-white shadow hover:bg-green-700 active:scale-95 transition sm:text-sm">
             <span>📲</span> <span>WhatsApp वर पाठवा</span>
           </button>
+        </div>
+
+        <!-- Separate Box 2: Independent Panchang Message -->
+        <div id="panchangSeparateBox" class="rounded-2xl border-2 border-amber-300 bg-amber-50/70 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <label for="whatsappPanchangTextarea" class="text-xs font-extrabold text-amber-950">🗓️ मेसेज २ — आजचे संपूर्ण पंचांग (स्वतंत्र मेसेज):</label>
+            <span class="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-950">वेगळा पाठवण्यासाठी</span>
+          </div>
+          <textarea id="whatsappPanchangTextarea" rows="7" class="w-full rounded-xl border border-amber-300 bg-white p-2.5 text-xs leading-relaxed text-stone-800 focus:border-amber-600 focus:outline-none sm:text-sm"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnCopyPanchangMsg" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-amber-800 py-2 text-xs font-extrabold text-white shadow hover:bg-amber-900 active:scale-95 transition">
+              <span>📋</span> <span>पंचांग कॉपी करा</span>
+            </button>
+            <button id="btnSendPanchangWhatsApp" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-700 py-2 text-xs font-extrabold text-white shadow hover:bg-emerald-800 active:scale-95 transition">
+              <span>📲</span> <span>पंचांग WhatsApp पाठवा</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1 border-t border-amber-200/80">
+            <button id="btnCopyCombinedMsg" type="button" class="flex items-center justify-center gap-1 rounded-lg border border-stone-300 bg-white py-1.5 text-[11px] font-extrabold text-stone-800 hover:bg-stone-100">
+              <span>📋</span> <span>एकत्रित (दोन्ही) कॉपी</span>
+            </button>
+            <button id="btnSendCombinedWhatsApp" type="button" class="flex items-center justify-center gap-1 rounded-lg border border-green-400 bg-green-50 py-1.5 text-[11px] font-extrabold text-green-900 hover:bg-green-100">
+              <span>📲</span> <span>एकत्रित WhatsApp पाठवा</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1317,7 +1372,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.057</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.059</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1550,8 +1605,8 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.057';
-    const DAILY_DINVISHESH_FEED_URL = 'https://drive.google.com/uc?export=download&id=1gVYM1HtGtFNC6snPyEVfO-e599do7vZk';
+    const APP_VERSION = 'V1.059';
+    const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
       function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
@@ -2846,6 +2901,11 @@
       bdayName: '',
       bdayRole: '',
       selectedTraits: [],
+      creatorModeUnlocked: false,
+      wishTone: 'auto',
+      wishStyle: 'prose',
+      wishVariantIdx: 0,
+      customDinvisheshFeedUrl: '',
       customTraits: [],
       bdayWishText: 'आपणास उदंड आयुष्य, उत्तम आरोग्य व सुख-समृद्धी लाभो हीच सदिच्छा!',
       recipientPhotoData: '',
@@ -3647,6 +3707,10 @@
         populateFestivalDropdown();
       }
       syncContextualBannerQuote(true);
+      const _wtEl = document.getElementById('wishToneSelect');
+      if (_wtEl) _wtEl.value = state.wishTone || 'auto';
+      const _wsEl = document.getElementById('wishStyleSelect');
+      if (_wsEl) _wsEl.value = state.wishStyle || 'prose';
       renderDinvisheshList();
       updatePanchangUI();
       autoFetchEventPhotosForSelected();
@@ -3876,6 +3940,10 @@
 
       container.querySelectorAll('.cat-sel-banner-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (!state.creatorModeUnlocked) {
+            showToast('🔒 एकापेक्षा जास्त दिनविशेष बॅनरवर घेण्यासाठी Creator PIN अनलॉक करा.');
+            return;
+          }
           const cKey = btn.getAttribute('data-cat');
           state.dvEvents.forEach((ev, idx) => {
             if (inferCategoryKey(ev) === cKey && !state.dvBannerIndices.includes(idx)) state.dvBannerIndices.push(idx);
@@ -3892,7 +3960,12 @@
         chk.addEventListener('change', (e) => {
           const i = parseInt(e.target.getAttribute('data-idx'), 10);
           if (e.target.checked) {
-            if (!state.dvBannerIndices.includes(i)) state.dvBannerIndices.push(i);
+            if (!state.creatorModeUnlocked) {
+              state.dvBannerIndices = [i];
+              showToast('🖼️ हा मुख्य दिनविशेष बॅनरवर निवडला!');
+            } else {
+              if (!state.dvBannerIndices.includes(i)) state.dvBannerIndices.push(i);
+            }
           } else {
             if (state.dvBannerIndices.length <= 1) {
               e.target.checked = true;
@@ -3933,8 +4006,12 @@
       container.querySelectorAll('.dv-make-main-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const i = parseInt(btn.getAttribute('data-idx'), 10);
-          const others = state.dvBannerIndices.filter(x => x !== i);
-          state.dvBannerIndices = [i, ...others];
+          if (!state.creatorModeUnlocked) {
+            state.dvBannerIndices = [i];
+          } else {
+            const others = state.dvBannerIndices.filter(x => x !== i);
+            state.dvBannerIndices = [i, ...others];
+          }
           if (!state.dvMsgIndices.includes(i)) state.dvMsgIndices = [i, ...state.dvMsgIndices];
           syncContextualBannerQuote(true);
           renderDinvisheshList();
@@ -3995,6 +4072,13 @@
       });
     }
 
+    function detectToneFromRole(roleStr) {
+      const r = (roleStr || '').toLowerCase();
+      if (/मुलगा|मुलगी|पुत्र|कन्या|चिरंजीव|चि\.|कु\.|बाळ|नातू|नात|भाचा|भाची|पुतण्या|पुतणी|धाकटा|लहान/.test(r)) return 'young';
+      if (/मित्र|मैत्रीण|सखा|दोस्त|सहकारी|बॅचमेट|मित्रा/.test(r)) return 'peer';
+      return 'respect';
+    }
+
     function composeOccasionWishFromTraits(showFeedback = true) {
       const traits = state.selectedTraits || [];
       const nameStr = (state.bdayName || '').trim() || 'आदरणीय मान्यवर';
@@ -4009,33 +4093,116 @@
       const joinedTraits = traits.length === 1
         ? traits[0]
         : `${traits.slice(0, -1).join(', ')} आणि ${traits[traits.length - 1]}`;
-
+      const t1 = traits[0];
+      const t2 = traits[1] || traits[0];
       const subjectIntro = roleStr ? `${roleStr} ${nameStr}` : nameStr;
-      let composed = '';
 
-      if (occ === 'birthday') {
-        composed = `${joinedTraits} अशा बहुआयामी गुणांनी परिपूर्ण असणारे ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपणास उदंड आयुष्य, उत्तम आरोग्य आणि उत्तरोत्तर प्रगती लाभो हीच ईश्वरचरणी प्रार्थना!`;
-      } else if (occ === 'anniversary') {
-        composed = `${joinedTraits} अशा सुंदर गुणांनी बहरलेले ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या हार्दिक शुभेच्छा! आपल्या सहजीवनाचा हा आनंददायी प्रवास असाच सुख-समृद्धीने बहरत राहो हीच सदिच्छा!`;
-      } else if (occ === 'jayanti') {
-        composed = `${joinedTraits} अशा महान गुणांनी समाजाला दिशा देणारे ${subjectIntro} यांच्या जयंतीनिमित्त त्यांच्या पवित्र स्मृतीस व कार्यास कोटी-कोटी वंदन व विनम्र अभिवादन!`;
-      } else if (occ === 'punyatithi') {
-        composed = `${joinedTraits} अशा थोर गुणांनी सदैव स्मरणात राहणारे ${subjectIntro} यांच्या पुण्यतिथीनिमित्त त्यांच्या पवित्र स्मृतीस भावपूर्ण व विनम्र अभिवादन!`;
-      } else if (occ === 'tribute') {
-        composed = `${joinedTraits} अशा प्रेमळ व आदर्श स्वभावाने सर्वांच्या हृदयात अढळ स्थान निर्माण करणारे ${subjectIntro} यांना भावपूर्ण श्रद्धांजली! ईश्वर त्यांच्या दिवंगत आत्म्यास चिरशांती देवो हीच प्रार्थना.`;
-      } else if (occ === 'congrats') {
-        composed = `${joinedTraits} या गुणांच्या जोरावर देदीप्यमान यश संपादन केल्याबद्दल ${subjectIntro} यांचे मनःपूर्वक हार्दिक अभिनंदन व पुढील वाटचालीस अनेक शुभेच्छा!`;
+      const selectedTone = state.wishTone || 'auto';
+      const tone = selectedTone === 'auto' ? detectToneFromRole(roleStr) : selectedTone;
+      const style = state.wishStyle || 'prose';
+      const vIdx = Math.abs(state.wishVariantIdx || 0);
+
+      let options = [];
+      if (style === 'poem') {
+        if (occ === 'birthday') {
+          if (tone === 'young') {
+            options = [
+              `${t1} अन् ${t2} गुणांचा तुझ्या अंगी वास,\nआशीर्वादांचा हाच गोडवा राहो तुझ्या पाठीशी खास!\nउदंड आयुष्य, उत्तम आरोग्य लाभो तुला सदोदित,\n${subjectIntro} तुझ्या स्वप्नांना मिळो यशाची नवी उंच भरारी नित्य!`,
+              `हसत राहावे, खुलत राहावे, उजळत राहो तुझे जीवन,\n${t1} आणि ${t2} या गुणांनी बहरत राहो तुझे मन!\nवाढदिवसाच्या लाख लाख शुभाशीर्वाद तुला लाडक्या,\nयश-कीर्तीच्या शिखरावर चमकू दे तुझे सुंदर जीवन!`
+            ];
+          } else if (tone === 'peer') {
+            options = [
+              `${t1} अन् ${t2} असा हा आपला खास यार,\nमैत्रीच्या नात्यात सदैव राहो आनंदाचा बहार!\nवाढदिवसाच्या खूप खूप हार्दिक शुभेच्छा तुम्हाला,\nतुमच्या प्रत्येक स्वप्नाला मिळो यशाचा सुंदर आकार!`,
+              `जीवनाच्या वाटेवर सदैव हसत राहो तुमचा चेहरा,\n${joinedTraits} या गुणांनी राहो नेहमीच तुमचा रूबाब न्यारा!\nउत्तम आरोग्य, सुख-समृद्धी लाभो तुम्हाला हीच सदिच्छा,\nया खास दिवशी मनःपूर्वक वाढदिवसाच्या लक्ष शुभेच्छा!`
+            ];
+          } else {
+            options = [
+              `${t1} अन् ${t2} गुणांचा अद्वितीय असा हा संगम,\nतुमच्या मार्गदर्शनाने होतो आम्हा सर्वांचाच उत्कर्ष उत्तम!\nउदंड आयुष्य, उत्तम आरोग्य लाभो आपणास सदैव,\n${subjectIntro} आपणास वाढदिवसाच्या आदरपूर्वक लक्ष शुभेच्छा!`,
+              `कर्तृत्वाचा तेजोमय दीप सदा तेवत राहो आपला,\n${joinedTraits} या सद्गुणांनी आदर्श घडविला आपण सगळा!\nसुख-शांती, समृद्धी नांदो आपल्या जीवनी निरंतर,\nवाढदिवसानिमित्त चरणी अर्पितो शुभेच्छांचे सुमनांजली सुंदर!`
+            ];
+          }
+        } else if (occ === 'anniversary') {
+          options = [
+            `${t1} आणि ${t2} या सद्गुणांनी बहरला संसार,\nप्रेम, विश्वास अन् आपुलकीचा हा सुंदर आकार!\nलग्नाच्या वाढदिवसाच्या मनःपूर्वक शुभेच्छा आपणास,\nसहजीवनाचा हा गोड प्रवास राहो सुखी अखंड खास!`,
+            `नात्यातील गोडवा अन् समर्पणाची ही सुंदर गाथा,\n${joinedTraits} गुणांनी सजली संसाराची अनमोल कथा!\nअखंड सौभाग्य, उत्तम आरोग्य लाभो तुम्हाला सदैव,\nसहजीवनाच्या मंगल पर्वावर हार्दिक शुभेच्छा देई देव!`
+          ];
+        } else if (occ === 'punyatithi' || occ === 'tribute') {
+          options = [
+            `${t1} अन् ${t2} गुणांची अमिट ठेवून गेलात ओळख,\nतुमच्या पावन स्मृतींनी आजही उजळतो मार्ग निखळ!\nभावपूर्ण श्रद्धांजली अर्पितो आज या स्मृतिदिनी,\nचिरशांती लाभो तुमच्या आत्म्यास हीच प्रार्थना ईश्वरचरणी!`,
+            `देह जरी गेला दूर तरी आठवणींची ज्योत तेवते अंतरी,\n${joinedTraits} हेच सद्गुण आजही आमच्या हृदयात वास करी!\n${subjectIntro} यांच्या पावन स्मृतीस कोटी-कोटी वंदन,\nश्रद्धासुमने अर्पून करतो आज विनम्र अभिवादन!`
+          ];
+        } else if (occ === 'jayanti') {
+          options = [
+            `${t1} अन् ${t2} या महान विचारांचा तेजोमय वारसा,\nसमाजाला दिली आपण नेहमीच उन्नतीची नवी दिशा!\n${subjectIntro} यांच्या पावन जयंतीदिनी विनम्र अभिवादन,\nआपले कार्य आणि आदर्श सदैव राहील आमचे प्रेरणास्थान!`
+          ];
+        } else {
+          options = [
+            `${t1} अन् ${t2} गुणांच्या जोरावर जिंकले आपण शिखर,\nमेहनत आणि चिकाटीने घडवले यशाचे हे सुंदर घर!\n${subjectIntro} यांचे मनःपूर्वक खूप खूप अभिनंदन,\nपुढील प्रत्येक वाटचालीस यशस्वी होवो हे सुंदर जीवन!`
+          ];
+        }
       } else {
-        composed = `${joinedTraits} अशा स्नेहपूर्ण व्यक्तिमत्त्व असणारे ${subjectIntro} यांना या मंगलमय सणाच्या हार्दिक शुभेच्छा! हा सण आपल्या जीवनात सुख, शांती व भरभराट घेऊन येवो.`;
+        // Prose templates by Occasion + Tone
+        if (occ === 'birthday') {
+          if (tone === 'young') {
+            options = [
+              `${joinedTraits} अशा सुंदर गुणांनी सजलेल्या आमच्या लाडक्या ${subjectIntro} ला वाढदिवसाच्या खूप खूप शुभेच्छा आणि मनःपूर्वक शुभाशीर्वाद! तुला उत्तम आरोग्य, दीर्घायुष्य आणि प्रत्येक क्षेत्रात उज्ज्वल यश लाभो हीच सदिच्छा!`,
+              `आमच्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! तुझ्या अंगी असलेले ${joinedTraits} हे गुण तुला आयुष्यात खूप मोठ्या उंचीवर नेवोत. तुझे जीवन सदैव हसरे व आनंदी राहो!`,
+              `वाढदिवसाच्या असीम शुभेच्छा व आशीर्वाद, ${subjectIntro}! ${joinedTraits} या सद्गुणांच्या बळावर तुझी सर्व स्वप्ने पूर्ण होवोत आणि तुझ्या आयुष्यात सुख-समृद्धीचा वर्षाव होवो हीच ईश्वरचरणी प्रार्थना!`
+            ];
+          } else if (tone === 'peer') {
+            options = [
+              `${joinedTraits} अशा दिलखुलास व स्नेहपूर्ण स्वभावाच्या ${subjectIntro} यांना वाढदिवसाच्या मनःपूर्वक हार्दिक शुभेच्छा! तुमचा हाच उत्साह, आरोग्य आणि मैत्रीचा गोडवा आयुष्यभर असाच टिकून राहो!`,
+              `आमचे खास स्नेही ${subjectIntro} यांना वाढदिवसाच्या खूप खूप शुभेच्छा! ${joinedTraits} या गुणांमुळे तुम्ही सर्वांच्या मनात खास स्थान निर्माण केले आहे. तुम्हाला उत्तम आरोग्य व भरघोस यश लाभो!`,
+              `वाढदिवसानिमित्त अनेक शुभेच्छा, ${subjectIntro}! ${joinedTraits} या तुमच्या स्वभावामुळे प्रत्येक भेट आनंददायी ठरते. येणारे नवे वर्ष तुमच्या आयुष्यात नवी उभारी आणि सुख घेऊन येवो!`
+            ];
+          } else {
+            options = [
+              `${joinedTraits} अशा बहुआयामी गुणांनी परिपूर्ण असणारे ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपणास उदंड आयुष्य, उत्तम आरोग्य आणि उत्तरोत्तर प्रगती लाभो हीच ईश्वरचरणी प्रार्थना!`,
+              `समाजासाठी व कुटुंबासाठी प्रेरणादायी असणारे ${subjectIntro} यांना वाढदिवसाच्या आदरपूर्वक हार्दिक शुभेच्छा! आपल्यातील ${joinedTraits} हे गुण आम्हा सर्वांसाठी सदैव मार्गदर्शक आहेत. आपणास दीर्घायुष्य लाभो!`,
+              `${joinedTraits} या सद्गुणांनी सर्वांची मने जिंकणारे आदरणीय ${subjectIntro} यांना जन्मदिनाच्या कोटी कोटी शुभेच्छा! ईश्वर आपणास उत्तम आरोग्य, सुख, शांती आणि समृद्धी प्रदान करो हीच प्रार्थना.`
+            ];
+          }
+        } else if (occ === 'anniversary') {
+          options = [
+            `${joinedTraits} अशा सुंदर गुणांनी बहरलेल्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या हार्दिक शुभेच्छा! आपल्या सहजीवनाचा हा आनंददायी प्रवास असाच सुख-समृद्धीने बहरत राहो हीच सदिच्छा!`,
+            `प्रेम, विश्वास आणि ${joinedTraits} या मूल्यांनी सजलेल्या आपल्या सहजीवनाला आज आणखी एक सोनेरी वर्ष पूर्ण होत आहे! ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या मनःपूर्वक शुभेच्छा!`,
+            `नात्यांमधील गोडवा आणि परस्पर स्नेहाचा सुंदर आदर्श घालून देणाऱ्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या अनंत शुभेच्छा! आपला संसार असाच सुखी आणि समृद्ध राहो!`
+          ];
+        } else if (occ === 'jayanti') {
+          options = [
+            `${joinedTraits} अशा महान गुणांनी समाजाला दिशा देणारे ${subjectIntro} यांच्या जयंतीनिमित्त त्यांच्या पवित्र स्मृतीस व कार्यास कोटी-कोटी वंदन व विनम्र अभिवादन!`,
+            `आपल्या ${joinedTraits} या असामान्य कर्तृत्वाने जनमानसात अढळ स्थान निर्माण करणाऱ्या ${subjectIntro} यांना जयंतीनिमित्त भावपूर्ण व शतशः नमन!`
+          ];
+        } else if (occ === 'punyatithi') {
+          options = [
+            `${joinedTraits} अशा थोर गुणांनी सदैव स्मरणात राहणारे ${subjectIntro} यांच्या पुण्यतिथीनिमित्त त्यांच्या पवित्र स्मृतीस भावपूर्ण व विनम्र अभिवादन!`,
+            `आपल्या ${joinedTraits} या सद्गुणांनी आमच्या जीवनाला दिशा देणाऱ्या ${subjectIntro} यांच्या स्मृतिदिनी त्यांच्या पवित्र आठवणींना विनम्र वंदन!`
+          ];
+        } else if (occ === 'tribute') {
+          options = [
+            `${joinedTraits} अशा प्रेमळ व आदर्श स्वभावाने सर्वांच्या हृदयात अढळ स्थान निर्माण करणारे ${subjectIntro} यांना भावपूर्ण श्रद्धांजली! ईश्वर त्यांच्या दिवंगत आत्म्यास चिरशांती देवो हीच प्रार्थना.`,
+            `आपली माया, आपुलकी आणि ${joinedTraits} हे गुण कधीही विसरता येणार नाहीत. ${subjectIntro} यांच्या पावन स्मृतीस भावपूर्ण श्रद्धांजली व विनम्र नमन!`
+          ];
+        } else if (occ === 'congrats') {
+          options = [
+            `${joinedTraits} या गुणांच्या जोरावर देदीप्यमान यश संपादन केल्याबद्दल ${subjectIntro} यांचे मनःपूर्वक हार्दिक अभिनंदन व पुढील वाटचालीस अनेक शुभेच्छा!`,
+            `कठोर परिश्रम आणि ${joinedTraits} या गुणांमुळे मिळालेले हे गौरवशाली यश सर्वांसाठी अभिमानास्पद आहे! ${subjectIntro} यांचे खूप खूप अभिनंदन!`
+          ];
+        } else {
+          options = [
+            `${joinedTraits} अशा स्नेहपूर्ण व्यक्तिमत्त्व असणारे ${subjectIntro} यांना या मंगलमय सणाच्या हार्दिक शुभेच्छा! हा सण आपल्या जीवनात सुख, शांती व भरभराट घेऊन येवो.`
+          ];
+        }
       }
 
+      const composed = options[vIdx % options.length];
       state.bdayWishText = composed;
       const wishTa = document.getElementById('bdayWishText');
       if (wishTa) wishTa.value = composed;
       saveState();
       drawBanner();
       generateWhatsAppMessage();
-      if (showFeedback) showToast('✨ गुणविशेषांवरून सुंदर मजकूर तयार झाला!');
+      if (showFeedback) showToast(style === 'poem' ? '🌸 सुंदर काव्यरूप मजकूर तयार झाला!' : '✨ गुणविशेषांवरून सुंदर मजकूर तयार झाला!');
     }
 
     // =========================================================================
@@ -5019,8 +5186,9 @@
         const mainEv = selected[0] || state.dvEvents[0];
         const secEvs = selected.slice(1);
 
-        const tPctH = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100);
-        const bPctH = (state.bodySizePct / 100) * ((state.heroBodySizePct || 100) / 100);
+        const singleCardBoost = selected.length <= 1 ? 1.20 : (selected.length === 2 ? 1.10 : 1.0);
+        const tPctH = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100) * singleCardBoost;
+        const bPctH = (state.bodySizePct / 100) * ((state.heroBodySizePct || 100) / 100) * singleCardBoost;
         const heroTitleSz = Math.round(35 * tPctH);
         const heroBodySz = Math.round(28 * bPctH);
         const heroTitleLH = Math.round(45 * u * tPctH);
@@ -5044,23 +5212,23 @@
           heroNeededH = Math.max(Math.round(200 * u), txtH, gfxH);
         }
 
-        const tPct = state.titleSizePct / 100;
-        const bPct = state.bodySizePct / 100;
-        const secTitleSz = Math.round(29 * tPct);
-        const secBodySz = Math.round(25 * bPct);
-        const secTitleLH = Math.round(37 * u * tPct);
-        const secBodyLH = Math.round(33 * u * bPct);
+        const tPct = (state.titleSizePct / 100) * singleCardBoost;
+        const bPct = (state.bodySizePct / 100) * singleCardBoost;
+        const secTitleSz = Math.round(29 * singleCardBoost);
+        const secBodySz = Math.round(25 * singleCardBoost);
+        const secTitleLH = Math.round(38 * u * tPct);
+        const secBodyLH = Math.round(34 * u * bPct);
         const secGap = Math.round(14 * u);
         const secCardHeights = secEvs.map((sev) => {
           const thumbSize = Math.round(98 * u);
           const hasThumb = Boolean(sev.customPhoto || sev.topic);
           const sTextW = hasThumb ? (innerWEst - thumbSize - Math.round(58 * u)) : (innerWEst - Math.round(48 * u));
-          ctx.font = buildCanvasFontString('title', 29, u);
-          const stL = wrapCanvasLines(ctx, toMarathiDigits(sev.title), Math.max(240, sTextW), 2);
-          ctx.font = buildCanvasFontString('body', 25, u);
-          const sbL = wrapCanvasLines(ctx, toMarathiDigits(sev.desc), Math.max(240, sTextW), 4);
-          const contentH = Math.round(30 * u) + stL.length * secTitleLH + Math.round(8 * u) + sbL.length * secBodyLH + Math.round(22 * u);
-          return Math.max(Math.round(134 * u), contentH);
+          ctx.font = buildCanvasFontString('title', secTitleSz, u);
+          const stL = wrapCanvasLines(ctx, toMarathiDigits(sev.title), Math.max(240, sTextW), 3);
+          ctx.font = buildCanvasFontString('body', secBodySz, u);
+          const sbL = wrapCanvasLines(ctx, toMarathiDigits(sev.desc), Math.max(240, sTextW), 6);
+          const contentH = Math.round(34 * u) + stL.length * secTitleLH + Math.round(12 * u) + sbL.length * secBodyLH + Math.round(26 * u);
+          return Math.max(Math.round(138 * u), contentH);
         });
 
         const sumSecOnlyH = secCardHeights.reduce((a, b) => a + b, 0);
@@ -5295,15 +5463,15 @@
         if (mainEv) {
           const tPct = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100);
           const bPct = (state.bodySizePct / 100) * ((state.heroBodySizePct || 100) / 100);
-          const tFontSz = autoMeasured ? autoMeasured.heroTitleSz : Math.round(33 * tPct);
-          const bFontSz = autoMeasured ? autoMeasured.heroBodySz : Math.round(27 * bPct);
+          const tFontSz = autoMeasured ? Math.round(autoMeasured.heroTitleSz / Math.max(0.5, state.titleSizePct / 100)) : Math.round(33 * ((state.heroTitleSizePct || 100) / 100));
+          const bFontSz = autoMeasured ? Math.round(autoMeasured.heroBodySz / Math.max(0.5, state.bodySizePct / 100)) : Math.round(27 * ((state.heroBodySizePct || 100) / 100));
           const tLineH = autoMeasured ? autoMeasured.heroTitleLH : Math.round(42 * u * tPct);
           const bLineH = autoMeasured ? autoMeasured.heroBodyLH : Math.round(35 * u * bPct);
 
           ctx.font = buildCanvasFontString('title', tFontSz, u);
-          const tLines = wrapCanvasLines(ctx, mainEv.title, textW).slice(0, autoMeasured ? 4 : 3);
+          const tLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), textW).slice(0, autoMeasured ? 4 : 3);
           ctx.font = buildCanvasFontString('body', bFontSz, u);
-          const bLines = wrapCanvasLines(ctx, mainEv.desc, textW).slice(0, autoMeasured ? 6 : 4);
+          const bLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.desc), textW).slice(0, autoMeasured ? 6 : 4);
 
           const minGap = Math.round(8 * u);
           const hAsc = Math.round(tFontSz * u * 0.72);
@@ -5362,11 +5530,11 @@
           secondaryEvs.forEach((sev, idx) => {
             const cardH = autoMeasured ? autoMeasured.secCardHeights[idx] : fixedCardH;
             const autoScale = autoMeasured ? 1.0 : (cardH >= Math.round(175 * u) ? 1.12 : (cardH < Math.round(118 * u) ? 0.88 : 1.0));
-            const secTitleSz = autoMeasured ? 29 : Math.round(27 * autoScale);
-            const secBodySz = autoMeasured ? 25 : Math.round(23 * autoScale);
+            const secTitleSz = autoMeasured ? autoMeasured.secTitleSz : Math.round(27 * autoScale);
+            const secBodySz = autoMeasured ? autoMeasured.secBodySz : Math.round(23 * autoScale);
             const secTitleLH = autoMeasured ? autoMeasured.secTitleLH : Math.round(33 * u * tPct * autoScale);
             const secBodyLH = autoMeasured ? autoMeasured.secBodyLH : Math.round(30 * u * bPct * autoScale);
-            const secMaxLines = autoMeasured ? 4 : (cardH >= Math.round(170 * u) ? 3 : (cardH < Math.round(105 * u) ? 1 : 2));
+            const secMaxLines = autoMeasured ? 6 : (cardH >= Math.round(170 * u) ? 3 : (cardH < Math.round(105 * u) ? 1 : 2));
 
             ctx.save();
             ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
@@ -5384,16 +5552,16 @@
             const thumbSize = Math.min(Math.round(106 * u * autoScale), cardH - Math.round(18 * u));
             const hasThumb = Boolean(secPhotoSrc || sev.topic);
             const sTextW = hasThumb ? (innerW - thumbSize - Math.round(58 * u)) : (innerW - Math.round(48 * u));
-            const sTitleMaxLines = autoMeasured ? 2 : 1;
+            const sTitleMaxLines = autoMeasured ? 3 : 2;
 
             ctx.font = buildCanvasFontString('title', secTitleSz, u);
-            const sTitleLines = wrapCanvasLines(ctx, sev.title, sTextW, sTitleMaxLines);
+            const sTitleLines = wrapCanvasLines(ctx, toMarathiDigits(sev.title), sTextW, sTitleMaxLines);
             ctx.font = buildCanvasFontString('body', secBodySz, u);
-            const sDescLines = wrapCanvasLines(ctx, sev.desc, sTextW, secMaxLines);
+            const sDescLines = wrapCanvasLines(ctx, toMarathiDigits(sev.desc), sTextW, secMaxLines);
 
-            const minCardGap = Math.round(6 * u);
-            const cAsc = Math.round(secTitleSz * u * 0.72);
-            const cDescPad = Math.round(secBodySz * u * 0.22);
+            const minCardGap = Math.round(8 * u);
+            const cAsc = Math.round(secTitleSz * u * tPct * 0.72);
+            const cDescPad = Math.round(secBodySz * u * bPct * 0.24);
             const cSpanNoGap = (sTitleLines.length * secTitleLH) + ((Math.max(1, sDescLines.length) - 1) * secBodyLH) + cAsc + cDescPad;
             const cBoxTopVis = curCardY + Math.round(12 * u);
             const cBoxBotVis = curCardY + cardH - Math.round(12 * u);
@@ -5819,32 +5987,32 @@
         lines.push('');
       }
 
-      // 3. Main Content by Mode (Grouped strictly by selected 8 categories in order)
+      // 3. Main Content by Mode (Main Banner Topic First + User-Selected Order)
       if (state.mode === 'dinvishesh') {
-        const chosen = state.dvMsgIndices
-          .map(i => state.dvEvents[i])
-          .filter(Boolean);
-
-        if (chosen.length > 0) {
-          const grouped = {};
-          DINVISHESH_CATEGORIES.forEach(c => { grouped[c.key] = []; });
-          chosen.forEach((ev) => {
-            const k = inferCategoryKey(ev);
-            if (!grouped[k]) grouped[k] = [];
-            grouped[k].push(ev);
-          });
-
-          DINVISHESH_CATEGORIES.forEach((cat) => {
-            const list = grouped[cat.key] || [];
-            if (list.length === 0) return;
-            lines.push(`*${cat.label}*`);
-            lines.push('');
-            list.forEach((ev) => {
-              const icon = (cat.key === 'jayanti') ? '🙏' : ((cat.key === 'punyatithi' || cat.key === 'festival') ? '🪔' : (cat.key === 'history' ? '🏛️' : '🔹'));
-              appendEventDetailsToLines(lines, ev, icon);
-            });
-          });
+        const mainIdx = state.dvBannerIndices && state.dvBannerIndices.length ? state.dvBannerIndices[0] : -1;
+        const orderedIndices = [];
+        if (mainIdx >= 0 && state.dvEvents[mainIdx] && (state.dvMsgIndices.includes(mainIdx) || state.dvBannerIndices.includes(mainIdx))) {
+          orderedIndices.push(mainIdx);
         }
+        (state.dvMsgIndices || []).forEach(idx => {
+          if (idx !== mainIdx && state.dvEvents[idx] && !orderedIndices.includes(idx)) {
+            orderedIndices.push(idx);
+          }
+        });
+
+        orderedIndices.forEach((evIdx, pos) => {
+          const ev = state.dvEvents[evIdx];
+          if (!ev) return;
+          const catObj = DINVISHESH_CATEGORIES.find(c => c.key === inferCategoryKey(ev));
+          if (pos === 0 && evIdx === mainIdx) {
+            lines.push(`*⭐ मुख्य दिनविशेष (${catObj ? catObj.label : 'विशेष'})*`);
+          } else if (pos === 1 || (pos === 0 && evIdx !== mainIdx)) {
+            lines.push('*📜 इतर महत्त्वाचे दिनविशेष*');
+          }
+          const k = inferCategoryKey(ev);
+          const icon = (k === 'jayanti') ? '🙏' : ((k === 'punyatithi' || k === 'festival') ? '🪔' : (k === 'history' ? '🏛️' : '🔹'));
+          appendEventDetailsToLines(lines, ev, icon);
+        });
       } else if (state.mode === 'suvichar') {
         lines.push(`*${state.suvicharHeadline || '🌸 आजचा सुविचार 🌸'}*`);
         lines.push('');
@@ -5877,22 +6045,7 @@
         lines.push('');
       }
 
-      // 4. Complete Detailed Panchang BEFORE Sender
-      const p = getDetailedPanchang(state.dateISO);
-      lines.push('*🗓️ ॥ आजचे संपूर्ण पंचांग ॥*');
-      lines.push(`• *दिनांक व वार:* ${p.dateHeader}`);
-      lines.push(`• *तिथी व पक्ष:* ${p.tithiLine}`);
-      lines.push(`• *नक्षत्र व योग:* ${p.nakshatraYogaLine}`);
-      lines.push(`• *सूर्योदय व सूर्यास्त:* ${p.sunLine}`);
-      lines.push(`• *चंद्रोदय व चंद्रास्त:* ${p.moonLine}`);
-      lines.push(`• *शुभ मुहूर्त:* ${p.muhurtaLine}`);
-      lines.push(`• *राहुकाळ:* ${p.rahukaalLine}`);
-      if (state.panchangExtra && state.panchangExtra.trim()) {
-        lines.push(`• *विशेष व्रत / सण टीप:* ${state.panchangExtra.trim()}`);
-      }
-      lines.push('');
-
-      // 5. Sender / Shubhechhuk / Vinamra Abhivadan at the very end
+      // 4. Sender / Shubhechhuk / Vinamra Abhivadan at end of Main Message (Panchang is now separate!)
       const senderInfo = getFormattedSenderInfo();
       lines.push(`*${senderInfo.prefix} :* 🙏🙏`);
       if (senderInfo.mainLine) lines.push(`*${senderInfo.mainLine}*`);
@@ -5907,6 +6060,42 @@
       const ta = document.getElementById('whatsappMessageTextarea');
       if (ta) ta.value = fullText;
       renderFormattedMessagePreview(fullText);
+
+      // 5. Independent Panchang Message (Only shown in Dinvishesh or Festival mode — hidden on personal occasions)
+      const isPersonalOccasion = state.mode === 'birthday' && state.bdayOccasion !== 'festival';
+      const panchangBox = document.getElementById('panchangSeparateBox');
+      const panchangTa = document.getElementById('whatsappPanchangTextarea');
+      if (panchangBox) {
+        if (isPersonalOccasion) panchangBox.classList.add('hidden');
+        else panchangBox.classList.remove('hidden');
+      }
+      if (panchangTa) {
+        if (isPersonalOccasion) {
+          panchangTa.value = '';
+        } else {
+          const p = getDetailedPanchang(state.dateISO);
+          const pLines = [
+            `*📅 ${dateInfo.full}*`,
+            greetingLine,
+            '',
+            '*🗓️ ॥ आजचे संपूर्ण पंचांग ॥*',
+            `• *दिनांक व वार:* ${p.dateHeader}`,
+            `• *तिथी व पक्ष:* ${p.tithiLine}`,
+            `• *नक्षत्र व योग:* ${p.nakshatraYogaLine}`,
+            `• *सूर्योदय व सूर्यास्त:* ${p.sunLine}`,
+            `• *चंद्रोदय व चंद्रास्त:* ${p.moonLine}`,
+            `• *शुभ मुहूर्त:* ${p.muhurtaLine}`,
+            `• *राहुकाळ:* ${p.rahukaalLine}`
+          ];
+          if (state.panchangExtra && state.panchangExtra.trim()) {
+            pLines.push(`• *विशेष व्रत / सण टीप:* ${state.panchangExtra.trim()}`);
+          }
+          pLines.push('');
+          pLines.push(`*${senderInfo.prefix} :* 🙏🙏`);
+          if (senderInfo.mainLine) pLines.push(`*${senderInfo.mainLine}*`);
+          panchangTa.value = pLines.join('\n');
+        }
+      }
     }
 
     function alignToCssClass(align) {
@@ -6088,17 +6277,37 @@
 
     async function syncRemoteDailyDinvishesh(isoDate) {
       try {
-        if (typeof fetch !== 'function' || !DAILY_DINVISHESH_FEED_URL) return;
+        if (typeof fetch !== 'function') return;
         const mmdd = (isoDate || getTodayISO()).slice(5);
-        const res = await fetch(DAILY_DINVISHESH_FEED_URL + '&t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
-        const payload = await res.json();
+        const feedCandidates = [];
+        if (state.customDinvisheshFeedUrl && state.customDinvisheshFeedUrl.trim()) {
+          const u = state.customDinvisheshFeedUrl.trim();
+          feedCandidates.push(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now());
+        }
+        if (DAILY_DINVISHESH_FEED_URL) {
+          feedCandidates.push(DAILY_DINVISHESH_FEED_URL + (DAILY_DINVISHESH_FEED_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
+        }
+        feedCandidates.push('./daily_dinvishesh.json?t=' + Date.now());
+        let payload = null;
+        for (const fUrl of feedCandidates) {
+          try {
+            const res = await fetch(fUrl, { cache: 'no-store' });
+            if (res && res.ok) {
+              const json = await res.json();
+              if (json && json.days && Array.isArray(json.days[mmdd]) && json.days[mmdd].length > 0) {
+                payload = json;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+        if (!payload) return;
         const remoteList = payload && payload.days && Array.isArray(payload.days[mmdd]) ? payload.days[mmdd] : null;
         if (!remoteList || remoteList.length === 0) return;
         const customEvs = (state.dvEvents || []).filter(ev => ev && ev.isCustom);
         state.dvEvents = [...customEvs, ...remoteList.map(ev => ({ ...ev }))];
         const autoPicks = pickDiverseCategoryIndices(state.dvEvents, 4);
-        state.dvBannerIndices = autoPicks.length ? autoPicks : [0];
+        state.dvBannerIndices = state.creatorModeUnlocked ? (autoPicks.length ? autoPicks : [0]) : [autoPicks[0] || 0];
         state.dvMsgIndices = state.dvEvents.map((_, i) => i);
         saveState();
         renderDinvisheshEventsUI();
@@ -6215,7 +6424,7 @@
         const entered = (document.getElementById('aboutPinInput').value || '').trim();
         const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
         if (entered && sha256Hex(entered) === activeHash) {
-          openAboutCreatorModal(true);
+          state.creatorModeUnlocked = true; saveState(); if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI(); openAboutCreatorModal(true);
         } else {
           document.getElementById('aboutPinError').classList.remove('hidden');
         }
@@ -6547,6 +6756,10 @@
       });
 
       document.getElementById('btnSelectAllBanner').addEventListener('click', () => {
+        if (!state.creatorModeUnlocked) {
+          showToast('🔒 सर्व दिनविशेष बॅनरवर घेण्यासाठी Creator PIN अनलॉक करा.');
+          return;
+        }
         state.dvBannerIndices = state.dvEvents.map((_, i) => i);
         syncContextualBannerQuote(true);
         renderDinvisheshList();
@@ -6570,6 +6783,10 @@
       });
 
       document.getElementById('btnSelectOnePerCatBanner').addEventListener('click', () => {
+        if (!state.creatorModeUnlocked) {
+          showToast('🔒 एकापेक्षा जास्त दिनविशेष बॅनरवर घेण्यासाठी Creator PIN अनलॉक करा.');
+          return;
+        }
         const seenCats = new Set();
         const picked = [];
         state.dvEvents.forEach((ev, idx) => {
@@ -7205,6 +7422,104 @@
       // WhatsApp Message Tab Buttons
       document.getElementById('whatsappMessageTextarea').addEventListener('input', (e) => renderFormattedMessagePreview(e.target.value));
       document.getElementById('btnRegenerateMsg').addEventListener('click', () => { generateWhatsAppMessage(); showToast('🔄 मेसेज पुन्हा तयार झाला!'); });
+      // Creator Mode Toggle Button in Dinvishesh Toolbar
+      const updateCreatorModeBtnUI = () => {
+        const btn = document.getElementById('btnCreatorModeToggle');
+        if (!btn) return;
+        if (state.creatorModeUnlocked) {
+          btn.textContent = '🔓 निर्माता मोड चालू (बॅनर: अनेक)';
+          btn.className = 'rounded-full border border-emerald-400 bg-emerald-100 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-950 hover:bg-emerald-200 transition';
+        } else {
+          btn.textContent = '🔒 सामान्य मोड (बॅनर: १)';
+          btn.className = 'rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-900 hover:bg-indigo-100 transition';
+        }
+      };
+      updateCreatorModeBtnUI();
+      document.getElementById('btnCreatorModeToggle')?.addEventListener('click', () => {
+        if (state.creatorModeUnlocked) {
+          state.creatorModeUnlocked = false;
+          if (state.dvBannerIndices.length > 1) state.dvBannerIndices = [state.dvBannerIndices[0]];
+          saveState(); updateCreatorModeBtnUI(); renderDinvisheshList(); drawBanner();
+          showToast('🔒 सामान्य युजर मोड चालू (बॅनरवर १ दिनविशेष)');
+        } else {
+          const entered = prompt('निर्माता मोड (३–४+ दिनविशेष बॅनरवर) अनलॉक करण्यासाठी तुमचा गुप्त Creator PIN टाका:');
+          const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
+          if (entered && sha256Hex(entered.trim()) === activeHash) {
+            state.creatorModeUnlocked = true;
+            saveState(); updateCreatorModeBtnUI(); renderDinvisheshList();
+            showToast('🔓 निर्माता मोड अनलॉक! आता बॅनरवर ३–४+ दिनविशेष निवडता येतील.');
+          } else if (entered !== null) {
+            showToast('❌ चुकीचा Creator PIN!');
+          }
+        }
+      });
+
+      // Wish Tone, Style & Cycle Phrasing
+      document.getElementById('wishToneSelect')?.addEventListener('change', (e) => {
+        state.wishTone = e.target.value;
+        saveState();
+        if ((state.selectedTraits || []).length > 0) composeOccasionWishFromTraits(false);
+      });
+      document.getElementById('wishStyleSelect')?.addEventListener('change', (e) => {
+        state.wishStyle = e.target.value;
+        saveState();
+        if ((state.selectedTraits || []).length > 0) composeOccasionWishFromTraits(false);
+      });
+      document.getElementById('btnCycleWishVariant')?.addEventListener('click', () => {
+        if (!(state.selectedTraits || []).length) {
+          showToast('कृपया आधी वरून १–२ गुणविशेष निवडा!');
+          return;
+        }
+        state.wishVariantIdx = (state.wishVariantIdx || 0) + 1;
+        composeOccasionWishFromTraits(true);
+      });
+
+      // Quick Large Readable Text Buttons
+      const applyQuickTextPct = (pctVal, msg) => {
+        state.titleSizePct = pctVal;
+        state.bodySizePct = pctVal;
+        state.suvicharSizePct = Math.min(180, pctVal);
+        state.heroTitleSizePct = 100;
+        state.heroBodySizePct = 100;
+        const hts = document.getElementById('heroTitleSizeQuickSelect'); if (hts) hts.value = '100';
+        const hbs = document.getElementById('heroBodySizeQuickSelect'); if (hbs) hbs.value = '100';
+        syncTypographyControlsUI();
+        saveState();
+        drawBanner();
+        showToast(msg);
+      };
+      document.getElementById('btnQuickLargeText150')?.addEventListener('click', () => applyQuickTextPct(150, '🔍 सर्व कार्डचे अक्षर १५०% मोठे केले!'));
+      document.getElementById('btnQuickLargeText200')?.addEventListener('click', () => applyQuickTextPct(200, '🔎 सर्व कार्डचे अक्षर २००% भव्य केले!'));
+      document.getElementById('btnQuickResetText100')?.addEventListener('click', () => applyQuickTextPct(100, '↺ अक्षर मानक १००% साईझवर केले.'));
+
+      // Separate Panchang & Combined WhatsApp Buttons
+      document.getElementById('btnCopyPanchangMsg')?.addEventListener('click', () => {
+        const ta = document.getElementById('whatsappPanchangTextarea');
+        if (!ta || !ta.value.trim()) return;
+        ta.select();
+        document.execCommand('copy');
+        showToast('📋 पंचांग मेसेज कॉपी झाला!');
+      });
+      document.getElementById('btnSendPanchangWhatsApp')?.addEventListener('click', () => {
+        const ta = document.getElementById('whatsappPanchangTextarea');
+        if (!ta || !ta.value.trim()) return;
+        window.open(`https://wa.me/?text=${encodeURIComponent(ta.value)}`, '_blank');
+      });
+      document.getElementById('btnCopyCombinedMsg')?.addEventListener('click', () => {
+        const m = (document.getElementById('whatsappMessageTextarea')?.value || '').trim();
+        const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
+        const combined = p ? `${m}\n\n━━━━━━━━━━━━━━\n${p}` : m;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(combined).then(() => showToast('📋 एकत्रित मेसेज कॉपी झाला!'));
+        }
+      });
+      document.getElementById('btnSendCombinedWhatsApp')?.addEventListener('click', () => {
+        const m = (document.getElementById('whatsappMessageTextarea')?.value || '').trim();
+        const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
+        const combined = p ? `${m}\n\n━━━━━━━━━━━━━━\n${p}` : m;
+        window.open(`https://wa.me/?text=${encodeURIComponent(combined)}`, '_blank');
+      });
+
       document.getElementById('btnCopyMessage').addEventListener('click', () => {
         const ta = document.getElementById('whatsappMessageTextarea');
         ta.select();
