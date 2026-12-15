@@ -61,7 +61,7 @@
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
             <h1 class="text-sm font-extrabold tracking-tight text-amber-100 sm:text-lg">दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</h1>
-            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.063</span>
+            <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-400/50 bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-200">V1.066</span>
           </div>
           <p class="text-[10px] text-amber-200/80 sm:text-xs">दररोजचा दिनविशेष, सुविचार, सण-उत्सव व वाढदिवस इमेज मेकर</p>
         </div>
@@ -871,7 +871,7 @@
       <!-- Canvas Wrapper -->
       <div class="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-stone-300 bg-stone-900 p-2 shadow-xl">
         <canvas id="bannerCanvas" width="1080" height="1350" class="h-auto max-h-[76vh] w-auto max-w-full rounded-xl bg-white shadow-lg"></canvas>
-        <p class="mt-1.5 text-center text-[11px] text-stone-300">💡 बॅनरवरील मुख्य फोटो बोटाने किंवा माऊसने ड्रॅग करून हव्या त्या जागी हलवता येतो.</p>
+        <p class="mt-1.5 text-center text-[11px] text-stone-300">💡 बॅनरवरील मुख्य फोटो बोटाने/माऊसने ड्रॅग करून हलवता येतो व दोन बोटांनी (Pinch) साईझ लहान-मोठा करता येतो.</p>
       </div>
 
       <!-- Quick Controls Window Directly Below Banner Canvas -->
@@ -939,7 +939,7 @@
               <label for="bannerBottomHeroSizeSlider" class="text-[10px] font-extrabold text-amber-950">🖼️ मुख्य फोटो साईझ:</label>
               <span id="bannerBottomHeroSizeVal" class="text-[10px] font-extrabold text-orange-700">१५० px</span>
             </div>
-            <input id="bannerBottomHeroSizeSlider" type="range" min="90" max="320" value="150" class="w-full accent-orange-600" />
+            <input id="bannerBottomHeroSizeSlider" type="range" min="90" max="650" value="150" class="w-full accent-orange-600" />
           </div>
           <div>
             <label for="bannerBottomHeroPosSelect" class="mb-0.5 block text-[10px] font-extrabold text-amber-950">📍 मुख्य फोटो जागा:</label>
@@ -1440,7 +1440,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.063</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.066</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1673,7 +1673,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.063';
+    const APP_VERSION = 'V1.066';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -4172,6 +4172,87 @@
       return 'respect';
     }
 
+    const TRAIT_POEM_WORD_MAP = {
+      'मनमिळावू व प्रेमळ स्वभाव': 'प्रेमळ',
+      'कष्टाळू व प्रामाणिक कार्यशैली': 'कर्तव्यनिष्ठ',
+      'प्रेरणादायी व आदर्श व्यक्तिमत्त्व': 'तेजस्वी',
+      'कुटुंबवत्सल व जबाबदार': 'कुटुंबवत्सल',
+      'सामाजिक बांधिलकी जपणारे': 'लोकाभिमुख',
+      'उत्तम मार्गदर्शक व आधारस्तंभ': 'आधारस्तंभ',
+      'सुसंस्कृत व नम्र स्वभाव': 'सुसंस्कृत',
+      'नेहमी उत्साही व सकारात्मक': 'उत्साही',
+      'विश्वासू मित्र व सहकारी': 'विश्वासू',
+      'नेतृत्वगुणसंपन्न व कर्तव्यदक्ष': 'कर्तृत्ववान',
+      'दानशूर व सदैव मदतगार': 'परोपकारी',
+      'हसतमुख व सर्वांचे लाडके': 'स्नेहमय',
+      'आदर्श व प्रेमळ जोडीदार': 'प्रेमळ',
+      'समजूतदार व सुसंस्कृत सहजीवन': 'सुसंस्कृत',
+      'कुटुंबाचा भक्कम आधारस्तंभ': 'आधारस्तंभ',
+      'सुख-दुःखात खंबीर साथ देणारे': 'खंबीर',
+      'संस्कारक्षम व आदर्श दाम्पत्य': 'संस्कारक्षम',
+      'आपुलकी व जिव्हाळा जपणारे': 'स्नेहशील',
+      'सर्वांचे लाडके व आदरणीय': 'आदरणीय',
+      'परस्परांप्रती अढळ विश्वास व प्रेम': 'विश्वासू',
+      'थोर समाजसुधारक व द्रष्टे विचारवंत': 'द्रष्टे',
+      'कर्तव्यदक्ष, प्रामाणिक व निःस्वार्थी कार्य': 'निःस्वार्थी',
+      'समाजहितासाठी आयुष्य वेचणारे': 'समर्पित',
+      'अन्यायाविरुद्ध लढणारे निर्भीड नेतृत्व': 'निर्भीड',
+      'संस्कार व विचारांची अमूल्य शिदोरी देणारे': 'तेजस्वी',
+      'दीनदुबळ्यांचे कैवारी व मार्गदर्शक': 'लोकाभिमुख',
+      'राष्ट्रनिर्मितीत मोलाचे योगदान देणारे': 'राष्ट्रनिष्ठ',
+      'पिढ्यान्‌पिढ्या प्रेरणा देणारे युगपुरुष': 'युगप्रवर्तक',
+      'कुटुंबाचा भक्कम आधारवड': 'आधारवड',
+      'प्रेमळ, मनमिळावू व परोपकारी स्वभाव': 'परोपकारी',
+      'कर्तव्यदक्ष, प्रामाणिक व शिस्तप्रिय': 'कर्तव्यदक्ष',
+      'संस्कार व माणुसकीची शिकवण देणारे': 'संस्कारशील',
+      'सर्वांना आपलेसे करणारे व्यक्तिमत्त्व': 'स्नेहशील',
+      'सामाजिक व धार्मिक कार्यात अग्रेसर': 'सेवाभावी',
+      'कष्टातून कुटुंबाला उभे करणारे': 'कष्टाळू',
+      'अविस्मरणीय आठवणी व प्रेरणा देणारे': 'प्रेरणादायी',
+      'प्रेमळ व शांत स्वभाव': 'संयमी',
+      'कुटुंबाचा आधारस्तंभ': 'आधारस्तंभ',
+      'निःस्वार्थी व मदतगार वृत्ती': 'परोपकारी',
+      'प्रामाणिक व कर्तव्यदक्ष जीवनप्रवास': 'निष्ठावान',
+      'संस्कारक्षम व धार्मिक वृत्तीचे': 'संस्कारशील',
+      'चिरकाल स्मरणात राहणारे व्यक्तिमत्त्व': 'अविस्मरणीय',
+      'अथक परिश्रम व जिद्द': 'जिद्दी',
+      'उत्कृष्ट नेतृत्व व नियोजन कौशल्य': 'कुशल',
+      'प्रामाणिकपणा व चिकाटी': 'चिकाटीदार',
+      'सर्वांसाठी प्रेरणादायी यश': 'प्रेरणादायी',
+      'कर्तृत्ववान व दूरदृष्टी असणारे': 'कर्तृत्ववान',
+      'अभिमानास्पद व देदीप्यमान कामगिरी': 'देदीप्यमान',
+      'सुसंस्कृत व आनंददायी सहवास': 'आनंददायी',
+      'कुटुंब व मित्रपरिवाराचा आधार': 'स्नेहशील',
+      'सदैव सकारात्मक व उत्साही': 'उत्साही'
+    };
+    const TRAIT_PROSE_PHRASE_MAP = {
+      'मनमिळावू व प्रेमळ स्वभाव': 'मनमिळावू आपुलकी',
+      'कष्टाळू व प्रामाणिक कार्यशैली': 'निष्ठावान कार्यशैली',
+      'प्रेरणादायी व आदर्श व्यक्तिमत्त्व': 'प्रेरणादायी व्यक्तिमत्त्व',
+      'कुटुंबवत्सल व जबाबदार': 'कुटुंबवत्सल जबाबदारी',
+      'सामाजिक बांधिलकी जपणारे': 'सामाजिक बांधिलकी',
+      'उत्तम मार्गदर्शक व आधारस्तंभ': 'खंबीर मार्गदर्शन',
+      'सुसंस्कृत व नम्र स्वभाव': 'सुसंस्कृत विनयशीलता',
+      'नेहमी उत्साही व सकारात्मक': 'सकारात्मक ऊर्जा',
+      'विश्वासू मित्र व सहकारी': 'निखळ विश्वास',
+      'नेतृत्वगुणसंपन्न व कर्तव्यदक्ष': 'कुशल नेतृत्व',
+      'दानशूर व सदैव मदतगार': 'परोपकारी वृत्ती',
+      'हसतमुख व सर्वांचे लाडके': 'हसरा स्नेहभाव'
+    };
+    function condenseTraitForPoem(raw) {
+      const t = (raw || '').trim();
+      if (!t) return 'सुसंस्कृत';
+      if (TRAIT_POEM_WORD_MAP[t]) return TRAIT_POEM_WORD_MAP[t];
+      return t.split(/[\s,]+/)[0] || t;
+    }
+    function condenseTraitForProse(raw) {
+      const t = (raw || '').trim();
+      if (!t) return '';
+      if (TRAIT_PROSE_PHRASE_MAP[t]) return TRAIT_PROSE_PHRASE_MAP[t];
+      const parts = t.split(/\s+व\s+|,\s*/);
+      return parts.slice(0, 2).join(' व ');
+    }
+
     function composeOccasionWishFromTraits(showFeedback = true) {
       let traits = state.selectedTraits || [];
       const nameStr = (state.bdayName || '').trim() || 'आदरणीय मान्यवर';
@@ -4187,11 +4268,13 @@
         }
       }
 
-      const joinedTraits = traits.length === 1
-        ? traits[0]
-        : `${traits.slice(0, -1).join(', ')} आणि ${traits[traits.length - 1]}`;
-      const t1 = traits[0];
-      const t2 = traits[1] || traits[0];
+      // Condense to max 2-3 natural literary phrases so prose never reads like a stitched list
+      const prosePicked = traits.slice(0, 3).map(condenseTraitForProse).filter(Boolean);
+      const joinedTraits = prosePicked.length === 1
+        ? prosePicked[0]
+        : `${prosePicked.slice(0, -1).join(', ')} आणि ${prosePicked[prosePicked.length - 1]}`;
+      const p1 = condenseTraitForPoem(traits[0]);
+      const p2 = condenseTraitForPoem(traits[1] || traits[0]);
       const subjectIntro = roleStr ? `${roleStr} ${nameStr}` : nameStr;
 
       const selectedTone = state.wishTone || 'auto';
@@ -4199,49 +4282,50 @@
       const style = state.wishStyle || 'prose';
       const vIdx = Math.abs(state.wishVariantIdx || 0);
 
+      // Every poem line strictly 4-6 balanced Marathi words with natural meter & rhyme
       const buildPoemOptions = () => {
         let pOpts = [];
         if (occ === 'birthday') {
           if (tone === 'young') {
             pOpts = [
-              `हसरा चेहरा, गोड स्वभाव,\n${t1} आणि ${t2} गुणांचा प्रभाव!\nसुख, आरोग्य, यश लाभो अपार,\nआशीर्वादांचा राहो अखंड बहार!`,
-              `सूर्यतेज तळपावे जीवनवाटेवरी,\n${t1} अन् ${t2} खुलो अंतरी!\nउदंड आयुष्य लाभो तुला सदैव,\nस्वप्नपूर्तीचा बहरो नित्य सोहळा दिव्य!`,
-              `फुलांसारखे आयुष्य तुझे बहरावे,\nआनंदाचे चांदणे नित्य अंगणी उतरावे!\nकीर्तीच्या शिखरावर चमकू दे नाव,\nशुभाशीर्वादांचा हाच स्नेहपूर्ण भाव!`
+              `हसरा चेहरा, गोड स्वभाव,\n${p1} अन् ${p2} भाव!\nसुख, आरोग्य, यश लाभो अपार,\nआशीर्वादांचा राहो अखंड बहार!`,
+              `सूर्यतेज तळपावे जीवनवाटेवरी,\n${p1} तेज खुलो अंतरी!\nउदंड आयुष्य लाभो सदैव,\nस्वप्नपूर्तीचा बहरो सोहळा दिव्य!`,
+              `फुलांसारखे आयुष्य नित्य बहरावे,\nआनंदाचे चांदणे अंगणी उतरावे!\nकीर्तीच्या शिखरावर चमकू दे नाव,\nशुभाशीर्वादांचा हाच स्नेहभाव!`
             ];
           } else if (tone === 'peer') {
             pOpts = [
-              `${t1} अन् ${t2} गुणांचा संगम,\nमैत्रीच्या नात्यात आपुलकी उत्तम!\nसुख, समृद्धी, यश लाभो अपार,\nवाढदिवसाच्या शुभेच्छांचा स्नेहभार!`,
+              `${p1} अन् ${p2} असा हा स्वभाव,\nमैत्रीच्या नात्यात आपुलकीचा भाव!\nसुख, समृद्धी, यश लाभो अपार,\nजन्मदिनी अर्पितो शुभेच्छा अपार!`,
               `हसरे जीवन, निर्मळ हा स्नेह,\nमैत्रीच्या बंधनात जपलेला देह!\nप्रत्येक पाऊल यशस्वी ठरो खास,\nआनंदमय होवो प्रत्येक श्वास!`,
-              `नव्या उमेदीने पहाट उगवावी,\nसंकल्पांची फुले नित्य बहरावी!\nउत्तम आरोग्य अन् दीर्घायुष्य लाभो,\nमैत्रीचा हा गोडवा सदैव राहो!`
+              `नव्या उमेदीने पहाट उगवावी,\nसंकल्पांची फुले नित्य बहरावी!\nउत्तम आरोग्य अन् दीर्घायुष्य लाभो,\nमैत्रीचा गोडवा सदैव राहो!`
             ];
           } else {
             pOpts = [
-              `सूर्यतेज तळपावे, नित्य पहाट हसावी,\n${t1} गुणांची कीर्ती चहूकडे खुलावी!\nनिरामय दीर्घायुष्य, सुख-संपदा अपार,\nअखंड आनंदाने बहरो जीवनभार!`,
-              `शालीन वाणी, कर्तृत्व महान,\n${t1} अन् ${t2} हीच खरी ओळख छान!\nसुख, शांती, आरोग्य लाभो निरंतर,\nजन्मदिनी अर्पितो शुभेच्छा सुंदर!`,
-              `ज्ञान, संस्कार अन् स्नेहाचा झरा,\nआपला सहवास आमचा आधार खरा!\nईश्वरचरणी हीच विनम्र प्रार्थना आज,\nकीर्तीचा मुकुट शोभो आपल्या शिरावर आज!`
+              `शालीन वाणी, ${p1} जीवन,\n${p2} कर्तृत्वाचे तेजस्वी दर्शन!\nनिरामय दीर्घायुष्य लाभो निरंतर,\nजन्मदिनी अर्पितो शुभेच्छा सुंदर!`,
+              `सूर्यतेज तळपावे, पहाट हसावी,\nकीर्तीची पताका चहूकडे खुलावी!\nसुख, शांती, आरोग्य लाभो अपार,\nअखंड आनंदाने बहरो संसार!`,
+              `ज्ञान, संस्कार अन् स्नेहाचा झरा,\nआपला सहवास हाच आधार खरा!\nईश्वरचरणी हीच प्रार्थना आज,\nकीर्तीचा मुकुट शोभो शिरावर आज!`
             ];
           }
         } else if (occ === 'anniversary') {
           pOpts = [
-            `प्रेमाचा हा गोड झरा वाहता राहो,\nविश्वासाच्या वाटेवर संसार सुखी राहो!\nसोनेरी सहजीवनाला लाभो शांती अपार,\nमंगलमय सदिच्छांचा हाच स्नेहभार!`,
-            `सप्तपदीच्या सात पावलांचा बंध,\n${t1} आणि ${t2} गुणांचा सुगंध!\nहसरा संसार, अखंड सौभाग्य लाभो,\nसहजीवनाचा प्रवास सदैव मंगल होवो!`,
-            `सुख-दुःखात साथ, मनाचे हे नाते,\nप्रेम अन् आपुलकीचे गाणे नित्य गाते!\nदाम्पत्य जीवनाची ही सुंदर कहाणी,\nअशीच बहरो नित्य ईश्वराच्या कृपेनी!`
+            `प्रेमाचा गोड झरा वाहता राहो,\nविश्वासाच्या वाटेवर संसार सुखी राहो!\nसोनेरी सहजीवनाला शांती लाभो अपार,\nमंगलमय सदिच्छांचा हाच स्नेहभार!`,
+            `सप्तपदीच्या सात पावलांचा बंध,\n${p1} अन् ${p2} जीवनाचा सुगंध!\nहसरा संसार, अखंड सौभाग्य लाभो,\nसहजीवनाचा प्रवास मंगल होवो!`,
+            `सुख-दुःखात साथ, मनाचे हे नाते,\nप्रेम अन् आपुलकीचे गीत नित्य गाते!\nदाम्पत्य जीवनाची ही सुंदर कहाणी,\nअशीच बहरो ईश्वराच्या कृपेनी!`
           ];
         } else if (occ === 'punyatithi' || occ === 'tribute') {
           pOpts = [
-            `देह जरी गेला दूर तरी स्मृती अंतरी,\n${t1} गुणांची ज्योत मार्ग उजळ करी!\nपावन स्मृतीस या कोटी-कोटी वंदन,\nचिरशांती लाभो आत्म्यास हेच नमन!`,
-            `संस्कारांची पुण्याई, स्नेहाचा आधार,\nआठवणींच्या आकाशी अढळ ध्रुवतारा थोर!\nअर्पितो आज या पावन दिनी श्रद्धासुमने,\nहृदयातून वाहतो भावपूर्ण अभिवादने!`,
-            `शब्द अपुरे पडती, इतके थोर ऋण,\n${t1} अन् ${t2} हेच आपले गुण!\nचिरंतन राहो आपली पवित्र आठवण,\nईश्वरचरणी हीच विनम्र श्रद्धांजली अर्पण!`
+            `देह जरी गेला, स्मृती अंतरी,\n${p1} गुणांची ज्योत मार्ग उजळ करी!\nपावन स्मृतीस कोटी-कोटी वंदन,\nचिरशांती लाभो आत्म्यास नमन!`,
+            `संस्कारांची पुण्याई, स्नेहाचा आधार,\nआठवणींच्या आकाशी ध्रुवतारा थोर!\nअर्पितो आज पावन दिनी श्रद्धासुमने,\nहृदयातून वाहतो भावपूर्ण अभिवादने!`,
+            `शब्द अपुरे पडती, इतके थोर ऋण,\n${p1} अन् ${p2} हेच आपले गुण!\nचिरंतन राहो ही पवित्र आठवण,\nईश्वरचरणी विनम्र श्रद्धांजली अर्पण!`
           ];
         } else if (occ === 'jayanti') {
           pOpts = [
-            `ध्येयाची ही ज्योत तेजाने तळपावी,\n${t1} गुणांची गाथा नित्य गाजवावी!\nतेजस्वी विचारांचा वारसा हा थोर,\nपावन जयंतीदिनी वंदन करतो सादर!`,
-            `सत्य, निष्ठा अन् कर्माचा आदर्श,\nमानवतेच्या सेवेत वाहिला जीवनप्रवास!\nपावन जयंतीस या कोटी-कोटी नमन,\nप्रेरणादायी कार्यास विनम्र अभिवादन!`
+            `ध्येयाची ही ज्योत तेजाने तळपावी,\n${p1} कार्याची गाथा नित्य गाजवावी!\nतेजस्वी विचारांचा वारसा हा थोर,\nपावन जयंतीदिनी वंदन सादर!`,
+            `सत्य, निष्ठा अन् कर्माचा आदर्श,\nमानवतेच्या सेवेत वाहिला जीवनप्रवास!\nपावन जयंतीस कोटी-कोटी नमन,\nप्रेरणादायी कार्यास विनम्र अभिवादन!`
           ];
         } else {
           pOpts = [
-            `जिद्द, मेहनत अन् कष्टांचे हे फळ,\n${t1} गुणांच्या बळावर यश मिळाले निखळ!\nगौरवशाली यशाचे मनःपूर्वक अभिनंदन,\nनव्या शिखरांकडे बहरो पुढील जीवन!`,
-            `प्रयत्नांची पराकाष्ठा, ध्येयाचा अचूक वेध,\nउज्ज्वल यशाने जिंकला आज प्रत्येक भेद!\nहार्दिक अभिनंदन अन् लक्ष-लक्ष शुभेच्छा,\nउत्कर्ष होत राहो हीच मनःपूर्वक इच्छा!`
+            `जिद्द, मेहनत अन् कष्टांचे फळ,\n${p1} बळावर यश मिळाले निखळ!\nगौरवशाली यशाचे मनःपूर्वक अभिनंदन,\nनव्या शिखरांकडे बहरो जीवन!`,
+            `प्रयत्नांची पराकाष्ठा, ध्येयाचा वेध,\nउज्ज्वल यशाने जिंकला प्रत्येक भेद!\nहार्दिक अभिनंदन अन् लक्ष शुभेच्छा,\nउत्कर्ष होत राहो हीच सदिच्छा!`
           ];
         }
         return pOpts;
@@ -4252,56 +4336,55 @@
         options = buildPoemOptions().map(p => `❝ ${p} ❞`);
       }
       if (style !== 'poem') {
-        // Literary Marathi Prose templates by Occasion + Tone
         if (occ === 'birthday') {
           if (tone === 'young') {
             options = [
-              `${joinedTraits} या सद्गुणांनी सजलेल्या आमच्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या लक्ष लक्ष शुभेच्छा व अंतःकरणपूर्वक शुभाशीर्वाद! तुझ्या पावलागणिक यशाची नवी दालने उघडोत, निरामय आरोग्य लाभो आणि तुझे संपूर्ण जीवन आनंदाच्या चांदण्याने उजळून निघो हीच सदिच्छा!`,
-              `निरागस हास्य आणि ${joinedTraits} या सुंदर गुणांची शिदोरी घेऊन वाटचाल करणाऱ्या आमच्या लाडक्या ${subjectIntro} ला जन्मदिनानिमित्त असीम आशीर्वाद! आयुष्याच्या प्रत्येक वळणावर तुला ध्येयप्राप्ती, उत्तम आरोग्य आणि भरभरून सुख लाभो हीच ईश्वरचरणी प्रार्थना!`,
-              `आमच्या कुटुंबाचा अभिमान असणाऱ्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या अनंत शुभेच्छा! तुझ्यातील ${joinedTraits} हे गुण तुला सदैव यशाच्या उत्तुंग शिखरावर नेवोत आणि तुझा प्रत्येक दिवस नव्या उत्साहाने बहरून येवो!`
+              `निरागस हास्य, ${joinedTraits} यांनी सजलेले आमच्या लाडक्या ${subjectIntro} चे व्यक्तिमत्त्व सर्वांनाच आनंद देऊन जाते. या मंगलमय जन्मदिनी तुझ्या पावलागणिक यशाची नवी दालने उघडोत, निरामय आरोग्य लाभो आणि तुझे संपूर्ण जीवन आनंदाच्या चांदण्याने उजळून निघो हीच मनःपूर्वक सदिच्छा!`,
+              `उद्याच्या उज्ज्वल स्वप्नांना पंख देणारी ${joinedTraits} हीच तुझ्या जीवनाची खरी शिदोरी आहे. आमच्या कुटुंबाचा अभिमान असणाऱ्या लाडक्या ${subjectIntro} ला वाढदिवसाचे असीम शुभाशीर्वाद; आयुष्याच्या प्रत्येक वळणावर तुला ध्येयप्राप्ती व भरभरून सुख लाभो!`,
+              `जीवनाच्या सुंदर बागेत सुगंध पसरवणाऱ्या लाडक्या ${subjectIntro} यास वाढदिवसाच्या अनंत शुभेच्छा! तुझ्यातील ${joinedTraits} तुला सदैव यशाच्या उत्तुंग शिखरावर नेवोत आणि तुझा प्रत्येक दिवस नव्या उत्साहाने बहरून येवो.`
             ];
           } else if (tone === 'peer') {
             options = [
-              `स्नेहाचा गोडवा आणि ${joinedTraits} या दिलखुलास स्वभावामुळे सर्वांच्या हृदयात खास स्थान निर्माण करणारे आमचे जिवलग स्नेही ${subjectIntro} यांना वाढदिवसाच्या मनःपूर्वक शुभेच्छा! आपल्या मैत्रीचा हा बंध सदैव असाच घट्ट राहो आणि येणारे नवे वर्ष आपणास उत्तम आरोग्य व भरघोस यश देवो!`,
-              `जीवनाच्या वाटेवर सदैव सकारात्मक ऊर्जा पेरणारे व ${joinedTraits} या गुणांनी परिपूर्ण असणारे ${subjectIntro} यांना जन्मदिनानिमित्त हार्दिक अभिष्टचिंतन! आपल्या सर्व मनोकामना पूर्ण होवोत आणि सुखाचा हा प्रवास अविरत बहरत राहो हीच सदिच्छा!`,
-              `सदैव हसरे, उत्साही आणि ${joinedTraits} स्वभावाने प्रत्येक क्षण आनंदमय करणारे स्नेही ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपणास निरामय दीर्घायुष्य आणि प्रत्येक कार्यात दैदिप्यमान यश लाभो!`
+              `स्नेहाचा गोडवा आणि ${joinedTraits} या दिलखुलास स्वभावामुळे सर्वांच्या हृदयात खास स्थान निर्माण करणारे आमचे जिवलग स्नेही ${subjectIntro} यांना वाढदिवसाच्या मनःपूर्वक शुभेच्छा! आपल्या मैत्रीचा हा ऋणानुबंध सदैव घट्ट राहो आणि येणारे नवे वर्ष आपणास उत्तम आरोग्य व भरघोस यश देवो.`,
+              `जीवनाच्या वाटेवर सदैव सकारात्मक ऊर्जा पेरणारे व ${joinedTraits} या गुणांनी नटलेले ${subjectIntro} यांना जन्मदिनानिमित्त हार्दिक अभिष्टचिंतन! आपल्या सर्व मनोकामना पूर्ण होवोत आणि सुखाचा हा प्रवास अविरत बहरत राहो हीच सदिच्छा.`,
+              `सदैव हसरे, उत्साही आणि ${joinedTraits} यांनी प्रत्येक क्षण आनंदमय करणारे स्नेही ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपणास निरामय दीर्घायुष्य आणि प्रत्येक कार्यात दैदिप्यमान यश लाभो.`
             ];
           } else {
             options = [
-              `व्यक्तिमत्त्वातला शालीनपणा, वाणीतला गोडवा आणि ${joinedTraits} या सद्गुणांनी ${subjectIntro} यांनी सर्वांच्या मनात अढळ व आदरणीय स्थान निर्माण केले आहे. आपल्या कर्तृत्वाचा हा सुगंध असाच चहूकडे दरवळत राहो आणि या मंगलमय जन्मदिनी आपणास निरामय दीर्घायुष्य व अखंड यश लाभो हीच ईश्वरचरणी प्रार्थना!`,
-              `कुटुंब आणि समाजासाठी सदैव दीपस्तंभासारखे मार्गदर्शन करणाऱ्या आदरणीय ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपल्यातील ${joinedTraits} हे गुण आम्हा सर्वांसाठीच प्रेरणादायी आहेत; ईश्वर आपणास उत्तम आरोग्य, सुख-शांती आणि समृद्धी प्रदान करो हीच प्रार्थना.`,
-              `आदरणीय ${subjectIntro} यांच्या ${joinedTraits} या बहुआयामी व्यक्तिमत्त्वाने अनेकांचे जीवन घडवले आहे. आजच्या या शुभ जन्मदिनी आपणास उदंड आयुष्य, निरोगी जीवन आणि उत्तरोत्तर उत्कर्ष लाभो या अंतःकरणपूर्वक सदिच्छा!`
+              `व्यक्तिमत्त्वातील शालीनपणा, वाणीतला गोडवा आणि ${joinedTraits} या सद्गुणांनी ${subjectIntro} यांनी सर्वांच्या मनात अढळ व आदरणीय स्थान निर्माण केले आहे. आपल्या कर्तृत्वाचा हा सुगंध असाच चहूकडे दरवळत राहो आणि या मंगलमय जन्मदिनी आपणास निरामय दीर्घायुष्य व अखंड सुख-समृद्धी लाभो हीच ईश्वरचरणी प्रार्थना!`,
+              `कुटुंब आणि समाजासाठी सदैव दीपस्तंभासारखे मार्गदर्शन करणाऱ्या आदरणीय ${subjectIntro} यांना वाढदिवसाच्या लक्ष लक्ष शुभेच्छा! आपल्यातील ${joinedTraits} आम्हा सर्वांसाठीच प्रेरणादायी आहे; ईश्वर आपणास उत्तम आरोग्य आणि अखंड शांती प्रदान करो हीच सदिच्छा.`,
+              `आदरणीय ${subjectIntro} यांच्या ${joinedTraits} या बहुआयामी व्यक्तिमत्त्वाने अनेकांचे जीवन घडवले आहे. आजच्या या शुभ जन्मदिनी आपणास उदंड आयुष्य, निरोगी जीवन आणि उत्तरोत्तर उत्कर्ष लाभो या अंतःकरणपूर्वक शुभेच्छा!`
             ];
           }
         } else if (occ === 'anniversary') {
           options = [
-            `सप्तपदीच्या सात पावलांतून बहरलेले प्रेम, परस्पर विश्वास आणि ${joinedTraits} या मूल्यांनी सजलेले ${subjectIntro} यांचे सहजीवन सर्वांसाठीच एक सुंदर आदर्श आहे. आपल्या या सुखी संसाराचा गोड प्रवास असाच सुख-शांती व समृद्धीने बहरत राहो हीच लग्नाच्या वाढदिवसानिमित्त मनःपूर्वक सदिच्छा!`,
-            `नात्यांमधील गोडवा, एकमेकांप्रती असलेला आदर आणि ${joinedTraits} या सद्गुणांनी नटलेल्या आपल्या सहजीवनाला आज आणखी एक सोनेरी वर्ष पूर्ण होत आहे! ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या लक्ष लक्ष शुभेच्छा व अखंड सौभाग्याचा आशीर्वाद!`,
-            `जीवनाच्या प्रत्येक सुख-दुःखात एकमेकांची भक्कम साथ निभावणाऱ्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या हार्दिक शुभेच्छा! आपल्या संसारात आनंदाचा, आरोग्याचा आणि आपुलकीचा बहर सदैव कायम राहो हीच ईश्वरचरणी प्रार्थना!`
+            `सप्तपदीच्या सात पावलांतून बहरलेले प्रेम, परस्पर विश्वास आणि ${joinedTraits} यांनी सजलेले ${subjectIntro} यांचे सहजीवन सर्वांसाठीच एक सुंदर आदर्श आहे. आपल्या या सुखी संसाराचा गोड प्रवास असाच सुख-शांती व समृद्धीने बहरत राहो हीच लग्नाच्या वाढदिवसानिमित्त मनःपूर्वक सदिच्छा!`,
+            `नात्यांमधील गोडवा, एकमेकांप्रती असलेला आदर आणि ${joinedTraits} या सद्गुणांनी नटलेल्या आपल्या सहजीवनाला आज आणखी एक सोनेरी वर्ष पूर्ण होत आहे! ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या लक्ष लक्ष शुभेच्छा व अखंड सौभाग्याचा आशीर्वाद.`,
+            `जीवनाच्या प्रत्येक सुख-दुःखात एकमेकांची भक्कम साथ निभावणाऱ्या ${subjectIntro} यांना लग्नाच्या वाढदिवसाच्या हार्दिक शुभेच्छा! आपल्या संसारात आनंदाचा, आरोग्याचा आणि आपुलकीचा बहर सदैव कायम राहो हीच ईश्वरचरणी प्रार्थना.`
           ];
         } else if (occ === 'jayanti') {
           options = [
             `युगप्रवर्तक विचार, अदम्य ध्येयनिष्ठा आणि ${joinedTraits} या असामान्य गुणांनी समाजमनावर तेजस्वी आदर्श कोरणारे ${subjectIntro} यांच्या पावन जयंतीदिनी त्यांच्या कार्यास व पवित्र स्मृतीस कोटी-कोटी वंदन व विनम्र अभिवादन!`,
-            `आपल्या ${joinedTraits} या महान विचारांनी आणि निस्वार्थ राष्ट्र-समाजसेवेने मानवतेला नवी दिशा देणारे ${subjectIntro} यांना जयंतीनिमित्त शतशः नमन! त्यांचे विचार सदैव आम्हा सर्वांसाठी दीपस्तंभ बनून मार्ग दाखवत राहतील.`
+            `आपल्या ${joinedTraits} या महान मूल्यांनी आणि निस्वार्थ समाजसेवेने मानवतेला नवी दिशा देणारे ${subjectIntro} यांना जयंतीनिमित्त शतशः नमन! त्यांचे विचार सदैव आम्हा सर्वांसाठी दीपस्तंभ बनून मार्ग दाखवत राहतील.`
           ];
         } else if (occ === 'punyatithi') {
           options = [
-            `काळाच्या पडद्याआड गेलात तरी संस्कारांच्या आणि ${joinedTraits} स्वभावाच्या ज्या अमिट पाऊलखुणा आपण मागे ठेवल्या आहेत, त्या आठवणींच्या आकाशात ध्रुवताऱ्यासारख्या सदैव अढळ राहतील. ${subjectIntro} यांच्या पावन पुण्यतिथीनिमित्त त्यांच्या पवित्र स्मृतीस विनम्र अभिवादन!`,
-            `आपल्या ${joinedTraits} या सद्गुणांनी आणि मायाळू मार्गदर्शनाने आमच्या जीवनाला सुसंस्कृत दिशा देणारे ${subjectIntro} यांच्या स्मृतिदिनी त्यांच्या पवित्र आठवणींना कोटी-कोटी वंदन व भावपूर्ण नमन!`
+            `काळाच्या पडद्याआड गेलात तरी संस्कारांच्या आणि ${joinedTraits} या गुणांच्या ज्या अमिट पाऊलखुणा आपण मागे ठेवल्या आहेत, त्या आठवणींच्या आकाशात ध्रुवताऱ्यासारख्या सदैव अढळ राहतील. ${subjectIntro} यांच्या पावन पुण्यतिथीनिमित्त त्यांच्या पवित्र स्मृतीस विनम्र अभिवादन!`,
+            `आपल्या ${joinedTraits} आणि मायाळू मार्गदर्शनाने आमच्या जीवनाला सुसंस्कृत दिशा देणारे ${subjectIntro} यांच्या स्मृतिदिनी त्यांच्या पवित्र आठवणींना कोटी-कोटी वंदन व भावपूर्ण नमन!`
           ];
         } else if (occ === 'tribute') {
           options = [
-            `काळाच्या पडद्याआड गेलात तरी आपल्या ${joinedTraits} स्वभावाच्या आणि निःस्वार्थ प्रेमाच्या पाऊलखुणा सदैव आमच्या अंतःकरणात जिवंत राहतील. शब्द अपुरे पडतील इतके आपले स्नेहाचे ऋण मोठे आहे; ${subjectIntro} यांना भावपूर्ण श्रद्धांजली! ईश्वर दिवंगत आत्म्यास चिरशांती देवो हीच प्रार्थना.`,
+            `काळाच्या पडद्याआड गेलात तरी आपल्या ${joinedTraits} आणि निःस्वार्थ प्रेमाच्या पाऊलखुणा सदैव आमच्या अंतःकरणात जिवंत राहतील. शब्द अपुरे पडतील इतके आपले स्नेहाचे ऋण मोठे आहे; ${subjectIntro} यांना भावपूर्ण श्रद्धांजली! ईश्वर दिवंगत आत्म्यास चिरशांती देवो हीच प्रार्थना.`,
             `आपला शांत स्वभाव, आपुलकी आणि ${joinedTraits} हे सद्गुण कधीही विसरता येणार नाहीत. आपल्या जाण्याने निर्माण झालेली पोकळी कधीही न भरून निघणारी आहे; ${subjectIntro} यांच्या पावन स्मृतीस कोटी-कोटी वंदन व भावपूर्ण श्रद्धांजली!`
           ];
         } else if (occ === 'congrats') {
           options = [
             `अथक परिश्रम, अचूक ध्येयवेध आणि ${joinedTraits} या गुणांच्या बळावर गवसलेल्या या देदीप्यमान सुवर्णशिखरासाठी ${subjectIntro} यांचे मनःपूर्वक हार्दिक अभिनंदन! आपले हे गौरवशाली यश सर्वांसाठीच प्रेरणादायी असून पुढील वाटचालीत आणखी उत्तुंग भरारी लाभो हीच सदिच्छा!`,
-            `जिद्द, चिकाटी आणि ${joinedTraits} या सद्गुणांच्या जोरावर संपादन केलेले हे यश अत्यंत अभिमानास्पद आहे! ${subjectIntro} यांचे लक्ष लक्ष अभिनंदन व उज्ज्वल भविष्यासाठी अनेक शुभेच्छा!`
+            `जिद्द, चिकाटी आणि ${joinedTraits} या सद्गुणांच्या जोरावर संपादन केलेले हे यश अत्यंत अभिमानास्पद आहे! ${subjectIntro} यांचे लक्ष लक्ष अभिनंदन व उज्ज्वल भविष्यासाठी अनेक शुभेच्छा.`
           ];
         } else {
           options = [
-            `स्नेह, आपुलकी आणि ${joinedTraits} या सुंदर गुणांनी नटलेल्या ${subjectIntro} यांना या मंगलमय सणाच्या मनःपूर्वक शुभेच्छा! हा पावन सण आपल्या कुटुंबात सुख, शांती, उत्तम आरोग्य आणि समृद्धीचा नवा प्रकाश घेऊन येवो हीच प्रार्थना.`
+            `स्नेह, आपुलकी आणि ${joinedTraits} यांनी नटलेल्या ${subjectIntro} यांना या मंगलमय सणाच्या मनःपूर्वक शुभेच्छा! हा पावन सण आपल्या कुटुंबात सुख, शांती, उत्तम आरोग्य आणि समृद्धीचा नवा प्रकाश घेऊन येवो हीच प्रार्थना.`
           ];
         }
       }
@@ -4318,7 +4401,7 @@
       saveState();
       drawBanner();
       generateWhatsAppMessage();
-      if (showFeedback) showToast(style === 'poem' ? '🌸 सुंदर काव्यरूप मजकूर तयार झाला!' : '✨ गुणविशेषांवरून सुंदर मजकूर तयार झाला!');
+      if (showFeedback) showToast(style === 'poem' ? '🌸 सुंदर काव्यरूप मजकूर तयार झाला!' : '✨ गुणविशेषांवरून दर्जेदार मजकूर तयार झाला!');
     }
 
     // =========================================================================
@@ -4728,29 +4811,71 @@
       } else ctx.arc(cx, cy, r, 0, Math.PI * 2);
     }
 
-    function drawFramedImageOrGraphic(ctx, imgObj, topic, shape, cx, cy, size, borderColor) {
+    function drawFramedImageOrGraphic(ctx, imgObj, topic, shape, cx, cy, size, borderColor, boxH) {
+      const w = size;
+      const h = boxH || size;
       ctx.save();
-      clipShapePath(ctx, shape, cx, cy, size, size);
+      clipShapePath(ctx, shape, cx, cy, w, h);
       ctx.fillStyle = '#ffffff';
       ctx.fill();
       ctx.clip();
 
       if (imgObj && imgObj.complete && imgObj.naturalWidth > 0) {
         const asp = imgObj.width / imgObj.height;
-        let dw = size, dh = size;
-        if (asp > 1) dw = size * asp; else dh = size / asp;
+        const boxAsp = w / h;
+        let dw = w, dh = h;
+        if (asp > boxAsp) { dh = h; dw = h * asp; } else { dw = w; dh = w / asp; }
         ctx.drawImage(imgObj, cx - dw / 2, cy - dh / 2, dw, dh);
       } else if (topic) {
-        drawTopicGraphic(ctx, topic, cx, cy, size / 2);
+        drawTopicGraphic(ctx, topic, cx, cy, Math.min(w, h) / 2);
       }
       ctx.restore();
 
       ctx.save();
-      clipShapePath(ctx, shape, cx, cy, size, size);
+      clipShapePath(ctx, shape, cx, cy, w, h);
       ctx.lineWidth = 5;
       ctx.strokeStyle = borderColor || '#f59e0b';
       ctx.stroke();
       ctx.restore();
+    }
+
+    function layoutTextAroundPhoto(ctx, text, fullX, fullW, startY, lineH, maxLines, photoRect, u) {
+      const raw = String(text || '').trim();
+      if (!raw) return [];
+      const words = raw.split(/\s+/).filter(Boolean);
+      const out = [];
+      let wIdx = 0;
+      const gap = Math.round(20 * u);
+      for (let ln = 0; ln < maxLines && wIdx < words.length; ln++) {
+        const curY = startY + ln * lineH;
+        let lx = fullX;
+        let lw = fullW;
+        if (photoRect) {
+          const lineTop = curY - lineH * 0.72;
+          const lineBot = curY + lineH * 0.24;
+          if (lineBot >= photoRect.top && lineTop <= photoRect.bot) {
+            if (photoRect.side === 'left') {
+              lx = photoRect.right + gap;
+              lw = Math.max(Math.round(180 * u), (fullX + fullW) - lx);
+            } else if (photoRect.side === 'right') {
+              lx = fullX;
+              lw = Math.max(Math.round(180 * u), (photoRect.left - gap) - fullX);
+            }
+          }
+        }
+        let line = words[wIdx++];
+        while (wIdx < words.length) {
+          const test = line + ' ' + words[wIdx];
+          if (ctx.measureText(test).width <= lw) {
+            line = test;
+            wIdx++;
+          } else {
+            break;
+          }
+        }
+        out.push({ text: line, x: lx, y: curY, w: lw });
+      }
+      return out;
     }
 
     function wrapCanvasLines(ctx, text, maxWidth, maxLines = 20) {
@@ -5325,22 +5450,45 @@
         const heroTitleLH = Math.round(45 * u * tPctH);
         const heroBodyLH = Math.round(37 * u * bPctH);
 
-        const hasCustomHeroImg = Boolean(state.dvHeroPhotoData);
+        const heroEventPhotoEst = (mainEv && !mainEv.useTopicIconOnly && state.dvPhotoPreference !== 'icon')
+          ? (mainEv.customPhoto || mainEv.autoPhoto || '')
+          : '';
+        const activeHeroPhotoEst = state.dvHeroPhotoData || heroEventPhotoEst;
+        const hasCustomHeroImg = Boolean(activeHeroPhotoEst);
+        const customHeroImgEst = hasCustomHeroImg ? getLoadedImage(activeHeroPhotoEst, drawBanner) : null;
         const showGraphic = state.dvHeroGraphic !== 'none' && (hasCustomHeroImg || (mainEv && mainEv.topic));
         const pSizeEst = Math.round((state.dvHeroSize || 150) * u);
-        const heroTextW = (showGraphic && state.dvHeroPos !== 'center')
+        const pPosEst = state.dvHeroPos || 'right';
+        let centerPhotoH = 0;
+        if (showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null) {
+          const cW = innerWEst - Math.round(52 * u);
+          const asp = (customHeroImgEst && customHeroImgEst.complete && customHeroImgEst.naturalWidth > 0)
+            ? Math.max(0.65, Math.min(2.3, customHeroImgEst.width / customHeroImgEst.height))
+            : 1.65;
+          centerPhotoH = Math.min(Math.round(520 * u), Math.round(cW / asp));
+        }
+        const heroFullTextW = innerWEst - Math.round(56 * u);
+        const heroSideTextW = (showGraphic && pPosEst !== 'center')
           ? (innerWEst - pSizeEst - Math.round(78 * u))
-          : (innerWEst - Math.round(56 * u));
+          : heroFullTextW;
 
         let heroNeededH = Math.round(230 * u);
         if (mainEv) {
+          const isCornerOrSide = showGraphic && pPosEst !== 'center' && state.dvHeroCustomX === null;
+          const isFullTitlePos = isCornerOrSide && (pPosEst === 'bottom-left' || pPosEst === 'bottom-right' || pPosEst === 'left' || pPosEst === 'right');
+          const tWrapW = isFullTitlePos ? heroFullTextW : Math.max(260, heroSideTextW);
+          const bWrapW = (isCornerOrSide && (pPosEst === 'top-left' || pPosEst === 'top-right')) ? Math.round((heroFullTextW + heroSideTextW) / 2) : Math.max(260, heroSideTextW);
           ctx.font = buildCanvasFontString('title', heroTitleSz, u);
-          const htLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), Math.max(260, heroTextW), 4);
+          const htLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), tWrapW, 4);
           ctx.font = buildCanvasFontString('body', heroBodySz, u);
-          const hbLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.desc), Math.max(260, heroTextW), 6);
+          const hbLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.desc), bWrapW, 8);
           const txtH = htLines.length * heroTitleLH + Math.round(14 * u) + hbLines.length * heroBodyLH + Math.round(68 * u);
-          const gfxH = showGraphic ? (pSizeEst + Math.round(52 * u)) : 0;
-          heroNeededH = Math.max(Math.round(200 * u), txtH, gfxH);
+          if (showGraphic && pPosEst === 'center' && state.dvHeroCustomX === null) {
+            heroNeededH = Math.max(Math.round(260 * u), centerPhotoH + txtH + Math.round(24 * u));
+          } else {
+            const gfxH = showGraphic ? (pSizeEst + Math.round(52 * u)) : 0;
+            heroNeededH = Math.max(Math.round(200 * u), txtH, gfxH);
+          }
         }
 
         const tPct = (state.titleSizePct / 100) * singleCardBoost;
@@ -5568,30 +5716,68 @@
         const pSize = Math.min(heroBoxH - Math.round(36 * u), Math.round((state.dvHeroSize || 150) * u));
         const pPos = state.dvHeroPos || 'right';
 
-        let textX = heroBoxX + Math.round(28 * u);
-        let textW = heroBoxW - Math.round(56 * u);
-        let textY = heroBoxY + Math.round(48 * u);
+        const fullTextX = heroBoxX + Math.round(28 * u);
+        const fullTextW = heroBoxW - Math.round(56 * u);
+        let photoRect = null;
+        let centerPhotoUsedH = 0;
 
         if (showGraphic) {
           let gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(28 * u);
           let gy = heroBoxY + heroBoxH / 2;
+          let drawW = pSize;
+          let drawH = pSize;
+          let drawShape = state.dvHeroShape;
 
-          if (pPos === 'left') { gx = heroBoxX + pSize / 2 + Math.round(28 * u); textX = heroBoxX + pSize + Math.round(50 * u); textW = heroBoxW - pSize - Math.round(78 * u); }
-          else if (pPos === 'right') { gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(28 * u); textW = heroBoxW - pSize - Math.round(78 * u); }
-          else if (pPos === 'center') { gx = heroBoxX + heroBoxW / 2; gy = heroBoxY + pSize / 2 + Math.round(18 * u); textY = heroBoxY + pSize + Math.round(54 * u); }
-          else if (pPos === 'top-left') { gx = heroBoxX + pSize / 2 + Math.round(24 * u); gy = heroBoxY + pSize / 2 + Math.round(20 * u); textX = heroBoxX + pSize + Math.round(48 * u); textW = heroBoxW - pSize - Math.round(74 * u); }
-          else if (pPos === 'top-right') { gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(24 * u); gy = heroBoxY + pSize / 2 + Math.round(20 * u); textW = heroBoxW - pSize - Math.round(74 * u); }
-          else if (pPos === 'bottom-left') { gx = heroBoxX + pSize / 2 + Math.round(24 * u); gy = heroBoxY + heroBoxH - pSize / 2 - Math.round(20 * u); textX = heroBoxX + pSize + Math.round(48 * u); textW = heroBoxW - pSize - Math.round(74 * u); }
-          else if (pPos === 'bottom-right') { gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(24 * u); gy = heroBoxY + heroBoxH - pSize / 2 - Math.round(20 * u); textW = heroBoxW - pSize - Math.round(74 * u); }
+          if (pPos === 'center' && state.dvHeroCustomX === null) {
+            drawW = heroBoxW - Math.round(52 * u);
+            const asp = (customHeroImgObj && customHeroImgObj.complete && customHeroImgObj.naturalWidth > 0)
+              ? Math.max(0.65, Math.min(2.3, customHeroImgObj.width / customHeroImgObj.height))
+              : 1.65;
+            drawH = Math.min(Math.round(520 * u), Math.round(heroBoxH * 0.56), Math.round(drawW / asp));
+            gx = heroBoxX + heroBoxW / 2;
+            gy = heroBoxY + drawH / 2 + Math.round(20 * u);
+            if (drawShape === 'circle') drawShape = 'rounded';
+            centerPhotoUsedH = drawH + Math.round(24 * u);
+          } else {
+            let lrPhotoTopY = heroBoxY + Math.round(20 * u);
+            if ((pPos === 'left' || pPos === 'right') && state.dvHeroCustomX === null && mainEv) {
+              const tPctPre = (state.titleSizePct / 100) * ((state.heroTitleSizePct || 100) / 100);
+              const singlePre = (!autoMeasured && secondaryEvs.length === 0) ? 1.32 : 1.0;
+              const tFontPre = autoMeasured ? Math.round(autoMeasured.heroTitleSz / Math.max(0.5, state.titleSizePct / 100)) : Math.round(33 * ((state.heroTitleSizePct || 100) / 100) * singlePre);
+              const tLHPre = autoMeasured ? autoMeasured.heroTitleLH : Math.round(42 * u * tPctPre * singlePre);
+              ctx.font = buildCanvasFontString('title', tFontPre, u);
+              const fullTLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), fullTextW, autoMeasured ? 4 : 3);
+              lrPhotoTopY = heroBoxY + Math.round(22 * u) + fullTLines.length * tLHPre + Math.round(12 * u);
+            }
+            if (pPos === 'left') {
+              gx = heroBoxX + pSize / 2 + Math.round(28 * u);
+              gy = Math.min(heroBoxY + heroBoxH - pSize / 2 - Math.round(20 * u), lrPhotoTopY + pSize / 2);
+            } else if (pPos === 'right') {
+              gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(28 * u);
+              gy = Math.min(heroBoxY + heroBoxH - pSize / 2 - Math.round(20 * u), lrPhotoTopY + pSize / 2);
+            }
+            else if (pPos === 'center') { gx = heroBoxX + heroBoxW / 2; gy = heroBoxY + pSize / 2 + Math.round(18 * u); }
+            else if (pPos === 'top-left') { gx = heroBoxX + pSize / 2 + Math.round(24 * u); gy = heroBoxY + pSize / 2 + Math.round(20 * u); }
+            else if (pPos === 'top-right') { gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(24 * u); gy = heroBoxY + pSize / 2 + Math.round(20 * u); }
+            else if (pPos === 'bottom-left') { gx = heroBoxX + pSize / 2 + Math.round(24 * u); gy = heroBoxY + heroBoxH - pSize / 2 - Math.round(20 * u); }
+            else if (pPos === 'bottom-right') { gx = heroBoxX + heroBoxW - pSize / 2 - Math.round(24 * u); gy = heroBoxY + heroBoxH - pSize / 2 - Math.round(20 * u); }
 
-          if (state.dvHeroCustomX !== null && state.dvHeroCustomY !== null) {
-            gx = state.dvHeroCustomX * (W / 1080);
-            gy = state.dvHeroCustomY * (H / 1350);
+            if (state.dvHeroCustomX !== null && state.dvHeroCustomY !== null) {
+              gx = state.dvHeroCustomX * (W / 1080);
+              gy = state.dvHeroCustomY * (H / 1350);
+            }
+            photoRect = {
+              left: gx - drawW / 2,
+              right: gx + drawW / 2,
+              top: gy - drawH / 2,
+              bot: gy + drawH / 2,
+              side: gx < (heroBoxX + heroBoxW / 2) ? 'left' : 'right'
+            };
           }
 
           const topicToDraw = state.dvHeroGraphic === 'auto' ? (mainEv ? mainEv.topic : '') : state.dvHeroGraphic;
-          drawFramedImageOrGraphic(ctx, customHeroImgObj, topicToDraw, state.dvHeroShape, gx, gy, pSize, pal.accent);
-          _activeHeroDragRect = { cx: gx, cy: gy, r: pSize / 2 };
+          drawFramedImageOrGraphic(ctx, customHeroImgObj, topicToDraw, drawShape, gx, gy, drawW, pal.accent, drawH);
+          _activeHeroDragRect = { cx: gx, cy: gy, r: Math.max(drawW, drawH) / 2 };
         } else {
           _activeHeroDragRect = null;
         }
@@ -5605,19 +5791,26 @@
           const tLineH = autoMeasured ? autoMeasured.heroTitleLH : Math.round(42 * u * tPct * fixedSingleBoost);
           const bLineH = autoMeasured ? autoMeasured.heroBodyLH : Math.round(35 * u * bPct * fixedSingleBoost);
 
-          ctx.font = buildCanvasFontString('title', tFontSz, u);
-          const tLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.title), textW).slice(0, autoMeasured ? 4 : 3);
-          ctx.font = buildCanvasFontString('body', bFontSz, u);
-          const bLines = wrapCanvasLines(ctx, toMarathiDigits(mainEv.desc), textW).slice(0, autoMeasured ? 6 : 4);
-
           const minGap = Math.round(8 * u);
           const hAsc = Math.round(tFontSz * u * 0.72);
-          const hDescPad = Math.round(bFontSz * u * 0.22);
-          const hSpanNoGap = (tLines.length * tLineH) + ((Math.max(1, bLines.length) - 1) * bLineH) + hAsc + hDescPad;
-          const hBoxTopVis = (pPos === 'center' && showGraphic) ? (heroBoxY + pSize + Math.round(28 * u)) : (heroBoxY + Math.round(14 * u));
+          const hBoxTopVis = (pPos === 'center' && showGraphic && state.dvHeroCustomX === null)
+            ? (heroBoxY + centerPhotoUsedH + Math.round(18 * u))
+            : (heroBoxY + Math.round(18 * u));
           const hBoxBotVis = heroBoxY + heroBoxH - Math.round(14 * u);
           const hBoxCenterVis = (hBoxTopVis + hBoxBotVis) / 2;
           const vAlign = getSectionVerticalAlign('hero');
+
+          // First pass at base top to measure wrapped line counts dynamically around photoRect
+          const maxTLines = autoMeasured ? 4 : 3;
+          const maxBLines = autoMeasured ? 8 : 5;
+          ctx.font = buildCanvasFontString('title', tFontSz, u);
+          const tLayoutTest = layoutTextAroundPhoto(ctx, toMarathiDigits(mainEv.title), fullTextX, fullTextW, hBoxTopVis + hAsc, tLineH, maxTLines, photoRect, u);
+          ctx.font = buildCanvasFontString('body', bFontSz, u);
+          const bAfterTitleTestY = hBoxTopVis + hAsc + tLayoutTest.length * tLineH + minGap;
+          const bLayoutTest = layoutTextAroundPhoto(ctx, toMarathiDigits(mainEv.desc), fullTextX, fullTextW, bAfterTitleTestY, bLineH, maxBLines, photoRect, u);
+
+          const hDescPad = Math.round(bFontSz * u * 0.22);
+          const hSpanNoGap = (tLayoutTest.length * tLineH) + ((Math.max(1, bLayoutTest.length) - 1) * bLineH) + hAsc + hDescPad;
 
           let startY = hBoxTopVis + hAsc;
           let titleBodyGap = minGap;
@@ -5633,20 +5826,28 @@
             titleBodyGap = Math.max(minGap, Math.min(Math.round(52 * u), (hBoxBotVis - hBoxTopVis) - hSpanNoGap));
           }
 
-          ctx.fillStyle = '#b45309';
           ctx.font = buildCanvasFontString('title', tFontSz, u);
-          const afterTitleY = drawStyledAlignedText(ctx, toMarathiDigits(mainEv.title), textX, startY, textW, tLineH, {
-            align: state.titleAlign,
-            maxLines: autoMeasured ? 4 : 3,
-            underline: state.titleUnderline
+          const tLayout = layoutTextAroundPhoto(ctx, toMarathiDigits(mainEv.title), fullTextX, fullTextW, startY, tLineH, maxTLines, photoRect, u);
+          ctx.fillStyle = '#b45309';
+          tLayout.forEach((ln) => {
+            drawStyledAlignedText(ctx, ln.text, ln.x, ln.y, ln.w, tLineH, {
+              align: state.titleAlign,
+              maxLines: 1,
+              underline: state.titleUnderline
+            });
           });
 
-          ctx.fillStyle = pal.text;
+          const bodyStartY = startY + tLayout.length * tLineH + titleBodyGap;
           ctx.font = buildCanvasFontString('body', bFontSz, u);
-          drawStyledAlignedText(ctx, toMarathiDigits(mainEv.desc), textX, afterTitleY + titleBodyGap, textW, bLineH, {
-            align: state.bodyAlign,
-            maxLines: autoMeasured ? 6 : 4,
-            underline: state.bodyUnderline
+          const bLayout = layoutTextAroundPhoto(ctx, toMarathiDigits(mainEv.desc), fullTextX, fullTextW, bodyStartY, bLineH, maxBLines, photoRect, u);
+          ctx.fillStyle = pal.text;
+          bLayout.forEach((ln, idx) => {
+            const effAlign = (state.bodyAlign === 'justify' && idx === bLayout.length - 1) ? 'left' : state.bodyAlign;
+            drawStyledAlignedText(ctx, ln.text, ln.x, ln.y, ln.w, bLineH, {
+              align: effAlign,
+              maxLines: 1,
+              underline: state.bodyUnderline
+            });
           });
         }
 
@@ -5913,8 +6114,8 @@
             const activeImg = img1 || img2;
             const maxCenterW = innerW - Math.round(48 * u);
             let dSize = isFest
-              ? Math.min(maxCenterW, Math.max(pSize * 1.45, Math.round(360 * u)), Math.round(bodyAvailH * 0.56))
-              : Math.min(maxCenterW, Math.max(pSize * 1.15, Math.round(200 * u)), Math.round(bodyAvailH * 0.54));
+              ? Math.min(maxCenterW, Math.max(pSize * 1.45, Math.round(360 * u)), Math.round(bodyAvailH * 0.58))
+              : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (hasProseAndPoem && !isFest) {
               // In Prose + Poem mode, reserve photo to draw beside the Poem zone so Prose spans full width!
@@ -6059,7 +6260,7 @@
           const pSide = window._pendingPoemSidePhoto;
           if (pSide && pSide.activeImg) {
             const availZoneH = Math.max(Math.round(180 * u), bdayMaxBottomY - nextTextY);
-            const sideD = Math.min(pSide.dSize, Math.round(330 * u), Math.round(innerW * 0.36), Math.round(availZoneH * 0.92));
+            const sideD = Math.min(pSide.dSize, Math.round(480 * u), Math.round(innerW * 0.48), Math.round(availZoneH * 1.05));
             const sideGap = Math.round(24 * u);
             let spx = innerX + Math.round(32 * u) + sideD / 2;
             let spy = nextTextY + Math.max(sideD / 2, Math.round(availZoneH / 2));
@@ -6448,6 +6649,7 @@
       });
 
       syncContextualBannerQuote(true);
+      if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls();
       updateSenderAndProfileUI();
       saveState();
       drawBanner();
@@ -6603,14 +6805,26 @@
       if (hts) hts.value = String(state.heroTitleSizePct || 100);
       const hbs = document.getElementById('heroBodySizeQuickSelect');
       if (hbs) hbs.value = String(state.heroBodySizePct || 100);
-      const bhs = document.getElementById('bannerBottomHeroSizeSlider');
-      if (bhs) bhs.value = String(state.dvHeroSize || 150);
-      const bhsv = document.getElementById('bannerBottomHeroSizeVal');
-      if (bhsv) bhsv.textContent = `${toMarathiDigits(state.dvHeroSize || 150)} px`;
-      const bhp = document.getElementById('bannerBottomHeroPosSelect');
-      if (bhp) bhp.value = state.dvHeroPos || 'right';
-      const bhsh = document.getElementById('bannerBottomHeroShapeSelect');
-      if (bhsh) bhsh.value = state.dvHeroShape || 'rounded';
+      window.syncBottomQuickPhotoControls = function() {
+        const bhs = document.getElementById('bannerBottomHeroSizeSlider');
+        const bhsv = document.getElementById('bannerBottomHeroSizeVal');
+        const bhp = document.getElementById('bannerBottomHeroPosSelect');
+        const bhsh = document.getElementById('bannerBottomHeroShapeSelect');
+        if (state.mode === 'birthday') {
+          const sz = Math.max(110, Math.min(650, parseInt(state.recipientPhotoSize, 10) || 185));
+          if (bhs) { bhs.min = '110'; bhs.max = '650'; bhs.value = String(sz); }
+          if (bhsv) bhsv.textContent = `${toMarathiDigits(sz)} px`;
+          if (bhp) bhp.value = state.recipientPhotoPos || 'right';
+          if (bhsh) bhsh.value = state.recipientPhotoShape || 'rounded';
+        } else {
+          const sz = Math.max(90, Math.min(320, parseInt(state.dvHeroSize, 10) || 150));
+          if (bhs) { bhs.min = '90'; bhs.max = '320'; bhs.value = String(sz); }
+          if (bhsv) bhsv.textContent = `${toMarathiDigits(sz)} px`;
+          if (bhp) bhp.value = state.dvHeroPos || 'right';
+          if (bhsh) bhsh.value = state.dvHeroShape || 'rounded';
+        }
+      };
+      syncBottomQuickPhotoControls();
       const bqLbl = document.querySelector('label[for="bannerQuoteInput"]');
       if (bqLbl) bqLbl.textContent = `${getContextualQuoteBadge()} (बॅनर व मेसेजसाठी)`;
       renderBannerQuoteChoices();
@@ -7239,14 +7453,15 @@
           showToast('🖼️ मुख्य दिनविशेष फोटो कमाल साईझवर सेट केला!');
           return;
         }
-        state.recipientPhotoSize = 900;
+        state.recipientPhotoSize = 620;
         state.recipientPhotoPos = 'center';
         state.recipientCustomX = null;
         state.recipientCustomY = null;
         const sl = document.getElementById('recipientPhotoSize');
         const posEl = document.getElementById('recipientPhotoPos');
-        if (sl) sl.value = '900';
+        if (sl) sl.value = '620';
         if (posEl) posEl.value = 'center';
+        if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls();
         saveState();
         drawBanner();
         showToast('🖼️ फोटो पूर्ण बॅनर साईझवर सेट केला!');
@@ -7365,9 +7580,9 @@
       document.getElementById('btnClearRecipientPhoto').addEventListener('click', () => { state.recipientPhotoData = ''; state.recipientPhotoOrigData = ''; updateAllPhotoPreviewsUI(); saveState(); drawBanner(); });
       document.getElementById('btnClearRecipientPhoto2').addEventListener('click', () => { state.recipientPhoto2Data = ''; state.recipientPhoto2OrigData = ''; updateAllPhotoPreviewsUI(); saveState(); drawBanner(); });
 
-      document.getElementById('recipientPhotoShape').addEventListener('change', (e) => { state.recipientPhotoShape = e.target.value; updateAllPhotoPreviewsUI(); saveState(); drawBanner(); });
-      document.getElementById('recipientPhotoPos').addEventListener('change', (e) => { state.recipientPhotoPos = e.target.value; state.recipientCustomX = null; state.recipientCustomY = null; saveState(); drawBanner(); });
-      document.getElementById('recipientPhotoSize').addEventListener('input', (e) => { state.recipientPhotoSize = parseInt(e.target.value, 10); saveState(); drawBanner(); });
+      document.getElementById('recipientPhotoShape').addEventListener('change', (e) => { state.recipientPhotoShape = e.target.value; updateAllPhotoPreviewsUI(); if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls(); saveState(); drawBanner(); });
+      document.getElementById('recipientPhotoPos').addEventListener('change', (e) => { state.recipientPhotoPos = e.target.value; state.recipientCustomX = null; state.recipientCustomY = null; if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls(); saveState(); drawBanner(); });
+      document.getElementById('recipientPhotoSize').addEventListener('input', (e) => { state.recipientPhotoSize = parseInt(e.target.value, 10); if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls(); saveState(); drawBanner(); });
 
       document.getElementById('btnCropRecipientPhoto').addEventListener('click', () => openPhotoCropper('recipient1'));
       document.getElementById('btnCropRecipientPhotoAlt').addEventListener('click', () => openPhotoCropper('recipient1'));
@@ -7579,34 +7794,71 @@
       if (hbsEl) hbsEl.addEventListener('change', (e) => { state.heroBodySizePct = parseInt(e.target.value, 10) || 100; saveState(); drawBanner(); });
       const bhsEl = document.getElementById('bannerBottomHeroSizeSlider');
       if (bhsEl) bhsEl.addEventListener('input', (e) => {
-        state.dvHeroSize = parseInt(e.target.value, 10) || 150;
+        const v = parseInt(e.target.value, 10) || 150;
         const valEl = document.getElementById('bannerBottomHeroSizeVal');
-        if (valEl) valEl.textContent = `${toMarathiDigits(state.dvHeroSize)} px`;
-        const topSlider = document.getElementById('dvHeroSizeSlider');
-        if (topSlider) topSlider.value = String(state.dvHeroSize);
+        if (valEl) valEl.textContent = `${toMarathiDigits(v)} px`;
+        if (state.mode === 'birthday') {
+          state.recipientPhotoSize = v;
+          const topRec = document.getElementById('recipientPhotoSize');
+          if (topRec) topRec.value = String(v);
+        } else {
+          state.dvHeroSize = v;
+          const topSlider = document.getElementById('dvHeroSizeSlider');
+          if (topSlider) topSlider.value = String(v);
+        }
         saveState(); drawBanner();
       });
       const bhpEl = document.getElementById('bannerBottomHeroPosSelect');
       if (bhpEl) bhpEl.addEventListener('change', (e) => {
-        state.dvHeroPos = e.target.value;
-        state.dvHeroCustomX = null;
-        state.dvHeroCustomY = null;
-        const topPos = document.getElementById('dvHeroPosSelect');
-        if (topPos) topPos.value = state.dvHeroPos;
+        const v = e.target.value;
+        if (state.mode === 'birthday') {
+          state.recipientPhotoPos = v;
+          state.recipientCustomX = null;
+          state.recipientCustomY = null;
+          const topRecPos = document.getElementById('recipientPhotoPos');
+          if (topRecPos) topRecPos.value = v;
+        } else {
+          state.dvHeroPos = v;
+          state.dvHeroCustomX = null;
+          state.dvHeroCustomY = null;
+          const topPos = document.getElementById('dvHeroPosSelect');
+          if (topPos) topPos.value = v;
+        }
         saveState(); drawBanner();
       });
       const bhshEl = document.getElementById('bannerBottomHeroShapeSelect');
       if (bhshEl) bhshEl.addEventListener('change', (e) => {
-        state.dvHeroShape = e.target.value;
-        const topShape = document.getElementById('dvHeroShapeSelect');
-        if (topShape) topShape.value = state.dvHeroShape;
+        const v = e.target.value;
+        if (state.mode === 'birthday') {
+          state.recipientPhotoShape = v;
+          const topRecSh = document.getElementById('recipientPhotoShape');
+          if (topRecSh) topRecSh.value = v;
+          updateAllPhotoPreviewsUI();
+        } else {
+          state.dvHeroShape = v;
+          const topShape = document.getElementById('dvHeroShapeSelect');
+          if (topShape) topShape.value = v;
+        }
         saveState(); drawBanner();
       });
 
-      // Drag Hero Photo on Main Banner Canvas
+      // Drag & Two-Finger Pinch-to-Resize Hero Photo on Main Banner Canvas
       const bCanvas = document.getElementById('bannerCanvas');
       let draggingBannerPhoto = false;
+      let pinchingBannerPhoto = false;
+      let pinchStartDist = 0;
+      let pinchStartSize = 185;
       const onBannerDragStart = (e) => {
+        if (e.touches && e.touches.length === 2 && _activeHeroDragRect) {
+          pinchingBannerPhoto = true;
+          draggingBannerPhoto = false;
+          pinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          pinchStartSize = state.mode === 'birthday' ? (state.recipientPhotoSize || 185) : (state.dvHeroSize || 150);
+          return;
+        }
         if (!_activeHeroDragRect) return;
         const rect = bCanvas.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -7616,6 +7868,28 @@
         if (Math.hypot(bx - _activeHeroDragRect.cx, by - _activeHeroDragRect.cy) <= _activeHeroDragRect.r + 35) draggingBannerPhoto = true;
       };
       const onBannerDragMove = (e) => {
+        if (pinchingBannerPhoto && e.touches && e.touches.length === 2) {
+          if (e.cancelable) e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const scale = dist / Math.max(12, pinchStartDist);
+          if (state.mode === 'birthday') {
+            const nextSz = Math.max(110, Math.min(650, Math.round(pinchStartSize * scale)));
+            state.recipientPhotoSize = nextSz;
+            const topRec = document.getElementById('recipientPhotoSize');
+            if (topRec) topRec.value = String(nextSz);
+          } else {
+            const nextSz = Math.max(90, Math.min(320, Math.round(pinchStartSize * scale)));
+            state.dvHeroSize = nextSz;
+            const topSl = document.getElementById('dvHeroSizeSlider');
+            if (topSl) topSl.value = String(nextSz);
+          }
+          if (typeof syncBottomQuickPhotoControls === 'function') syncBottomQuickPhotoControls();
+          drawBanner();
+          return;
+        }
         if (!draggingBannerPhoto) return;
         if (e.cancelable) e.preventDefault();
         const rect = bCanvas.getBoundingClientRect();
@@ -7627,7 +7901,13 @@
         else if (state.mode === 'birthday') { state.recipientCustomX = normX; state.recipientCustomY = normY; }
         drawBanner();
       };
-      const onBannerDragEnd = () => { if (draggingBannerPhoto) { draggingBannerPhoto = false; saveState(); } };
+      const onBannerDragEnd = (e) => {
+        if (pinchingBannerPhoto && (!e || !e.touches || e.touches.length < 2)) {
+          pinchingBannerPhoto = false;
+          saveState();
+        }
+        if (draggingBannerPhoto) { draggingBannerPhoto = false; saveState(); }
+      };
       bCanvas.addEventListener('mousedown', onBannerDragStart);
       window.addEventListener('mousemove', onBannerDragMove);
       window.addEventListener('mouseup', onBannerDragEnd);
