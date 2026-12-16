@@ -147,9 +147,14 @@
           <span id="liveTotalReviewsCount" class="font-extrabold text-stone-800">३</span>
         </span>
       </div>
-      <button id="btnOpenFeedbackModal" type="button" class="shrink-0 rounded-xl bg-amber-700 px-2.5 py-1 text-[10px] font-extrabold text-white shadow-sm hover:bg-amber-800 transition sm:px-3 sm:py-1.5 sm:text-xs">
-        ⭐ रेटिंग / अभिप्राय द्या
-      </button>
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button id="btnCreatorQuickSwitch" type="button" class="hidden shrink-0 rounded-xl border border-emerald-400 bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold text-emerald-950 shadow-sm hover:bg-emerald-200 transition sm:px-3 sm:py-1.5 sm:text-xs" title="निर्माता मोड चालू/बंद करा (फक्त तुमच्या डिव्हाइसवर दिसणारे बटण)">
+          🔓 निर्माता मोड: चालू
+        </button>
+        <button id="btnOpenFeedbackModal" type="button" class="shrink-0 rounded-xl bg-amber-700 px-2.5 py-1 text-[10px] font-extrabold text-white shadow-sm hover:bg-amber-800 transition sm:px-3 sm:py-1.5 sm:text-xs">
+          ⭐ रेटिंग / अभिप्राय द्या
+        </button>
+      </div>
     </div>
 
     <!-- ==================== TAB 1: CREATE ==================== -->
@@ -625,6 +630,19 @@
           <div>
             <label for="bdayWishText" class="mb-1 block text-xs font-bold text-stone-600">शुभेच्छा / अभिवादन / श्रद्धांजली मजकूर (आवश्यक असल्यास संपादित करा)</label>
             <textarea id="bdayWishText" rows="3" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-2.5 text-sm leading-relaxed text-stone-800" placeholder="आपणास उदंड आयुष्य, उत्तम आरोग्य व सुख-समृद्धी लाभो हीच सदिच्छा!"></textarea>
+          </div>
+
+          <!-- GOOGLE CALENDAR ANNUAL REMINDER / ALARM -->
+          <div id="bdayCalendarReminderWrap" class="rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-teal-50/60 to-white p-2.5 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold text-emerald-950">⏰ दरवर्षी आठवण व Google Calendar अलार्म</p>
+                <p class="text-[10px] text-stone-600">वाढदिवस, पुण्यतिथी, जयंती, स्मृतिदिन किंवा लग्नाचा वाढदिवस कायमस्वरूपी जतन करा — दरवर्षी या तारखेला सकाळी ८:०० वा. अलार्म/रिमाइंडर मिळेल.</p>
+              </div>
+              <button id="btnAddBdayGoogleCalendar" type="button" class="shrink-0 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-800 active:scale-95 transition">
+                📅 Google Calendar मध्ये नोंद करा
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1308,7 +1326,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.083</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.084</span>
       </div>
     </div>
   </footer>
@@ -1489,7 +1507,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.083</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.084</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1754,7 +1772,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.083';
+    const APP_VERSION = 'V1.084';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -7235,7 +7253,7 @@ code or content is strictly prohibited.</pre>
         quote: '॥ गणपती बाप्पा मोरया! माघी गणेश जयंतीच्या मंगलमय शुभेच्छा! ॥',
         reason: 'माघ शुद्ध चतुर्थीस श्री गणेशाचा जन्म झाला असे मानून ही जयंती भक्तीभावाने साजरी केली जाते.',
         history: 'अष्टविनायक व पेशवेकालीन परंपरेपासून महाराष्ट्रात माघी गणेशोत्सव अत्यंत श्रद्धेने साजरा होतो.',
-        science: 'थंडीच्या काळात तिळाचे लाडू व गुळाचा नैवेद्य शरीराला ऊर्जा व उष्णता देतो.',
+        science: 'माघ महिन्यातील कडाक्याच्या थंडीत शरीराची उष्णता टिकवण्यासाठी स्निग्ध व ऊर्जादायी आहार आवश्यक असतो; म्हणून या दिवशी तिळामधील नैसर्गिक तेल, कॅल्शियम व गुळातील लोहामुळे शरीराला ऊब व ताकद देणाऱ्या तिळगुळाचा नैवेद्य दाखवला जातो.',
         culture: 'गणेश मंदिरांमध्ये अभिषेक, महाआरती, अथर्वशीर्ष पठण व तिळाच्या लाडूंचा प्रसाद वाटला जातो.',
         maharashtra: 'मोरगाव, पाली, टिटवाळा, गणपतीपुळे व मुंबई-पुण्यातील गणेश मंदिरांत मोठा जन्मोत्सव साजरा होतो.'
       },
@@ -7305,7 +7323,7 @@ code or content is strictly prohibited.</pre>
         quote: '॥ सत्य, धर्म, मर्यादा आणि कर्तव्यनिष्ठेचा आदर्श म्हणजे प्रभू श्रीराम! ॥',
         reason: 'चैत्र शुद्ध नवमीस प्रभू श्रीरामांचा जन्म झाला; सत्य, वचनबद्धता व आदर्श राजधर्माचे स्मरण करण्यासाठी हा उत्सव साजरा होतो.',
         history: 'प्राचीन रामायण परंपरेपासून आणि संत रामदास स्वामी व संत एकनाथ महाराजांच्या काळापासून महाराष्ट्रात रामनवमी मोठ्या भक्तीने साजरी होते.',
-        science: 'चैत्र उन्हाळ्यात सुंठवडा व पन्हे प्रसादातून शरीराला थंडावा व पचनशक्तीला बळ मिळते.',
+        science: 'चैत्र महिन्यात उन्हाळ्याची तीव्रता वाढल्याने शरीरातील पाणी कमी होते व पचन बिघडण्याची शक्यता असते; म्हणून या सणाला कैरीचे पन्हे (थंडावा व इलेक्ट्रोलाइट्ससाठी) आणि सुंठवडा (पचनशक्ती सुधारण्यासाठी) प्रसाद म्हणून देण्याची वैज्ञानिक परंपरा आहे.',
         culture: 'मंदिरांमध्ये कीर्तन, रामजन्माचा पाळणा आणि महाप्रसादाचे आयोजन केले जाते.',
         maharashtra: 'नाशिक (काळाराम मंदिर), सज्जनगड, चाफळ व गावोगावच्या राम मंदिरांत रामजन्मोत्सव मोठ्या उत्साहात साजरा होतो.'
       },
@@ -7585,7 +7603,7 @@ code or content is strictly prohibited.</pre>
         quote: '॥ पांडुरंग हरी, वासुदेव हरी — भक्तिरसात न्हाऊन निघणारी कार्तिकी वारी! ॥',
         reason: 'कार्तिक शुद्ध एकादशीस चातुर्मास समाप्त होतो आणि सर्व शुभ कार्यांना प्रारंभ होतो.',
         history: 'आषाढीप्रमाणेच कार्तिकी एकादशीस पंढरपूर व आळंदी येथे संतांच्या पादुकांचा व वारकऱ्यांचा भव्य सोहळा भरतो.',
-        science: 'ऋतू बदलाच्या काळात उपवास व सात्त्विक आहार पचनसंस्थेचे संतुलन राखतो.',
+        science: 'कार्तिकी एकादशी ही पावसाळा संपून हिवाळा सुरू होण्याच्या संधीकाळात येते; या ऋतू बदलात पचनसंस्थेवर ताण येऊ नये म्हणून हलका उपवास व सात्त्विक फलाहार करून शरीराला शुद्ध व संतुलित ठेवण्याचा वैज्ञानिक उद्देश आहे.',
         culture: 'विठ्ठल मंदिरांत महापूजा, कीर्तन, जागर व आळंदी यात्रेची लगबग असते.',
         maharashtra: 'पंढरपूर व आळंदी (संत ज्ञानेश्वर महाराज संजीवन समाधी सोहळा तयारी) येथे लाखो भाविक एकत्र येतात.'
       },
@@ -7635,7 +7653,7 @@ code or content is strictly prohibited.</pre>
         quote: '॥ नवीन धान्याचा गोडवा आणि कणकेच्या दिव्यांचा प्रकाश म्हणजे नागदिवाळी! ॥',
         reason: 'मार्गशीर्ष शुद्ध पंचमीस खरीप हंगामातील नवीन धान्याचा नैवेद्य अर्पण करून नागदेवता व कुलदैवताचे पूजन केले जाते.',
         history: 'विदर्भ व महाराष्ट्राच्या अनेक भागांत शेती व निसर्ग संरक्षणाशी जोडलेली ही पारंपरिक लोकसंस्कृती आहे.',
-        science: 'नवीन पिकांचे स्वागत व कणिक-गुळाच्या दिव्यांचा नैवेद्य हिवाळ्यात शरीराला पौष्टिक ऊर्जा देतो.',
+        science: 'मार्गशीर्ष थंडीत शेतातील नवीन धान्य घरी आल्यावर कणिक, गूळ व तुपाचे गोड दिवे बनवले जातात; कणकेतील कर्बोदके, गुळातील लोह आणि तुपामुळे हिवाळ्यात शरीराला दीर्घकाळ ऊर्जा व उष्णता मिळते.',
         culture: 'कणकेचे किंवा पुरणाचे नागदिवे लावून कुलदैवताची व नागदेवतेची पूजा केली जाते.',
         maharashtra: 'विशेषतः विदर्भात नागपूर, अमरावती, अकोला व वर्धा परिसरात नागदिवाळी मोठ्या श्रद्धेने साजरी होते.'
       },
@@ -7645,7 +7663,7 @@ code or content is strictly prohibited.</pre>
         quote: '॥ सदानंदाचा येळकोट! कुलदैवत श्री खंडेरायाच्या नावानं चांगभलं! ॥',
         reason: 'मार्गशीर्ष शुद्ध प्रतिपदेपासून षष्ठीपर्यंत चालणाऱ्या खंडोबाच्या सहा दिवसांच्या नवरात्रोत्सवाची (षड्रात्रोत्सव) चंपाषष्ठीला सांगता होते.',
         history: 'मल्हारी मार्तंड (खंडोबा) यांनी मणी व मल्ल राक्षसांचा संहार करून लोककल्याण केले, त्या विजयाची ही परंपरा आहे.',
-        science: 'वांग्याचे भरीत, बाजरीची भाकरी व कांद्याची पात हिवाळ्यात शरीराला उष्णता व रोगप्रतिकारक शक्ती देते.',
+        science: 'चातुर्मासातील चार पावसाळी महिन्यांत पचनशक्ती मंदावते म्हणून वांगे व कांदा वर्ज्य मानले जातात. मार्गशीर्ष थंडीत चंपाषष्ठीला हे पदार्थ पुन्हा आहारात घेतले जातात — बाजरीची भाकरी, वांग्याचे भरीत व कांद्याची पात उष्णतावर्धक असल्याने हिवाळ्यात शरीराला ऊब व रोगप्रतिकारक शक्ती मिळते.',
         culture: 'देवघरात घट उठवून भंडाऱ्याची उधळण, तळी भरणे आणि वांग्याचे भरीत-भाकरीचा नैवेद्य अर्पण केला जातो.',
         maharashtra: 'जेजुरी, पाली, निमगाव दावडी व महाराष्ट्रातील लाखो घरांत कुलदैवत खंडेरायाचा उत्सव साजरा होतो.'
       },
@@ -8315,6 +8333,7 @@ code or content is strictly prohibited.</pre>
       bdayRole: '',
       selectedTraits: [],
       creatorModeUnlocked: false,
+      creatorDeviceAuthorized: false,
       wishTone: 'auto',
       wishStyle: 'prose',
       wishVariantIdx: 0,
@@ -8364,6 +8383,11 @@ code or content is strictly prohibited.</pre>
         }
       } catch (e) {}
 
+      try {
+        if (state.creatorModeUnlocked || localStorage.getItem('rdsp_creator_device_auth_v1') === '1') {
+          state.creatorDeviceAuthorized = true;
+        }
+      } catch (e) {}
       if (!state.v1039PublicProfileMigrated) {
         if (state.senderName === 'श्री. रमेश पाटील' && state.senderRole === 'पुणे') {
           state.senderName = '';
@@ -9021,6 +9045,8 @@ code or content is strictly prohibited.</pre>
       if (photoDesc && isFest) {
         photoDesc.textContent = 'सणाशी संबंधित देवतेचे चित्र, रांगोळी किंवा सणाचा फोटो ऐच्छिकरीत्या जोडू शकता.';
       }
+      const calWrap = document.getElementById('bdayCalendarReminderWrap');
+      if (calWrap) calWrap.classList.toggle('hidden', isFest || state.bdayOccasion === 'congrats');
       const badge = document.getElementById('festivalCountBadge');
       if (badge) badge.textContent = `${toMarathiDigits(MAHARASHTRA_FESTIVALS_DB.length)} सण उपलब्ध`;
     }
@@ -9086,11 +9112,12 @@ code or content is strictly prohibited.</pre>
       state.bdayFestivalId = festId;
       const fest = getSelectedFestivalObj();
       const allFestNames = MAHARASHTRA_FESTIVALS_DB.map(f => f.name);
-      if (!state.bdayName || allFestNames.includes(state.bdayName.trim())) {
-        state.bdayName = fest.name;
-        const nameEl = document.getElementById('bdayName');
-        if (nameEl) nameEl.value = state.bdayName;
+      if (state.bdayName && !allFestNames.includes(state.bdayName.trim())) {
+        state.lastPersonBdayName = state.bdayName;
       }
+      state.bdayName = fest.name;
+      const nameEl = document.getElementById('bdayName');
+      if (nameEl) nameEl.value = state.bdayName;
       state.bdayRole = '';
       const roleEl = document.getElementById('bdayRole');
       if (roleEl) roleEl.value = '';
@@ -11905,7 +11932,7 @@ code or content is strictly prohibited.</pre>
 
       // ================= MODE 3: BIRTHDAY / ANNIVERSARY / JAYANTI / TRIBUTE =================
       if (state.mode === 'birthday') {
-        const effectiveRecipientShape = state.creatorModeUnlocked ? (effectiveRecipientShape || 'rounded') : 'rounded';
+        const effectiveRecipientShape = state.creatorModeUnlocked ? (state.recipientPhotoShape || 'rounded') : 'rounded';
         ctx.save();
         ctx.fillStyle = pal.card;
         ctx.beginPath();
@@ -12883,7 +12910,7 @@ code or content is strictly prohibited.</pre>
         const entered = normalizePinDigits(document.getElementById('aboutPinInput').value);
         const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
         if (entered && sha256Hex(entered) === activeHash) {
-          state.creatorModeUnlocked = true; saveState(); if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI(); openAboutCreatorModal(true);
+          state.creatorModeUnlocked = true; state.creatorDeviceAuthorized = true; try { localStorage.setItem('rdsp_creator_device_auth_v1', '1'); } catch (e) {} saveState(); if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI(); openAboutCreatorModal(true);
         } else {
           document.getElementById('aboutPinError').classList.remove('hidden');
         }
@@ -13446,6 +13473,32 @@ code or content is strictly prohibited.</pre>
         drawBanner();
         generateWhatsAppMessage();
       });
+      const btnCal = document.getElementById('btnAddBdayGoogleCalendar');
+      if (btnCal) {
+        btnCal.addEventListener('click', () => {
+          const personName = (state.bdayName || '').trim() || 'विशेष व्यक्ती';
+          const roleNote = (state.bdayRole || '').trim();
+          const occLabels = {
+            birthday: '🎂 वाढदिवस',
+            anniversary: '💍 लग्नाचा वाढदिवस',
+            jayanti: '🙏 जयंती',
+            punyatithi: '🪔 पुण्यतिथी / स्मृतिदिन',
+            tribute: '🕊️ स्मृतिदिन / श्रद्धांजली'
+          };
+          const occTitle = occLabels[state.bdayOccasion] || '📅 विशेष स्मरणदिन';
+          const title = `${occTitle}: ${personName}`;
+          const iso = (state.dateISO || getTodayISO()).slice(0, 10).replace(/-/g, '');
+          const datesParam = `${iso}T080000/${iso}T083000`;
+          const detailsParts = [
+            `${occTitle} — ${personName}${roleNote ? ' (' + roleNote + ')' : ''}`,
+            state.bdayWishText ? `संदेश: ${state.bdayWishText}` : '',
+            'दरवर्षी सकाळी ८:०० वाजता आठवण / अलार्म • दिनविशेष व शुभेच्छा स्टुडिओ (RDSP)'
+          ].filter(Boolean);
+          const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${datesParam}&recur=${encodeURIComponent('RRULE:FREQ=YEARLY')}&details=${encodeURIComponent(detailsParts.join('\n\n'))}`;
+          window.open(calUrl, '_blank', 'noopener,noreferrer');
+          showToast('📅 Google Calendar उघडत आहे — Save दाबल्यावर दरवर्षी या तारखेला अलार्म/रिमाइंडर मिळेल!');
+        });
+      }
       const triggerFullBannerPhoto = () => {
         if (state.mode === 'dinvishesh') {
           state.dvHeroSize = 320;
@@ -13495,9 +13548,9 @@ code or content is strictly prohibited.</pre>
         } else {
           const allFestNames = MAHARASHTRA_FESTIVALS_DB.map(f => f.name);
           if (state.bdayName && allFestNames.includes(state.bdayName.trim())) {
-            state.bdayName = '';
+            state.bdayName = state.lastPersonBdayName || '';
             const nameEl = document.getElementById('bdayName');
-            if (nameEl) nameEl.value = '';
+            if (nameEl) nameEl.value = state.bdayName;
           }
           if (state.recipientPhotoIsAutoFestival || (state.festivalSelectedPhotos && state.festivalSelectedPhotos.length)) {
             state.festivalSelectedPhotos = [];
@@ -13980,7 +14033,23 @@ code or content is strictly prohibited.</pre>
       // Creator Mode Toggle Button & Creator-Only Font Controls Visibility
       const updateCreatorModeBtnUI = () => {
         const btn = document.getElementById('btnCreatorModeToggle');
+        const qBtn = document.getElementById('btnCreatorQuickSwitch');
         const unlocked = !!state.creatorModeUnlocked;
+        const deviceAuth = !!(state.creatorDeviceAuthorized || unlocked);
+        if (qBtn) {
+          if (deviceAuth) {
+            qBtn.classList.remove('hidden');
+            if (unlocked) {
+              qBtn.textContent = '🔓 निर्माता मोड: चालू';
+              qBtn.className = 'shrink-0 rounded-xl border border-emerald-400 bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold text-emerald-950 shadow-sm hover:bg-emerald-200 transition sm:px-3 sm:py-1.5 sm:text-xs';
+            } else {
+              qBtn.textContent = '🔒 सामान्य मोड (निर्माता चालू करा)';
+              qBtn.className = 'shrink-0 rounded-xl border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-[10px] font-extrabold text-indigo-950 shadow-sm hover:bg-indigo-100 transition sm:px-3 sm:py-1.5 sm:text-xs';
+            }
+          } else {
+            qBtn.classList.add('hidden');
+          }
+        }
         if (btn) {
           if (unlocked) {
             btn.textContent = '🔓 निर्माता मोड चालू (बॅनर: अनेक)';
@@ -14006,6 +14075,21 @@ code or content is strictly prohibited.</pre>
         }
       };
       updateCreatorModeBtnUI();
+      const quickSwitchBtn = document.getElementById('btnCreatorQuickSwitch');
+      if (quickSwitchBtn) {
+        quickSwitchBtn.addEventListener('click', () => {
+          if (state.creatorModeUnlocked) {
+            state.creatorModeUnlocked = false;
+            if (state.dvBannerIndices && state.dvBannerIndices.length > 1) state.dvBannerIndices = [state.dvBannerIndices[0]];
+            saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
+            showToast('🔒 सामान्य युजर मोड चालू (निर्माता स्विच बटण तुमच्या मोबाईलवर तसेच राहील)');
+          } else if (state.creatorDeviceAuthorized) {
+            state.creatorModeUnlocked = true;
+            saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); syncRemoteDailyDinvishesh(state.dateISO); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
+            showToast('🔓 निर्माता मोड पुन्हा चालू!');
+          }
+        });
+      }
 
       // Dinvishesh Banner Quick Switcher (Dropdown + Prev/Next)
       const renderBannerSwitcherBar = () => {
@@ -14251,6 +14335,8 @@ code or content is strictly prohibited.</pre>
           const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
           if (entered !== null && cleanPin && sha256Hex(cleanPin) === activeHash) {
             state.creatorModeUnlocked = true;
+            state.creatorDeviceAuthorized = true;
+            try { localStorage.setItem('rdsp_creator_device_auth_v1', '1'); } catch (e) {}
             saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); syncRemoteDailyDinvishesh(state.dateISO); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
             showToast('🔓 निर्माता मोड अनलॉक! आता प्रगत फॉन्ट सेटिंग्ज व ३–४+ दिनविशेष निवडता येतील.');
           } else if (entered !== null) {
