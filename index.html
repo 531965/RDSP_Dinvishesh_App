@@ -875,13 +875,24 @@
       <!-- Dinvishesh Banner Quick Switcher (Dropdown + Prev/Next) -->
       <div id="bannerQuickSwitcherBar" class="mx-auto mb-2.5 max-w-xl rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 p-2.5 shadow-sm space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <label for="bannerSwitcherSelect" class="text-[11px] font-extrabold text-amber-950">🎯 बॅनरसाठी एक दिनविशेष निवडा:</label>
+          <label id="bannerSwitcherLabel" for="bannerSwitcherSelect" class="text-[11px] font-extrabold text-amber-950">🎯 बॅनरसाठी एक दिनविशेष निवडा:</label>
           <span id="bannerSwitcherCounter" class="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">१ / १</span>
         </div>
         <div class="flex items-center gap-1.5">
           <button id="btnBannerPrevDv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">◀ मागील</button>
           <select id="bannerSwitcherSelect" class="min-w-0 flex-1 rounded-xl border-2 border-amber-400 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stone-900 focus:border-amber-600 focus:outline-none"></select>
           <button id="btnBannerNextDv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">पुढील ▶</button>
+        </div>
+        <div id="creatorMultiBannerExtrasBox" class="hidden rounded-xl border border-emerald-300 bg-white/95 p-2 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[11px] font-extrabold text-emerald-950">✨ बाकीचे इतर दिनविशेष निवडा (एकापेक्षा जास्त):</span>
+            <div class="flex items-center gap-1.5">
+              <span id="creatorExtrasCountBadge" class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-900">इतर: ० | एकूण: १</span>
+              <button id="btnClearCreatorExtras" type="button" class="rounded-md border border-stone-300 bg-stone-50 px-1.5 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-stone-100">↺ काढा</button>
+            </div>
+          </div>
+          <div id="creatorExtrasCategoryBar" class="flex flex-wrap gap-1 border-b border-emerald-200 pb-1.5"></div>
+          <div id="creatorExtrasList" class="max-h-52 space-y-2 overflow-y-auto pr-0.5"></div>
         </div>
       </div>
 
@@ -1326,7 +1337,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.084</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.086</span>
       </div>
     </div>
   </footer>
@@ -1507,7 +1518,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.084</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.086</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1772,7 +1783,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.084';
+    const APP_VERSION = 'V1.086';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -12468,7 +12479,7 @@ code or content is strictly prohibited.</pre>
       if (senderInfo.role) lines.push(senderInfo.role);
       if (state.includeAppLinkInMessage !== false) {
         lines.push('');
-        lines.push('📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा:*');
+        lines.push('📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*');
         lines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
       }
 
@@ -12509,6 +12520,11 @@ code or content is strictly prohibited.</pre>
           pLines.push('');
           pLines.push(`*${senderInfo.prefix} :* 🙏🙏`);
           if (senderInfo.mainLine) pLines.push(`*${senderInfo.mainLine}*`);
+          if (state.includeAppLinkInMessage !== false) {
+            pLines.push('');
+            pLines.push('📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*');
+            pLines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
+          }
           panchangTa.value = pLines.join('\n');
         }
       }
@@ -14107,6 +14123,12 @@ code or content is strictly prohibited.</pre>
         const counterEl = document.getElementById('bannerSwitcherCounter');
         const selEl = document.getElementById('bannerSwitcherSelect');
         if (counterEl) counterEl.textContent = `${toMarathiDigits(activeIdx + 1)} / ${toMarathiDigits(evs.length)}`;
+        const lblEl = document.getElementById('bannerSwitcherLabel');
+        if (lblEl) {
+          lblEl.textContent = state.creatorModeUnlocked
+            ? '🎯 बॅनर मुख्य दिनविशेष निवडा:'
+            : '🎯 बॅनरसाठी एक दिनविशेष निवडा:';
+        }
         if (selEl) {
           if (selEl.options.length !== evs.length) {
             selEl.innerHTML = '';
@@ -14119,7 +14141,132 @@ code or content is strictly prohibited.</pre>
           }
           selEl.value = String(activeIdx);
         }
+        const extrasBox = document.getElementById('creatorMultiBannerExtrasBox');
+        const extrasList = document.getElementById('creatorExtrasList');
+        const extrasBadge = document.getElementById('creatorExtrasCountBadge');
+        if (extrasBox) {
+          extrasBox.classList.toggle('hidden', !state.creatorModeUnlocked);
+        }
+        if (state.creatorModeUnlocked && extrasList) {
+          const extraSet = new Set((state.dvBannerIndices || []).slice(1));
+          const catBar = document.getElementById('creatorExtrasCategoryBar');
+          const activeCat = state.creatorExtrasActiveCat || 'all';
+          if (extrasBadge) {
+            const totalCnt = 1 + extraSet.size;
+            extrasBadge.textContent = `इतर: ${toMarathiDigits(extraSet.size)} | एकूण: ${toMarathiDigits(totalCnt)}`;
+          }
+
+          const getEvCatKey = (ev) => {
+            const raw = (ev.category || ev.catKey || '').trim();
+            if (raw === 'language_edu') return 'other';
+            if (DINVISHESH_CATEGORIES.some(c => c.key === raw)) return raw;
+            return inferCategoryKey(ev) || 'other';
+          };
+
+          const grouped = {};
+          DINVISHESH_CATEGORIES.forEach(c => { grouped[c.key] = []; });
+          evs.forEach((ev, idx) => {
+            if (idx === activeIdx) return;
+            const ck = getEvCatKey(ev);
+            if (!grouped[ck]) grouped[ck] = [];
+            grouped[ck].push({ ev, idx });
+          });
+
+          if (catBar) {
+            catBar.innerHTML = '';
+            const totalAvail = evs.length - (evs[activeIdx] ? 1 : 0);
+            const allTab = document.createElement('button');
+            allTab.type = 'button';
+            allTab.className = activeCat === 'all'
+              ? 'rounded-full bg-emerald-700 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm'
+              : 'rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-emerald-50';
+            allTab.textContent = `सर्व (${toMarathiDigits(totalAvail)})`;
+            allTab.addEventListener('click', () => {
+              state.creatorExtrasActiveCat = 'all';
+              renderBannerSwitcherBar();
+            });
+            catBar.appendChild(allTab);
+
+            DINVISHESH_CATEGORIES.forEach(cat => {
+              const items = grouped[cat.key] || [];
+              if (!items.length) return;
+              const selInCat = items.filter(it => extraSet.has(it.idx)).length;
+              const shortLbl = cat.label.replace(/\s*\([^)]*\)/g, '');
+              const tab = document.createElement('button');
+              tab.type = 'button';
+              tab.className = activeCat === cat.key
+                ? 'rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm'
+                : (selInCat > 0
+                  ? 'rounded-full border border-emerald-500 bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950'
+                  : 'rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-amber-50');
+              tab.textContent = `${shortLbl} (${toMarathiDigits(items.length)})${selInCat > 0 ? ' ✓' + toMarathiDigits(selInCat) : ''}`;
+              tab.addEventListener('click', () => {
+                state.creatorExtrasActiveCat = cat.key;
+                renderBannerSwitcherBar();
+              });
+              catBar.appendChild(tab);
+            });
+          }
+
+          extrasList.innerHTML = '';
+          const catsToShow = activeCat === 'all'
+            ? DINVISHESH_CATEGORIES.filter(c => (grouped[c.key] || []).length > 0)
+            : DINVISHESH_CATEGORIES.filter(c => c.key === activeCat && (grouped[c.key] || []).length > 0);
+
+          catsToShow.forEach(cat => {
+            const items = grouped[cat.key] || [];
+            if (!items.length) return;
+            const sec = document.createElement('div');
+            sec.className = 'space-y-1';
+            const hdr = document.createElement('div');
+            hdr.className = 'text-[10px] font-extrabold text-amber-950 border-b border-amber-100 pb-0.5';
+            hdr.textContent = `${cat.label} (${toMarathiDigits(items.length)})`;
+            sec.appendChild(hdr);
+
+            const wrap = document.createElement('div');
+            wrap.className = 'flex flex-wrap gap-1';
+            items.forEach(({ ev, idx }) => {
+              const isSel = extraSet.has(idx);
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = isSel
+                ? 'inline-flex items-center gap-1 rounded-lg border-2 border-emerald-600 bg-emerald-100 px-2 py-1 text-left text-[10px] font-extrabold text-emerald-950 shadow-sm transition'
+                : 'inline-flex items-center gap-1 rounded-lg border border-stone-300 bg-stone-50 px-2 py-1 text-left text-[10px] font-bold text-stone-700 hover:border-amber-400 hover:bg-amber-50 transition';
+              const cleanTitle = toMarathiDigits(ev.title || '').slice(0, 44);
+              chip.textContent = `${isSel ? '☑️' : '☐'} ${toMarathiDigits(idx + 1)}. ${cleanTitle}${String(ev.title || '').length > 44 ? '…' : ''}`;
+              chip.addEventListener('click', () => {
+                const curExtras = (state.dvBannerIndices || []).slice(1).filter(i => i !== activeIdx && evs[i]);
+                if (curExtras.includes(idx)) {
+                  state.dvBannerIndices = [activeIdx, ...curExtras.filter(i => i !== idx)];
+                } else {
+                  state.dvBannerIndices = [activeIdx, ...curExtras, idx];
+                }
+                saveState();
+                renderDinvisheshList();
+                drawBanner();
+                generateWhatsAppMessage();
+                renderBannerSwitcherBar();
+              });
+              wrap.appendChild(chip);
+            });
+            sec.appendChild(wrap);
+            extrasList.appendChild(sec);
+          });
+        }
       };
+      document.getElementById('btnClearCreatorExtras')?.addEventListener('click', () => {
+        const evs = state.dvEvents || [];
+        const activeIdx = (state.dvBannerIndices && state.dvBannerIndices.length > 0 && evs[state.dvBannerIndices[0]])
+          ? state.dvBannerIndices[0]
+          : 0;
+        state.dvBannerIndices = evs.length ? [activeIdx] : [];
+        saveState();
+        renderDinvisheshList();
+        drawBanner();
+        generateWhatsAppMessage();
+        renderBannerSwitcherBar();
+        showToast('↺ इतर दिनविशेष काढून फक्त मुख्य दिनविशेष ठेवला आहे.');
+      });
       const selectBannerByIndex = (idx) => {
         document.getElementById('step2SendPanchangBanner')?.classList.add('hidden');
         const evs = state.dvEvents || [];
@@ -14448,11 +14595,25 @@ code or content is strictly prohibited.</pre>
         window.open(`https://wa.me/?text=${encodeURIComponent(ta.value)}`, '_blank');
       });
       document.getElementById('btnCopyCombinedMsg')?.addEventListener('click', () => {
-        const m = (document.getElementById('whatsappMessageTextarea')?.value || '').trim();
+        const rawM = (document.getElementById('whatsappMessageTextarea')?.value || '').trim();
         const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
-        const combined = p ? `${m}\n\n━━━━━━━━━━━━━━\n${p}` : m;
+        const mClean = p
+          ? rawM.replace(/\n*📲 \*असेच सुंदर दिनविशेष व शुभेच्छा बॅनर\/मेसेज बनवा(?: व ॲप इन्स्टॉल करा)?:\*\nhttps:\/\/531965\.github\.io\/RDSP_Dinvishesh_App\/\?install=1\s*$/, '').trim()
+          : rawM;
+        const pWithLink = (p && !p.includes('RDSP_Dinvishesh_App/?install=1') && state.includeAppLinkInMessage !== false)
+          ? `${p}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1`
+          : p;
+        const combined = pWithLink ? `${mClean}\n\n━━━━━━━━━━━━━━\n${pWithLink}` : mClean;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(combined).then(() => showToast('📋 मुख्य मेसेज व पंचांग कॉपी झाले!'));
+          navigator.clipboard.writeText(combined).then(() => showToast('📋 मुख्य मेसेज व पंचांग (खाली अ‍ॅप लिंकसह) कॉपी झाले!'));
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = combined;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+          showToast('📋 मुख्य मेसेज व पंचांग (खाली अ‍ॅप लिंकसह) कॉपी झाले!');
         }
       });
       document.getElementById('btnSendCombinedWhatsApp')?.addEventListener('click', () => {
