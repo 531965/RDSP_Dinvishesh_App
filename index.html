@@ -874,6 +874,13 @@
 
       <!-- Dinvishesh Banner Quick Switcher (Dropdown + Prev/Next) -->
       <div id="bannerQuickSwitcherBar" class="mx-auto mb-2.5 max-w-xl rounded-2xl border border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 p-2.5 shadow-sm space-y-2">
+        <div id="creatorPrimaryCatWrap" class="hidden rounded-xl border border-amber-300 bg-white/95 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-amber-950">१) प्रथम विभाग निवडा (मुख्य विषयासाठी):</span>
+            <span id="creatorPrimaryCatBadge" class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">सर्व</span>
+          </div>
+          <div id="creatorPrimaryCatBar" class="flex flex-wrap gap-1"></div>
+        </div>
         <div class="flex items-center justify-between gap-2">
           <label id="bannerSwitcherLabel" for="bannerSwitcherSelect" class="text-[11px] font-extrabold text-amber-950">🎯 बॅनरसाठी एक दिनविशेष निवडा:</label>
           <span id="bannerSwitcherCounter" class="rounded-full bg-amber-200/80 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">१ / १</span>
@@ -885,7 +892,7 @@
         </div>
         <div id="creatorMultiBannerExtrasBox" class="hidden rounded-xl border border-emerald-300 bg-white/95 p-2 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <span class="text-[11px] font-extrabold text-emerald-950">✨ बाकीचे इतर दिनविशेष निवडा (एकापेक्षा जास्त):</span>
+            <span class="text-[11px] font-extrabold text-emerald-950">३) ✨ बाकीचे इतर दिनविशेष निवडा (एकापेक्षा जास्त):</span>
             <div class="flex items-center gap-1.5">
               <span id="creatorExtrasCountBadge" class="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-900">इतर: ० | एकूण: १</span>
               <button id="btnClearCreatorExtras" type="button" class="rounded-md border border-stone-300 bg-stone-50 px-1.5 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-stone-100">↺ काढा</button>
@@ -1337,7 +1344,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.086</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.088</span>
       </div>
     </div>
   </footer>
@@ -1518,7 +1525,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.086</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.088</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1783,7 +1790,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.086';
+    const APP_VERSION = 'V1.088';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -12017,8 +12024,11 @@ code or content is strictly prohibited.</pre>
           const hasProseAndPoem = quotePos > 0;
           const isPoemOnly = !hasProseAndPoem && (state.wishStyle === 'poem' || quotePos === 0 || (wishRaw.match(/\n/g) || []).length >= 2);
           const isPoemMode = hasProseAndPoem || isPoemOnly;
-          const canSide = !isAnniv && !hasProseAndPoem && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right' || (!isFest && isPoemOnly && pos === 'center'));
-          const effSidePos = (pos === 'center' && !isFest && isPoemOnly) ? 'left' : pos;
+          const firstPhoto = img1 || img2;
+          const isLandscapePhoto = !isFest && !isAnniv && !!(firstPhoto && firstPhoto.naturalWidth && firstPhoto.naturalHeight && firstPhoto.naturalWidth > firstPhoto.naturalHeight);
+          const isPortraitOrSq = !isFest && !isAnniv && !!firstPhoto && !isLandscapePhoto;
+          const canSide = !isAnniv && !hasProseAndPoem && !isLandscapePhoto && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right' || isPortraitOrSq || (!isFest && isPoemOnly && pos === 'center'));
+          const effSidePos = (pos === 'center' && !isFest && (isPortraitOrSq || isPoemOnly)) ? 'right' : pos;
 
           if (isAnniv && img1 && img2) {
             const pairSize = Math.min(pSize, Math.round(220 * u));
@@ -12042,10 +12052,10 @@ code or content is strictly prohibited.</pre>
               ? Math.min(maxCenterW, Math.max(pSize * 1.45, Math.round(360 * u)), Math.round(bodyAvailH * 0.58))
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
-            if (hasProseAndPoem && !isFest) {
-              // In Prose + Poem mode, reserve photo to draw beside the Poem zone so Prose spans full width!
+            if (hasProseAndPoem && !isFest && !isLandscapePhoto) {
+              // Portrait/Square in Prose + Poem mode: reserve photo on RIGHT beside Poem zone!
               photoBottomY = bodyTopY + Math.round(24 * u);
-              window._pendingPoemSidePhoto = { activeImg, dSize, pos, pxCustom: state.recipientCustomX, pyCustom: state.recipientCustomY };
+              window._pendingPoemSidePhoto = { activeImg, dSize, pos, pxCustom: state.recipientCustomX, pyCustom: state.recipientCustomY, forceRight: true };
             } else if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
               px = Math.max(innerX + Math.round(36 * u) + dSize / 2, Math.min(innerX + innerW - Math.round(36 * u) - dSize / 2, state.recipientCustomX * (W / 1080)));
               py = Math.max(bodyTopY + Math.round(24 * u) + dSize / 2, Math.min(bodyBottomY - Math.round(24 * u) - dSize / 2, state.recipientCustomY * (H / 1350)));
@@ -12073,7 +12083,7 @@ code or content is strictly prohibited.</pre>
               }
             } else if (canSide) {
               isSideBySide = true;
-              dSize = Math.min(dSize, Math.round(410 * u), Math.round(innerW * 0.44), Math.round(bodyAvailH * 0.68));
+              dSize = Math.min(dSize, Math.round(innerW * 0.50), Math.round(bodyAvailH * 0.68));
               const sidePad = Math.round(34 * u);
               const colGap = Math.round(28 * u);
               if (effSidePos === 'left' || effSidePos === 'top-left') {
@@ -12093,7 +12103,7 @@ code or content is strictly prohibited.</pre>
               py = bodyTopY + dSize / 2 + Math.round(26 * u);
               photoBottomY = py + dSize / 2 + Math.round(28 * u);
             }
-            if (!(hasProseAndPoem && !isFest)) {
+            if (!(hasProseAndPoem && !isFest && !isLandscapePhoto)) {
               window._pendingPoemSidePhoto = null;
               drawFramedImageOrGraphic(ctx, activeImg, '', effectiveRecipientShape, px, py, dSize, pal.accent);
               _activeHeroDragRect = { cx: px, cy: py, r: dSize / 2 };
@@ -12186,19 +12196,22 @@ code or content is strictly prohibited.</pre>
           if (pSide && pSide.activeImg) {
             const availZoneH = Math.max(Math.round(180 * u), bdayMaxBottomY - nextTextY);
             const sideGap = Math.round(24 * u);
-            let putLeft = (pSide.pos !== 'right' && pSide.pos !== 'top-right');
+            let putLeft = pSide.forceRight ? (pSide.pos === 'left' || pSide.pos === 'top-left') : (pSide.pos !== 'right' && pSide.pos !== 'top-right');
             if (pSide.pxCustom !== null) {
               putLeft = (pSide.pxCustom * (W / 1080)) < W / 2;
             }
-            const estSideD = Math.min(pSide.dSize, Math.round(420 * u), Math.round(innerW * 0.42));
-            const estPoemW = Math.max(Math.round(280 * u), innerW - Math.round(64 * u) - estSideD - sideGap);
+            const maxHalfW = Math.round(innerW * 0.50);
+            const estSideD = Math.min(pSide.dSize, maxHalfW);
+            const estPoemW = Math.max(Math.round(240 * u), innerW - Math.round(56 * u) - estSideD - sideGap);
             ctx.font = buildCanvasFontString('body', 28, u);
             const wrappedPoemLines = wrapCanvasLines(ctx, poemPart, estPoemW, 8);
             const poemActualH = Math.max(Math.round(120 * u), wrappedPoemLines.length * wishLH);
 
+            const minBiggerThanPoem = Math.min(maxHalfW, availZoneH, poemActualH + Math.round(44 * u));
+            const desiredSideD = Math.max(pSide.dSize, minBiggerThanPoem);
             const sideD = Math.max(
               Math.round(160 * u),
-              Math.min(pSide.dSize, Math.round(440 * u), Math.round(innerW * 0.44), availZoneH, Math.max(poemActualH, Math.round(210 * u)))
+              Math.min(desiredSideD, maxHalfW, availZoneH)
             );
             let spx = putLeft
               ? (innerX + Math.round(32 * u) + sideD / 2)
@@ -13927,8 +13940,8 @@ code or content is strictly prohibited.</pre>
       let pinchStartDist = 0;
       let pinchStartSize = 185;
       const onBannerDragStart = (e) => {
-        if (!state.creatorModeUnlocked) return;
-        if (e.touches && e.touches.length === 2 && _activeHeroDragRect) {
+        const allowPinchHere = state.creatorModeUnlocked || state.mode === 'birthday';
+        if (allowPinchHere && e.touches && e.touches.length === 2 && _activeHeroDragRect) {
           pinchingBannerPhoto = true;
           draggingBannerPhoto = false;
           pinchStartDist = Math.hypot(
@@ -13938,6 +13951,7 @@ code or content is strictly prohibited.</pre>
           pinchStartSize = state.mode === 'birthday' ? (state.recipientPhotoSize || 185) : (state.dvHeroSize || 150);
           return;
         }
+        if (!state.creatorModeUnlocked) return;
         if (!_activeHeroDragRect) return;
         const rect = bCanvas.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
@@ -13947,8 +13961,8 @@ code or content is strictly prohibited.</pre>
         if (Math.hypot(bx - _activeHeroDragRect.cx, by - _activeHeroDragRect.cy) <= _activeHeroDragRect.r + 35) draggingBannerPhoto = true;
       };
       const onBannerDragMove = (e) => {
-        if (!state.creatorModeUnlocked) return;
-        if (pinchingBannerPhoto && e.touches && e.touches.length === 2) {
+        const allowPinchHere = state.creatorModeUnlocked || state.mode === 'birthday';
+        if (allowPinchHere && pinchingBannerPhoto && e.touches && e.touches.length === 2) {
           if (e.cancelable) e.preventDefault();
           const dist = Math.hypot(
             e.touches[0].clientX - e.touches[1].clientX,
@@ -13970,6 +13984,7 @@ code or content is strictly prohibited.</pre>
           drawBanner();
           return;
         }
+        if (!state.creatorModeUnlocked) return;
         if (!draggingBannerPhoto) return;
         if (e.cancelable) e.preventDefault();
         const rect = bCanvas.getBoundingClientRect();
@@ -14123,23 +14138,89 @@ code or content is strictly prohibited.</pre>
         const counterEl = document.getElementById('bannerSwitcherCounter');
         const selEl = document.getElementById('bannerSwitcherSelect');
         if (counterEl) counterEl.textContent = `${toMarathiDigits(activeIdx + 1)} / ${toMarathiDigits(evs.length)}`;
+        const getEvCatKeyTop = (ev) => {
+          const raw = (ev.category || ev.catKey || '').trim();
+          if (raw === 'language_edu') return 'other';
+          if (DINVISHESH_CATEGORIES.some(c => c.key === raw)) return raw;
+          return inferCategoryKey(ev) || 'other';
+        };
+        const primCatWrap = document.getElementById('creatorPrimaryCatWrap');
+        const primCatBar = document.getElementById('creatorPrimaryCatBar');
+        const primCatBadge = document.getElementById('creatorPrimaryCatBadge');
+        const activePrimCat = state.creatorPrimaryActiveCat || 'all';
+        if (primCatWrap) {
+          primCatWrap.classList.toggle('hidden', !state.creatorModeUnlocked);
+        }
+        const groupedPrim = {};
+        DINVISHESH_CATEGORIES.forEach(c => { groupedPrim[c.key] = []; });
+        evs.forEach((ev, idx) => {
+          const ck = getEvCatKeyTop(ev);
+          if (!groupedPrim[ck]) groupedPrim[ck] = [];
+          groupedPrim[ck].push({ ev, idx });
+        });
+        if (state.creatorModeUnlocked && primCatBar) {
+          primCatBar.innerHTML = '';
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = activePrimCat === 'all'
+            ? 'rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm'
+            : 'rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-amber-50';
+          allBtn.textContent = `सर्व (${toMarathiDigits(evs.length)})`;
+          allBtn.addEventListener('click', () => {
+            state.creatorPrimaryActiveCat = 'all';
+            renderBannerSwitcherBar();
+          });
+          primCatBar.appendChild(allBtn);
+          DINVISHESH_CATEGORIES.forEach(cat => {
+            const items = groupedPrim[cat.key] || [];
+            if (!items.length) return;
+            const shortLbl = cat.label.replace(/\s*\([^)]*\)/g, '');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isActive = activePrimCat === cat.key;
+            btn.className = isActive
+              ? 'rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-extrabold text-white shadow-sm'
+              : 'rounded-full border border-stone-300 bg-stone-50 px-2 py-0.5 text-[10px] font-bold text-stone-700 hover:bg-amber-50';
+            btn.textContent = `${shortLbl} (${toMarathiDigits(items.length)})`;
+            btn.addEventListener('click', () => {
+              state.creatorPrimaryActiveCat = cat.key;
+              if (items.length && getEvCatKeyTop(evs[activeIdx]) !== cat.key) {
+                selectBannerByIndex(items[0].idx);
+              } else {
+                renderBannerSwitcherBar();
+              }
+            });
+            primCatBar.appendChild(btn);
+          });
+          if (primCatBadge) {
+            if (activePrimCat === 'all') {
+              primCatBadge.textContent = `सर्व (${toMarathiDigits(evs.length)})`;
+            } else {
+              const catObj = DINVISHESH_CATEGORIES.find(c => c.key === activePrimCat);
+              const shortLbl = catObj ? catObj.label.replace(/\s*\([^)]*\)/g, '') : activePrimCat;
+              primCatBadge.textContent = `${shortLbl} (${toMarathiDigits((groupedPrim[activePrimCat] || []).length)})`;
+            }
+          }
+        }
         const lblEl = document.getElementById('bannerSwitcherLabel');
         if (lblEl) {
           lblEl.textContent = state.creatorModeUnlocked
-            ? '🎯 बॅनर मुख्य दिनविशेष निवडा:'
+            ? '२) 🎯 बॅनर मुख्य दिनविशेष निवडा:'
             : '🎯 बॅनरसाठी एक दिनविशेष निवडा:';
         }
         if (selEl) {
-          if (selEl.options.length !== evs.length) {
-            selEl.innerHTML = '';
-            evs.forEach((ev, idx) => {
-              const opt = document.createElement('option');
-              opt.value = String(idx);
-              opt.textContent = `${toMarathiDigits(idx + 1)}. ${toMarathiDigits(ev.title || '')}`;
-              selEl.appendChild(opt);
-            });
-          }
-          selEl.value = String(activeIdx);
+          const filteredEntries = (state.creatorModeUnlocked && activePrimCat !== 'all')
+            ? (groupedPrim[activePrimCat] || [])
+            : evs.map((ev, idx) => ({ ev, idx }));
+          selEl.innerHTML = '';
+          filteredEntries.forEach(({ ev, idx }) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = `${toMarathiDigits(idx + 1)}. ${toMarathiDigits(ev.title || '')}`;
+            selEl.appendChild(opt);
+          });
+          const hasActiveInList = filteredEntries.some(it => it.idx === activeIdx);
+          selEl.value = hasActiveInList ? String(activeIdx) : (filteredEntries[0] ? String(filteredEntries[0].idx) : '');
         }
         const extrasBox = document.getElementById('creatorMultiBannerExtrasBox');
         const extrasList = document.getElementById('creatorExtrasList');
