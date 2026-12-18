@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.092)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.093)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -481,6 +481,15 @@
               <label id="bdayRoleLabel" for="bdayRole" class="mb-1 block text-xs font-bold text-stone-600">विशेष ओळख / पद / वय / नाते</label>
               <input id="bdayRole" type="text" placeholder="उदा. माजी सरपंच / लाडका मित्र / आदरणीय काका" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none" />
             </div>
+          </div>
+
+          <div id="occasionDecorSizeBox" class="rounded-xl border border-amber-200/90 bg-amber-50/70 px-3 py-2">
+            <div class="mb-1 flex items-center justify-between gap-2">
+              <label for="occasionDecorSizeSlider" class="text-[11px] font-extrabold text-amber-950">🎂💐 सजावट / केक / पुष्पगुच्छ आकार</label>
+              <span id="occasionDecorSizeVal" class="rounded-md bg-amber-200/90 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">१००%</span>
+            </div>
+            <input id="occasionDecorSizeSlider" type="range" min="60" max="180" step="5" value="100" class="w-full accent-amber-600" />
+            <p class="mt-0.5 text-[10px] text-amber-900/80">फोटोच्या दोन्ही बाजूंना व कवितेच्या बाजूला असलेला केक / पुष्पगुच्छ / दिवा लहान-मोठा करा.</p>
           </div>
 
           <!-- MULTI-SELECT QUALITIES / TRAITS GENERATOR -->
@@ -1371,7 +1380,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.092</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.093</span>
       </div>
     </div>
   </footer>
@@ -1552,7 +1561,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.092</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.093</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1817,7 +1826,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.092';
+    const APP_VERSION = 'V1.093';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8396,6 +8405,7 @@ code or content is strictly prohibited.</pre>
       recipientPhotoShape: 'rounded',
       recipientPhotoPos: 'center',
       recipientPhotoSize: 185,
+      occasionDecorSizePct: 100,
       recipientCustomX: null,
       recipientCustomY: null
     };
@@ -8433,7 +8443,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.092: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.093: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -9118,6 +9128,8 @@ code or content is strictly prohibited.</pre>
       const prev = document.getElementById('bdayFestivalPreview');
       updateFestivalFormLayout();
       if (box) box.classList.toggle('hidden', state.bdayOccasion !== 'festival');
+      const decorBox = document.getElementById('occasionDecorSizeBox');
+      if (decorBox) decorBox.classList.toggle('hidden', state.bdayOccasion === 'festival');
       if (!sel) return;
       const refIso = state.dateISO || '2026-12-14';
       const todayFestIds = new Set(getFestivalsForDate(refIso).map(cf => cf.id));
@@ -12043,7 +12055,8 @@ code or content is strictly prohibited.</pre>
 
         const cx = x + w / 2;
         const cy = y + h / 2;
-        const bigSz = Math.min(Math.round(w * 0.52), Math.round(h * 0.42), Math.round(92 * u));
+        const decorScale = Math.max(0.6, Math.min(1.8, (Number(state.occasionDecorSizePct) || 100) / 100));
+        const bigSz = Math.min(Math.round(w * 0.62 * decorScale), Math.round(h * 0.50 * decorScale), Math.round(92 * u * decorScale));
         const smSz = Math.round(bigSz * 0.48);
 
         ctx.textAlign = 'center';
@@ -12164,7 +12177,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.092: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.093: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12341,10 +12354,11 @@ code or content is strictly prohibited.</pre>
           bWishGap = Math.max(bWishGap, Math.min(Math.round(96 * u), bWishGap + Math.round((bdayAvailH - totalBdayTextH) * 0.55)));
         }
 
+        const personNameAlign = !isFest ? 'center' : state.titleAlign;
         ctx.fillStyle = '#7c2d12';
         ctx.font = buildCanvasFontString('title', 44, u);
         const afterNameY = drawStyledAlignedText(ctx, personName, textColX, bNameStartY, textColW, nameLH, {
-          align: state.titleAlign,
+          align: personNameAlign,
           maxLines: 2,
           underline: state.titleUnderline
         });
@@ -12354,7 +12368,7 @@ code or content is strictly prohibited.</pre>
           ctx.fillStyle = '#b45309';
           ctx.font = `700 ${Math.round(27 * u)}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
           drawStyledAlignedText(ctx, `(${roleMarathi})`, textColX, afterNameY + Math.round(6 * u), textColW, Math.round(34 * u), {
-            align: state.titleAlign,
+            align: personNameAlign,
             maxLines: 1
           });
         }
@@ -12378,10 +12392,11 @@ code or content is strictly prohibited.</pre>
           let poemY = nextTextY;
           const pSide = window._pendingPoemSidePhoto;
           if (!pSide && !isFest && (bdayMaxBottomY - nextTextY) >= Math.round(110 * u)) {
-            const emblemW = Math.min(Math.round(138 * u), Math.round(innerW * 0.19));
-            const emblemH = Math.min(Math.round(150 * u), Math.max(Math.round(110 * u), bdayMaxBottomY - nextTextY - Math.round(10 * u)));
+            const decorScaleP = Math.max(0.6, Math.min(1.8, (Number(state.occasionDecorSizePct) || 100) / 100));
+            const emblemW = Math.min(Math.round(138 * u * decorScaleP), Math.round(innerW * 0.34));
+            const emblemH = Math.min(Math.round(150 * u * decorScaleP), Math.max(Math.round(110 * u), bdayMaxBottomY - nextTextY - Math.round(10 * u)));
             const eGap = Math.round(18 * u);
-            poemW = Math.max(Math.round(260 * u), textColW - emblemW - eGap);
+            poemW = Math.max(Math.round(240 * u), textColW - emblemW - eGap);
             const ex = textColX + poemW + eGap;
             const ey = nextTextY + Math.round(4 * u);
             drawOccasionWingCard(ctx, state.bdayOccasion, false, ex, ey, emblemW, emblemH, pal, u);
@@ -13709,38 +13724,96 @@ code or content is strictly prohibited.</pre>
         drawBanner();
         generateWhatsAppMessage();
       });
+      function resetPersonalOccasionFields(toastMsg) {
+        state.bdayName = '';
+        state.lastPersonBdayName = '';
+        state.bdayRole = '';
+        state.selectedTraits = [];
+        state.recipientPhotoData = '';
+        state.recipientPhotoOrigData = '';
+        state.recipientPhoto2Data = '';
+        state.recipientPhoto2OrigData = '';
+        state.recipientPhotoIsAutoFestival = false;
+        state.festivalSelectedPhotos = [];
+        state.recipientCustomX = null;
+        state.recipientCustomY = null;
+        const nEl = document.getElementById('bdayName');
+        const rEl = document.getElementById('bdayRole');
+        if (nEl) nEl.value = '';
+        if (rEl) rEl.value = '';
+        const p1 = document.getElementById('recipientPhotoThumb');
+        const p1i = document.getElementById('recipientPhotoEmptyIcon');
+        if (p1) { p1.src = ''; p1.classList.add('hidden'); }
+        if (p1i) p1i.classList.remove('hidden');
+        const p2 = document.getElementById('recipientPhoto2Thumb');
+        const p2i = document.getElementById('recipientPhoto2EmptyIcon');
+        if (p2) { p2.src = ''; p2.classList.add('hidden'); }
+        if (p2i) p2i.classList.remove('hidden');
+        if (typeof renderOccasionTraits === 'function') renderOccasionTraits();
+        saveState();
+        drawBanner();
+        generateWhatsAppMessage();
+        if (toastMsg) showToast(toastMsg);
+      }
+
+      window._pendingPersonalResetOnReturn = false;
+      function markPendingPersonalResetOnReturn() {
+        if (state.mode === 'birthday' && state.bdayOccasion !== 'festival') {
+          const hasData = Boolean(
+            (state.bdayName && state.bdayName.trim()) ||
+            (state.bdayRole && state.bdayRole.trim()) ||
+            state.recipientPhotoData ||
+            state.recipientPhoto2Data
+          );
+          if (hasData) {
+            window._pendingPersonalResetOnReturn = true;
+          }
+        }
+      }
+      let _returnResetTimer = null;
+      function handleReturnFromShareOrCopy() {
+        if (!window._pendingPersonalResetOnReturn) return;
+        if (_returnResetTimer) clearTimeout(_returnResetTimer);
+        _returnResetTimer = setTimeout(() => {
+          if (!window._pendingPersonalResetOnReturn) return;
+          window._pendingPersonalResetOnReturn = false;
+          if (state.mode === 'birthday' && state.bdayOccasion !== 'festival') {
+            resetPersonalOccasionFields('🧹 शेअर / कॉपी करून परत आल्यामुळे नाव व फोटो आपोआप साफ केले आहेत!');
+          }
+        }, 250);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          handleReturnFromShareOrCopy();
+        }
+      });
+      window.addEventListener('focus', () => {
+        handleReturnFromShareOrCopy();
+      });
+
+      const decorSizeSlider = document.getElementById('occasionDecorSizeSlider');
+      const decorSizeVal = document.getElementById('occasionDecorSizeVal');
+      const syncDecorSizeUI = () => {
+        const pct = Math.max(60, Math.min(180, Number(state.occasionDecorSizePct) || 100));
+        if (decorSizeSlider) decorSizeSlider.value = String(pct);
+        if (decorSizeVal) decorSizeVal.textContent = `${toMarathiDigits(pct)}%`;
+      };
+      syncDecorSizeUI();
+      if (decorSizeSlider) {
+        decorSizeSlider.addEventListener('input', (e) => {
+          const pct = Math.max(60, Math.min(180, Number(e.target.value) || 100));
+          state.occasionDecorSizePct = pct;
+          if (decorSizeVal) decorSizeVal.textContent = `${toMarathiDigits(pct)}%`;
+          saveState();
+          drawBanner();
+        });
+      }
+
       const btnResetPerson = document.getElementById('btnResetPersonalOccasion');
       if (btnResetPerson) {
         btnResetPerson.addEventListener('click', () => {
-          state.bdayName = '';
-          state.lastPersonBdayName = '';
-          state.bdayRole = '';
-          state.selectedTraits = [];
-          state.recipientPhotoData = '';
-          state.recipientPhotoOrigData = '';
-          state.recipientPhoto2Data = '';
-          state.recipientPhoto2OrigData = '';
-          state.recipientPhotoIsAutoFestival = false;
-          state.festivalSelectedPhotos = [];
-          state.recipientCustomX = null;
-          state.recipientCustomY = null;
-          const nEl = document.getElementById('bdayName');
-          const rEl = document.getElementById('bdayRole');
-          if (nEl) nEl.value = '';
-          if (rEl) rEl.value = '';
-          const p1 = document.getElementById('recipientPhotoThumb');
-          const p1i = document.getElementById('recipientPhotoEmptyIcon');
-          if (p1) { p1.src = ''; p1.classList.add('hidden'); }
-          if (p1i) p1i.classList.remove('hidden');
-          const p2 = document.getElementById('recipientPhoto2Thumb');
-          const p2i = document.getElementById('recipientPhoto2EmptyIcon');
-          if (p2) { p2.src = ''; p2.classList.add('hidden'); }
-          if (p2i) p2i.classList.remove('hidden');
-          if (typeof renderOccasionTraits === 'function') renderOccasionTraits();
-          saveState();
-          drawBanner();
-          generateWhatsAppMessage();
-          showToast('🧹 आधीचे नाव व फोटो साफ केले आहेत — आता नवीन व्यक्तीची माहिती भरा!');
+          window._pendingPersonalResetOnReturn = false;
+          resetPersonalOccasionFields('🧹 आधीचे नाव व फोटो साफ केले आहेत — आता नवीन व्यक्तीची माहिती भरा!');
         });
       }
       const btnCal = document.getElementById('btnAddBdayGoogleCalendar');
@@ -14257,6 +14330,7 @@ code or content is strictly prohibited.</pre>
         link.download = `Dinvishesh_Banner_${state.dateISO}_${state.bannerSize}.png`;
         link.href = bCanvas.toDataURL('image/png');
         link.click();
+        markPendingPersonalResetOnReturn();
         showToast('⬇️ बॅनर इमेज डाउनलोड झाली!');
       });
 
@@ -14282,6 +14356,7 @@ code or content is strictly prohibited.</pre>
                 ? { files: [file], title: 'दिनविशेष व शुभेच्छा बॅनर', text: shareText }
                 : { files: [file] };
               try {
+                markPendingPersonalResetOnReturn();
                 await navigator.share(payload);
               } catch (shareErr) {
                 if (shareErr && shareErr.name !== 'AbortError') {
@@ -14937,7 +15012,7 @@ code or content is strictly prohibited.</pre>
           : p;
         const combined = pWithLink ? `${mClean}\n\n━━━━━━━━━━━━━━\n${pWithLink}` : mClean;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(combined).then(() => showToast('📋 मुख्य मेसेज व पंचांग (खाली अ‍ॅप लिंकसह) कॉपी झाले!'));
+          navigator.clipboard.writeText(combined).then(() => { markPendingPersonalResetOnReturn(); showToast('📋 मुख्य मेसेज व पंचांग (खाली अ‍ॅप लिंकसह) कॉपी झाले!'); });
         } else {
           const tmp = document.createElement('textarea');
           tmp.value = combined;
@@ -14945,6 +15020,7 @@ code or content is strictly prohibited.</pre>
           tmp.select();
           document.execCommand('copy');
           tmp.remove();
+          markPendingPersonalResetOnReturn();
           showToast('📋 मुख्य मेसेज व पंचांग (खाली अ‍ॅप लिंकसह) कॉपी झाले!');
         }
       });
@@ -14956,7 +15032,7 @@ code or content is strictly prohibited.</pre>
         }
         const step2 = document.getElementById('step2SendPanchangBanner');
         if (step2 && p) step2.classList.remove('hidden');
-        if (m) window.open(`https://wa.me/?text=${encodeURIComponent(m)}`, '_blank');
+        if (m) { markPendingPersonalResetOnReturn(); window.open(`https://wa.me/?text=${encodeURIComponent(m)}`, '_blank'); }
         if (p) showToast('📲 मेसेज १ WhatsApp वर उघडला! परत आल्यावर पंचांग पाठवण्यासाठी पिवळे बटण दाबा.');
       });
       document.getElementById('btnStep2SendPanchangWa')?.addEventListener('click', () => {
@@ -14972,10 +15048,12 @@ code or content is strictly prohibited.</pre>
         const ta = document.getElementById('whatsappMessageTextarea');
         ta.select();
         document.execCommand('copy');
+        markPendingPersonalResetOnReturn();
         showToast('📋 मेसेज कॉपी झाला!');
       });
       document.getElementById('btnSendWhatsAppText').addEventListener('click', () => {
         const txt = encodeURIComponent(document.getElementById('whatsappMessageTextarea').value);
+        markPendingPersonalResetOnReturn();
         window.open(`https://wa.me/?text=${txt}`, '_blank');
       });
 
