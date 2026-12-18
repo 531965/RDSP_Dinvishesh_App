@@ -156,6 +156,15 @@
         </button>
       </div>
     </div>
+    <!-- Creator-Only Install & Device Analytics Strip (from Feedback Google Sheet) -->
+    <div id="creatorAnalyticsStatsBar" class="hidden creator-only-font-ui mb-2 flex flex-wrap items-center gap-1.5 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-sky-50 px-2.5 py-1.5 text-[10px] font-bold text-indigo-950 shadow-sm sm:text-xs">
+      <span class="font-extrabold text-indigo-900">📊 युजर विश्लेषण:</span>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-white px-1.5 py-0.5">📲 इन्स्टॉल: <b id="caInstalledCount" class="text-emerald-700">०</b></span>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-200 bg-white px-1.5 py-0.5">🌐 ब्राउझर: <b id="caBrowserCount" class="text-amber-800">०</b></span>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-sky-200 bg-white px-1.5 py-0.5">🤖 Android: <b id="caAndroidCount" class="text-sky-800">०</b></span>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-1.5 py-0.5">🍎 iPhone/iPad: <b id="caIosCount" class="text-slate-800">०</b></span>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-purple-200 bg-white px-1.5 py-0.5">💻 Desktop: <b id="caDesktopCount" class="text-purple-800">०</b></span>
+    </div>
 
     <!-- ==================== TAB 1: CREATE ==================== -->
     <section id="view-create" class="tab-view space-y-4">
@@ -889,6 +898,7 @@
           <button id="btnBannerPrevDv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">◀ मागील</button>
           <select id="bannerSwitcherSelect" class="min-w-0 flex-1 rounded-xl border-2 border-amber-400 bg-white px-2.5 py-1.5 text-xs font-extrabold text-stone-900 focus:border-amber-600 focus:outline-none"></select>
           <button id="btnBannerNextDv" type="button" class="shrink-0 rounded-xl border border-amber-400 bg-white px-2.5 py-2 text-xs font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">पुढील ▶</button>
+          <button id="btnBannerFetchPhotosNow" type="button" class="shrink-0 rounded-xl border border-sky-400 bg-sky-50 px-2.5 py-2 text-xs font-extrabold text-sky-950 shadow-sm hover:bg-sky-100 active:scale-95 transition" title="निवडलेल्या दिनविशेषांसाठी इंटरनेटवरून स्पष्ट फोटो शोधा">🖼️ फोटो</button>
         </div>
         <div id="creatorMultiBannerExtrasBox" class="hidden rounded-xl border border-emerald-300 bg-white/95 p-2 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-1.5">
@@ -1344,7 +1354,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.088</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.089</span>
       </div>
     </div>
   </footer>
@@ -1525,7 +1535,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.088</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.089</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1790,7 +1800,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.088';
+    const APP_VERSION = 'V1.089';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -10944,7 +10954,7 @@ code or content is strictly prohibited.</pre>
       for (const lang of langs) {
         if (!q) break;
         try {
-          const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=420&format=json&origin=*`;
+          const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`;
           const resp = await fetch(url);
           if (!resp.ok) continue;
           const data = await resp.json();
@@ -10959,6 +10969,26 @@ code or content is strictly prohibited.</pre>
           }
         } catch (e) {}
         if (results.length >= 6) break;
+      }
+      if (results.length < 2 && q) {
+        try {
+          const cUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q)}&gsrlimit=6&prop=imageinfo&iiprop=url|mime&iiurlwidth=640&format=json&origin=*`;
+          const cResp = await fetch(cUrl);
+          if (cResp.ok) {
+            const cData = await cResp.json();
+            const cPages = cData && cData.query && cData.query.pages ? Object.values(cData.query.pages) : [];
+            for (const cp of cPages) {
+              const info = cp.imageinfo && cp.imageinfo[0];
+              if (!info || !info.mime || !info.mime.startsWith('image/')) continue;
+              if (info.mime.includes('svg')) continue;
+              const src = info.thumburl || info.url;
+              if (src && !isBadWikiThumbnail(src) && !seen.has(src)) {
+                seen.add(src);
+                results.push({ title: String(cp.title || q).replace(/^File:/i, ''), url: src, lang: 'commons' });
+              }
+            }
+          }
+        } catch (e) {}
       }
       _wikiPhotoCache[cacheKey] = results;
       return results;
@@ -11116,11 +11146,16 @@ code or content is strictly prohibited.</pre>
             continue;
           }
           const targetQ = pref === 'event' ? eventQuery : personQuery;
-          const sig = `${targetWiki}|${targetQ}`;
-          if ((!targetWiki && !targetQ) || ev._autoPhotoQuery === sig) continue;
+          const altQ = pref === 'event' ? personQuery : eventQuery;
+          const sig = `${targetWiki}|${targetQ}|${altQ}`;
+          if ((!targetWiki && !targetQ && !altQ) || ev._autoPhotoQuery === sig) continue;
           ev._autoPhotoQuery = sig;
-          const hits = await searchWikipediaPhotos(targetQ, targetWiki);
-          const bestHit = targetWiki ? hits[0] : hits.find(h => isRelevantWikiResult(targetQ, h.title));
+          let hits = await searchWikipediaPhotos(targetQ || altQ, targetWiki, ev.title || '');
+          let bestHit = targetWiki ? hits[0] : hits.find(h => isRelevantWikiResult(targetQ || altQ, h.title));
+          if (!bestHit && altQ && altQ !== targetQ) {
+            hits = await searchWikipediaPhotos(altQ, '', ev.title || '');
+            bestHit = hits.find(h => isRelevantWikiResult(altQ, h.title)) || hits[0];
+          }
           if (bestHit) {
             ev.autoPhoto = bestHit.url;
             updated = true;
@@ -11494,7 +11529,8 @@ code or content is strictly prohibited.</pre>
         const selected = state.dvBannerIndices.map(i => state.dvEvents[i]).filter(Boolean);
         const mainEv = selected[0] || state.dvEvents[0];
         const maxSecCards = autoMeasured ? selected.length : (H >= 1300 ? 7 : 5);
-        const secondaryEvs = selected.slice(1, 1 + maxSecCards);
+        const secondarySorted = selected.slice(1).sort((a, b) => extractEventYear(a) - extractEventYear(b));
+        const secondaryEvs = secondarySorted.slice(0, maxSecCards);
 
         const heroBoxX = innerX;
         const heroBoxY = bodyTopY;
@@ -12398,6 +12434,17 @@ code or content is strictly prohibited.</pre>
       lines.push('');
     }
 
+    function extractEventYear(ev) {
+      if (!ev) return Number.MAX_SAFE_INTEGER;
+      const dMap = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
+      const norm = (s) => String(s || '').replace(/[०-९]/g, ch => dMap[ch] || ch);
+      const tMatch = norm(ev.title).match(/\b(1\d{3}|20\d{2})\b/);
+      if (tMatch) return parseInt(tMatch[1], 10);
+      const dMatch = norm(ev.desc).match(/\b(1\d{3}|20\d{2})\b/);
+      if (dMatch) return parseInt(dMatch[1], 10);
+      return Number.MAX_SAFE_INTEGER;
+    }
+
     function generateWhatsAppMessage() {
       const dateInfo = formatMarathiDate(state.dateISO);
       const greetingLine = getTimeOfDayGreeting();
@@ -12425,19 +12472,20 @@ code or content is strictly prohibited.</pre>
           if (mainIdx >= 0 && state.dvEvents[mainIdx] && (state.dvMsgIndices.includes(mainIdx) || state.dvBannerIndices.includes(mainIdx))) {
             orderedIndices.push(mainIdx);
           }
-          (state.dvMsgIndices || []).forEach(idx => {
-            if (idx !== mainIdx && state.dvEvents[idx] && !orderedIndices.includes(idx)) {
-              orderedIndices.push(idx);
-            }
-          });
+          const others = (state.dvMsgIndices || [])
+            .filter(idx => idx !== mainIdx && state.dvEvents[idx] && !orderedIndices.includes(idx))
+            .filter((idx, p, arr) => arr.indexOf(idx) === p)
+            .sort((a, b) => extractEventYear(state.dvEvents[a]) - extractEventYear(state.dvEvents[b]));
+          orderedIndices.push(...others);
         } else {
-          // Standard users: exclude main banner Dinvishesh from message, include up to 4 random other events
+          // Standard users: exclude main banner Dinvishesh from message, include up to 4 random other events sorted oldest->newest
           let otherMsg = (state.dvMsgIndices || []).filter(idx => idx !== mainIdx && state.dvEvents[idx]);
           if (otherMsg.length === 0 || otherMsg.length > 4) {
             otherMsg = pickRandom4OtherEvents(mainIdx);
             state.dvMsgIndices = otherMsg;
           }
-          orderedIndices.push(...otherMsg.slice(0, 4));
+          const otherSorted = otherMsg.slice(0, 4).sort((a, b) => extractEventYear(state.dvEvents[a]) - extractEventYear(state.dvEvents[b]));
+          orderedIndices.push(...otherSorted);
         }
 
         orderedIndices.forEach((evIdx, pos) => {
@@ -14335,6 +14383,16 @@ code or content is strictly prohibited.</pre>
           });
         }
       };
+      document.getElementById('btnBannerFetchPhotosNow')?.addEventListener('click', async () => {
+        (state.dvBannerIndices || []).forEach(idx => {
+          if (state.dvEvents[idx]) delete state.dvEvents[idx]._autoPhotoQuery;
+        });
+        showToast('🔍 निवडलेल्या दिनविशेषांसाठी स्पष्ट फोटो शोधत आहे...');
+        if (typeof autoFetchEventPhotosForSelected === 'function') {
+          await autoFetchEventPhotosForSelected();
+        }
+        drawBanner();
+      });
       document.getElementById('btnClearCreatorExtras')?.addEventListener('click', () => {
         const evs = state.dvEvents || [];
         const activeIdx = (state.dvBannerIndices && state.dvBannerIndices.length > 0 && evs[state.dvBannerIndices[0]])
@@ -14887,6 +14945,15 @@ code or content is strictly prohibited.</pre>
       const summaryEl = document.getElementById('modalLiveStatsSummary');
 
       if (visitsEl && visits !== undefined && visits !== null && visits !== '') visitsEl.textContent = toMarathiDigits(visits);
+      const setCa = (elId, val) => {
+        const el = document.getElementById(elId);
+        if (el && val !== undefined && val !== null && val !== '') el.textContent = toMarathiDigits(val);
+      };
+      setCa('caInstalledCount', data.installedCount ?? data.installed_app ?? data.Installed_Count);
+      setCa('caBrowserCount', data.browserCount ?? data.browser ?? data.Browser_Count);
+      setCa('caAndroidCount', data.androidCount ?? data.android ?? data.Android_Count);
+      setCa('caIosCount', data.iosCount ?? data.iphone_ipad ?? data.iOS_Count);
+      setCa('caDesktopCount', data.desktopCount ?? data.desktop ?? data.Desktop_Count);
       if (avgEl && avgRating !== undefined && avgRating !== null && avgRating !== '') avgEl.textContent = toMarathiDigits(avgRating);
       if (satEl && satPct !== undefined && satPct !== null && satPct !== '') satEl.textContent = `${toMarathiDigits(satPct)}%`;
       if (revCountEl && reviewsCount !== undefined && reviewsCount !== null && reviewsCount !== '') revCountEl.textContent = toMarathiDigits(reviewsCount);
@@ -14954,10 +15021,29 @@ code or content is strictly prohibited.</pre>
       } catch (e) {}
     }
 
+    function getLaunchModeAndDevice() {
+      let launchMode = 'browser';
+      try {
+        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if (isStandalone) launchMode = 'installed_app';
+      } catch (e) {}
+      const ua = (navigator.userAgent || '').toLowerCase();
+      let deviceOS = 'other';
+      if (/iphone|ipad|ipod/.test(ua) || (ua.includes('macintosh') && navigator.maxTouchPoints > 1)) {
+        deviceOS = 'iphone_ipad';
+      } else if (/android/.test(ua)) {
+        deviceOS = 'android';
+      } else if (/windows|macintosh|linux|cros/.test(ua)) {
+        deviceOS = 'desktop';
+      }
+      return { launchMode, deviceOS };
+    }
+
     async function fetchLiveStats(action = 'read') {
       if (!FEEDBACK_API_URL || typeof fetch !== 'function') return null;
-      const url = action === 'visit'
-        ? `${FEEDBACK_API_URL}?action=visit`
+      const { launchMode, deviceOS } = getLaunchModeAndDevice();
+      const url = (action === 'visit' || action === 'install')
+        ? `${FEEDBACK_API_URL}?action=${encodeURIComponent(action)}&launchMode=${encodeURIComponent(launchMode)}&deviceOS=${encodeURIComponent(deviceOS)}`
         : `${FEEDBACK_API_URL}?action=read`;
       try {
         const res = await fetch(url, { method: 'GET', redirect: 'follow' });
@@ -15178,6 +15264,7 @@ code or content is strictly prohibited.</pre>
       try {
         window.addEventListener('appinstalled', () => {
           trackAnalyticsEvent('pwa_installed', { source: 'browser_prompt' });
+          if (typeof fetchLiveStats === 'function') fetchLiveStats('install');
         });
       } catch (e) {}
 
