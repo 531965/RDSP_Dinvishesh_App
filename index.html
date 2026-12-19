@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.099)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.100)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -476,7 +476,8 @@
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label id="bdayNameLabel" for="bdayName" class="mb-1 block text-xs font-bold text-stone-600">व्यक्तीचे पूर्ण नाव</label>
-              <input id="bdayName" type="text" placeholder="उदा. श्री. राजेंद्र पाटील" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-sm font-bold text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none" />
+              <input id="bdayName" type="text" placeholder="उदा. श्री. राजेंद्र पाटील" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-sm font-bold text-stone-800 focus:border-amber-500 focus:bg-white focus:outline-none" />
+              <p class="mt-0.5 text-[10px] font-medium text-stone-500">💡 टायपिंग अवघड वाटल्यास कीबोर्डवरील 🎤 माईक दाबून बोलून नाव टाका.</p>
             </div>
             <div id="bdayRoleWrap">
               <label id="bdayRoleLabel" for="bdayRole" class="mb-1 block text-xs font-bold text-stone-600">विशेष ओळख / पद / वय / नाते</label>
@@ -484,7 +485,16 @@
             </div>
           </div>
 
-          <div id="occasionDecorSizeBox" class="rounded-xl border border-amber-200/90 bg-amber-50/70 px-3 py-2 space-y-2">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/80 px-3 py-1.5 text-[11px] font-bold text-emerald-950">
+            ❓ <strong>३ सोप्या पायऱ्या:</strong> १) प्रसंग निवडा → २) नाव व फोटो टाका → ३) हिरव्या <strong>WhatsApp</strong> बटणावर दाबा.
+          </div>
+
+          <details id="advancedDecorAccordion" class="group rounded-xl border border-amber-300/90 bg-amber-50/60 shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-xs font-extrabold text-amber-950 select-none">
+              <span>🎨 अधिक सजावट बदला (ऐच्छिक — केक, फुले, हार, थीम)</span>
+              <span class="rounded-md bg-amber-200/90 px-2 py-0.5 text-[10px] font-extrabold text-amber-950 transition group-open:rotate-180">▼</span>
+            </summary>
+          <div id="occasionDecorSizeBox" class="border-t border-amber-200/80 px-3 py-2 space-y-2">
             <div>
               <div class="mb-1 flex items-center justify-between gap-2">
                 <label for="occasionDecorSizeSlider" class="text-[11px] font-extrabold text-amber-950">🎂💐 सजावट / केक / पुष्पगुच्छ / अंगठी आकार</label>
@@ -507,7 +517,7 @@
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="text-[11px] font-extrabold text-amber-950">🎨 केक, पुष्पगुच्छ व श्रद्धांजली स्टिकर गॅलरी</span>
                 <button id="btnDecorStickerAuto" type="button" class="rounded-md border border-amber-400 bg-white px-2 py-0.5 text-[10px] font-extrabold text-amber-950 hover:bg-amber-100">
-                  ✨ स्वयंचलित (Auto)
+                  ✨ स्वयंचलित
                 </button>
               </div>
               <div id="decorStickerCatBar" class="flex flex-wrap gap-1">
@@ -526,7 +536,7 @@
                   <button type="button" data-dtarget="bottom" class="decor-target-btn rounded-md border border-amber-300 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-950">खाली (कविता बाजू)</button>
                 </div>
                 <button id="btnSwapTopBottomDecor" type="button" class="rounded-md border border-indigo-300 bg-indigo-50 px-2 py-0.5 text-[10px] font-extrabold text-indigo-950 shadow-sm hover:bg-indigo-100 active:scale-95 transition">
-                  ⇄ बाजू बदला
+                  ⇄ जागा बदला
                 </button>
               </div>
               <div id="decorStickerGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-40 overflow-y-auto rounded-lg border border-amber-200 bg-white/85 p-1.5"></div>
@@ -537,9 +547,9 @@
                 <span class="text-[11px] font-extrabold text-amber-950">🖼️ बॅनर डिझाईन थीम (सामान्य युजर व निर्माता दोघांसाठी)</span>
               </div>
               <div id="bannerLayoutThemeBar" class="grid grid-cols-3 gap-1.5">
-                <button type="button" data-ltheme="classic" class="layout-theme-btn rounded-lg border-2 border-amber-600 bg-amber-100 px-2 py-1.5 text-[10px] font-extrabold text-amber-950">✨ क्लासिक गोल्ड</button>
-                <button type="button" data-ltheme="royal" class="layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50">👑 रॉयल प्रीमियम</button>
-                <button type="button" data-ltheme="arch" class="layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50">🏛️ कमानदार (Arch)</button>
+                <button type="button" data-ltheme="classic" class="layout-theme-btn rounded-lg border-2 border-amber-600 bg-amber-100 px-2 py-1.5 text-[10px] font-extrabold text-amber-950">✨ पारंपरिक सोनेरी</button>
+                <button type="button" data-ltheme="royal" class="layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50">👑 शाही प्रीमियम</button>
+                <button type="button" data-ltheme="arch" class="layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50">🏛️ कमानदार</button>
               </div>
             </div>
 
@@ -555,6 +565,7 @@
               <p class="text-[10px] text-stone-600">श्रद्धांजली किंवा पुण्यतिथी फोटोवर झेंडू, मोगरा व गुलाबाची आदरपूर्वक फुलांची माळ जोडली जाईल.</p>
             </div>
           </div>
+          </details>
 
           <!-- MULTI-SELECT QUALITIES / TRAITS GENERATOR -->
           <div id="occasionTraitsCard" class="rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-purple-50/50 to-amber-50/60 p-3 space-y-2.5">
@@ -1132,8 +1143,8 @@
 
       <!-- Banner Action Buttons -->
       <div class="mx-auto grid max-w-2xl grid-cols-2 gap-2">
-        <button id="btnShareBannerWithMsg" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-green-600 px-3 py-3 text-xs font-extrabold text-white shadow-md hover:bg-green-700 active:scale-95 transition sm:text-sm">
-          <span>💬</span> <span>WhatsApp शेअर (बॅनर + मेसेज)</span>
+        <button id="btnShareBannerWithMsg" type="button" class="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-green-700 active:scale-95 transition sm:text-base">
+          <span>💬</span> <span>WhatsApp वर बॅनर व मेसेज पाठवा</span>
         </button>
         <button id="btnShareBannerStatus" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-3 text-xs font-extrabold text-white shadow-md hover:bg-teal-700 active:scale-95 transition sm:text-sm">
           <span>📸</span> <span>स्टेटस शेअर (फक्त बॅनर)</span>
@@ -1450,7 +1461,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.099</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.100</span>
       </div>
     </div>
   </footer>
@@ -1631,7 +1642,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.099</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.100</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1918,7 +1929,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.099';
+    const APP_VERSION = 'V1.100';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8546,7 +8557,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.099: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.100: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -12479,7 +12490,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.099: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.100: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12870,7 +12881,7 @@ code or content is strictly prohibited.</pre>
       }
       ctx.restore();
 
-      // V1.099: Slim copyright strip centered BELOW sender footer box
+      // V1.100: Slim copyright strip centered BELOW sender footer box
       const copyPhone = ((state.creatorFooterPhone || '').trim());
       const copyLine = copyPhone
         ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
@@ -13579,7 +13590,7 @@ code or content is strictly prohibited.</pre>
         if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
         showToast('🔄 Creator PIN डीफॉल्टवर रिसेट झाला!');
       });
-      // V1.099: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
+      // V1.100: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
       function recordCreatorSecurityEvent(eventType, detail) {
         try {
           if (typeof FEEDBACK_API_URL !== 'undefined' && FEEDBACK_API_URL) {
@@ -14360,6 +14371,8 @@ ${state.creatorRecoveryQuestion}
         const gBox = document.getElementById('tributeGarlandBox');
         const isTrib = state.bdayOccasion === 'tribute' || state.bdayOccasion === 'punyatithi';
         if (gBox) gBox.classList.toggle('hidden', !isTrib);
+        const advAcc = document.getElementById('advancedDecorAccordion');
+        if (advAcc && isTrib) advAcc.open = true;
         const gm = state.tributeGarlandMode || 'none';
         document.querySelectorAll('.garland-mode-btn').forEach(b => {
           const on = (b.getAttribute('data-garland') || 'none') === gm;
