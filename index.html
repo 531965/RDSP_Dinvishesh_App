@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.094)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.097)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -1409,7 +1409,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.094</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.097</span>
       </div>
     </div>
   </footer>
@@ -1590,7 +1590,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.094</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.097</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1648,6 +1648,9 @@ code or content is strictly prohibited.</pre>
               <button id="btnCancelPinPrompt" type="button" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-700 hover:bg-stone-100">रद्द</button>
             </div>
             <div id="aboutPinError" class="hidden text-[11px] font-bold text-red-700">❌ चुकीचा गुप्त कोड! कृपया पुन्हा प्रयत्न करा.</div>
+            <div class="pt-1">
+              <button id="btnForgotCreatorPinViaQuestion" type="button" class="text-[11px] font-extrabold text-indigo-800 underline hover:text-indigo-950">❓ गुप्त प्रश्नाने PIN रिसेट करा</button>
+            </div>
           </div>
         </div>
 
@@ -1704,7 +1707,26 @@ code or content is strictly prohibited.</pre>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="pinChangeMsg" class="text-[11px] font-bold text-stone-600"></span>
-              <button id="btnChangeCreatorPin" type="button" class="rounded-xl bg-sky-700 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-sky-800">🔐 कोड अपडेट करा</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="btnResetCreatorPinDefault" type="button" class="rounded-xl border border-amber-400 bg-amber-50 px-3 py-1.5 text-xs font-extrabold text-amber-950 hover:bg-amber-100">🔄 डीफॉल्ट PIN रिसेट करा</button>
+                <button id="btnChangeCreatorPin" type="button" class="rounded-xl bg-sky-700 px-3.5 py-1.5 text-xs font-extrabold text-white hover:bg-sky-800">🔐 कोड अपडेट करा</button>
+              </div>
+            </div>
+            <div class="mt-2.5 border-t border-sky-200 pt-2.5 space-y-2">
+              <div class="text-xs font-extrabold text-sky-950">📞 बॅनर व मेसेजवर दाखवायचा संपर्क मोबाईल नंबर (ऐच्छिक)</div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="editCreatorFooterPhone" type="tel" placeholder="उदा. 8329937248 (बदलता किंवा रिकामा करता येईल)" class="flex-1 min-w-[180px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-900" />
+                <button id="btnSaveCreatorFooterPhone" type="button" class="rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-800">💾 नंबर सेव्ह करा</button>
+              </div>
+            </div>
+            <div class="mt-2.5 border-t border-sky-200 pt-2.5 space-y-2">
+              <div class="text-xs font-extrabold text-sky-950">❓ गुप्त प्रश्न व उत्तर (PIN विसरल्यास सुरक्षित रिसेटसाठी)</div>
+              <input id="editRecoveryQuestion" type="text" placeholder="तुमचा गुप्त प्रश्न (उदा. माझे आवडते गाव कोणते?)" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-900" />
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="editRecoveryAnswer" type="password" autocomplete="off" placeholder="गुप्त उत्तर (SHA-256 एन्क्रिप्टेड सेव्ह होईल)" class="flex-1 min-w-[180px] rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-900" />
+                <button id="btnSaveRecoveryQuestion" type="button" class="rounded-xl bg-indigo-700 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-indigo-800">🔒 प्रश्न सेव्ह करा</button>
+              </div>
+              <div id="recoverySetupMsg" class="text-[11px] font-bold text-stone-600"></div>
             </div>
           </div>
         </div>
@@ -1855,7 +1877,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.094';
+    const APP_VERSION = 'V1.097';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8437,6 +8459,9 @@ code or content is strictly prohibited.</pre>
       occasionDecorSizePct: 100,
       customDecorPhotoData: '',
       selectedDecorStickerId: 'auto',
+      creatorFooterPhone: '8329937248',
+      creatorRecoveryQuestion: '',
+      creatorRecoveryAnswerHash: '',
       recipientCustomX: null,
       recipientCustomY: null
     };
@@ -8474,7 +8499,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.094: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.097: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -8487,6 +8512,12 @@ code or content is strictly prohibited.</pre>
       state.festivalSelectedPhotos = [];
       state.recipientCustomX = null;
       state.recipientCustomY = null;
+      if (!state.v1097PhoneDefaultApplied) {
+        if (!state.creatorFooterPhone || !String(state.creatorFooterPhone).trim()) {
+          state.creatorFooterPhone = '8329937248';
+        }
+        state.v1097PhoneDefaultApplied = true;
+      }
       if (state.bdayOccasion === 'festival') {
         state.bdayOccasion = 'birthday';
       }
@@ -11334,6 +11365,36 @@ code or content is strictly prohibited.</pre>
       return { W: parseInt(raw[0], 10) || 1080, H: parseInt(raw[1], 10) || 1350, isAuto: false };
     }
 
+    const DECOR_STICKER_GALLERY = [
+        // Cakes
+        { id: 'cake_classic', cat: 'cake', main: '🎂', side: '💐', accent: '🎈', name: 'क्लासिक केक', label: 'शुभेच्छा', bg: 'rgba(255,247,237,0.92)', border: '#f59e0b' },
+        { id: 'cake_pastry', cat: 'cake', main: '🍰', side: '🎁', accent: '✨', name: 'पेस्ट्री केक', label: 'वाढदिवस', bg: 'rgba(255,241,242,0.92)', border: '#f43f5e' },
+        { id: 'cake_cup', cat: 'cake', main: '🧁', side: '🎈', accent: '🎀', name: 'कपकेक', label: 'शुभेच्छा', bg: 'rgba(253,244,255,0.92)', border: '#d946ef' },
+        { id: 'cake_party', cat: 'cake', main: '🎂', side: '🎉', accent: '🎊', name: 'पार्टी केक', label: 'अभिनंदन', bg: 'rgba(254,249,195,0.92)', border: '#eab308' },
+        // Bouquets & Flowers
+        { id: 'bq_mixed', cat: 'bouquet', main: '💐', side: '🌸', accent: '✨', name: 'पुष्पगुच्छ', label: 'सदिच्छा', bg: 'rgba(253,242,248,0.92)', border: '#ec4899' },
+        { id: 'bq_rose', cat: 'bouquet', main: '🌹', side: '💐', accent: '❤️', name: 'लाल गुलाब', label: 'प्रेमपूर्वक', bg: 'rgba(255,241,242,0.92)', border: '#e11d48' },
+        { id: 'bq_tulip', cat: 'bouquet', main: '🌷', side: '🌿', accent: '✨', name: 'ट्यूलिप', label: 'शुभेच्छा', bg: 'rgba(240,253,244,0.92)', border: '#10b981' },
+        { id: 'bq_lotus', cat: 'bouquet', main: '🪷', side: '🙏', accent: '✨', name: 'कमळ पुष्प', label: 'अभिवादन', bg: 'rgba(255,247,237,0.92)', border: '#f97316' },
+        { id: 'bq_hibiscus', cat: 'bouquet', main: '🌺', side: '🍃', accent: '💐', name: 'जास्वंद', label: 'मंगलमय', bg: 'rgba(254,242,242,0.92)', border: '#ef4444' },
+        // Anniversary
+        { id: 'an_ring_cake', cat: 'anniversary', main: '💍', side: '💐', accent: '🎂', name: 'अंगठी व केक', label: 'अभिनंदन', bg: 'rgba(253,242,248,0.92)', border: '#ec4899' },
+        { id: 'an_ring_bq', cat: 'anniversary', main: '💍', side: '🌹', accent: '💖', name: 'अंगठी गुलाब', label: 'सहजीवन', bg: 'rgba(255,241,242,0.92)', border: '#db2777' },
+        { id: 'an_hearts', cat: 'anniversary', main: '💖', side: '💐', accent: '🎂', name: 'प्रेम हृदय', label: 'शुभेच्छा', bg: 'rgba(253,242,248,0.92)', border: '#e11d48' },
+        { id: 'an_diamond', cat: 'anniversary', main: '💎', side: '💐', accent: '🥂', name: 'रौप्य/सुवर्ण', label: 'हार्दिक', bg: 'rgba(240,249,255,0.92)', border: '#0284c7' },
+        // Tribute / Condolence
+        { id: 'tr_diya', cat: 'tribute', main: '🪔', side: '💐', accent: '🕊️', name: 'शांत पणती', label: 'श्रद्धांजली', bg: 'rgba(248,250,252,0.96)', border: '#64748b' },
+        { id: 'tr_dove', cat: 'tribute', main: '🕊️', side: '🌼', accent: '🙏', name: 'शांती कबुतर', label: 'भावपूर्ण', bg: 'rgba(241,245,249,0.96)', border: '#64748b' },
+        { id: 'tr_candle', cat: 'tribute', main: '🕯️', side: '💐', accent: '🙏', name: 'स्मृती ज्योत', label: 'स्मृतिदिन', bg: 'rgba(250,250,249,0.96)', border: '#78716c' },
+        { id: 'tr_flower', cat: 'tribute', main: '🌼', side: '🪔', accent: '🙏', name: 'पुष्पांजली', label: 'अभिवादन', bg: 'rgba(254,252,232,0.94)', border: '#a16207' },
+        { id: 'tr_hands', cat: 'tribute', main: '🙏', side: '🪔', accent: '🪷', name: 'विनम्र वंदन', label: 'श्रद्धांजली', bg: 'rgba(245,245,244,0.96)', border: '#78716c' },
+        // Jayanti & Congrats
+        { id: 'cn_trophy', cat: 'congrats', main: '🏆', side: '💐', accent: '✨', name: 'विजय चषक', label: 'अभिनंदन', bg: 'rgba(240,253,244,0.92)', border: '#10b981' },
+        { id: 'cn_medal', cat: 'congrats', main: '🥇', side: '🎉', accent: '💐', name: 'सुवर्ण पदक', label: 'गौरव', bg: 'rgba(254,249,195,0.92)', border: '#d97706' },
+        { id: 'cn_crown', cat: 'congrats', main: '👑', side: '🌹', accent: '✨', name: 'सन्मान मुकुट', label: 'मानाचा', bg: 'rgba(255,251,235,0.92)', border: '#b45309' },
+        { id: 'cn_star', cat: 'congrats', main: '🌟', side: '🏆', accent: '🎊', name: 'तेजस्वी यश', label: 'शुभेच्छा', bg: 'rgba(239,246,255,0.92)', border: '#2563eb' }
+      ];
+
     function drawBanner() {
       const canvas = document.getElementById('bannerCanvas');
       if (!canvas) return;
@@ -11592,7 +11653,7 @@ code or content is strictly prohibited.</pre>
       ctx.fillText(modeTitle, W / 2, headerY + Math.round(98 * u), headerCenterMaxW);
 
       const footerH = Math.round(204 * u);
-      const footerY = H - footerH - Math.round(44 * u);
+      const footerY = H - footerH - Math.round(52 * u);
       const showBottomQuoteStrip = state.mode !== 'suvichar';
       const quoteH = showBottomQuoteStrip ? Math.round(72 * u) : 0;
       const quoteY = footerY - quoteH - (showBottomQuoteStrip ? Math.round(14 * u) : 0);
@@ -12060,36 +12121,6 @@ code or content is strictly prohibited.</pre>
         }
       }
 
-      const DECOR_STICKER_GALLERY = [
-        // Cakes
-        { id: 'cake_classic', cat: 'cake', main: '🎂', side: '💐', accent: '🎈', name: 'क्लासिक केक', label: 'शुभेच्छा', bg: 'rgba(255,247,237,0.92)', border: '#f59e0b' },
-        { id: 'cake_pastry', cat: 'cake', main: '🍰', side: '🎁', accent: '✨', name: 'पेस्ट्री केक', label: 'वाढदिवस', bg: 'rgba(255,241,242,0.92)', border: '#f43f5e' },
-        { id: 'cake_cup', cat: 'cake', main: '🧁', side: '🎈', accent: '🎀', name: 'कपकेक', label: 'शुभेच्छा', bg: 'rgba(253,244,255,0.92)', border: '#d946ef' },
-        { id: 'cake_party', cat: 'cake', main: '🎂', side: '🎉', accent: '🎊', name: 'पार्टी केक', label: 'अभिनंदन', bg: 'rgba(254,249,195,0.92)', border: '#eab308' },
-        // Bouquets & Flowers
-        { id: 'bq_mixed', cat: 'bouquet', main: '💐', side: '🌸', accent: '✨', name: 'पुष्पगुच्छ', label: 'सदिच्छा', bg: 'rgba(253,242,248,0.92)', border: '#ec4899' },
-        { id: 'bq_rose', cat: 'bouquet', main: '🌹', side: '💐', accent: '❤️', name: 'लाल गुलाब', label: 'प्रेमपूर्वक', bg: 'rgba(255,241,242,0.92)', border: '#e11d48' },
-        { id: 'bq_tulip', cat: 'bouquet', main: '🌷', side: '🌿', accent: '✨', name: 'ट्यूलिप', label: 'शुभेच्छा', bg: 'rgba(240,253,244,0.92)', border: '#10b981' },
-        { id: 'bq_lotus', cat: 'bouquet', main: '🪷', side: '🙏', accent: '✨', name: 'कमळ पुष्प', label: 'अभिवादन', bg: 'rgba(255,247,237,0.92)', border: '#f97316' },
-        { id: 'bq_hibiscus', cat: 'bouquet', main: '🌺', side: '🍃', accent: '💐', name: 'जास्वंद', label: 'मंगलमय', bg: 'rgba(254,242,242,0.92)', border: '#ef4444' },
-        // Anniversary
-        { id: 'an_ring_cake', cat: 'anniversary', main: '💍', side: '💐', accent: '🎂', name: 'अंगठी व केक', label: 'अभिनंदन', bg: 'rgba(253,242,248,0.92)', border: '#ec4899' },
-        { id: 'an_ring_bq', cat: 'anniversary', main: '💍', side: '🌹', accent: '💖', name: 'अंगठी गुलाब', label: 'सहजीवन', bg: 'rgba(255,241,242,0.92)', border: '#db2777' },
-        { id: 'an_hearts', cat: 'anniversary', main: '💖', side: '💐', accent: '🎂', name: 'प्रेम हृदय', label: 'शुभेच्छा', bg: 'rgba(253,242,248,0.92)', border: '#e11d48' },
-        { id: 'an_diamond', cat: 'anniversary', main: '💎', side: '💐', accent: '🥂', name: 'रौप्य/सुवर्ण', label: 'हार्दिक', bg: 'rgba(240,249,255,0.92)', border: '#0284c7' },
-        // Tribute / Condolence
-        { id: 'tr_diya', cat: 'tribute', main: '🪔', side: '💐', accent: '🕊️', name: 'शांत पणती', label: 'श्रद्धांजली', bg: 'rgba(248,250,252,0.96)', border: '#64748b' },
-        { id: 'tr_dove', cat: 'tribute', main: '🕊️', side: '🌼', accent: '🙏', name: 'शांती कबुतर', label: 'भावपूर्ण', bg: 'rgba(241,245,249,0.96)', border: '#64748b' },
-        { id: 'tr_candle', cat: 'tribute', main: '🕯️', side: '💐', accent: '🙏', name: 'स्मृती ज्योत', label: 'स्मृतिदिन', bg: 'rgba(250,250,249,0.96)', border: '#78716c' },
-        { id: 'tr_flower', cat: 'tribute', main: '🌼', side: '🪔', accent: '🙏', name: 'पुष्पांजली', label: 'अभिवादन', bg: 'rgba(254,252,232,0.94)', border: '#a16207' },
-        { id: 'tr_hands', cat: 'tribute', main: '🙏', side: '🪔', accent: '🪷', name: 'विनम्र वंदन', label: 'श्रद्धांजली', bg: 'rgba(245,245,244,0.96)', border: '#78716c' },
-        // Jayanti & Congrats
-        { id: 'cn_trophy', cat: 'congrats', main: '🏆', side: '💐', accent: '✨', name: 'विजय चषक', label: 'अभिनंदन', bg: 'rgba(240,253,244,0.92)', border: '#10b981' },
-        { id: 'cn_medal', cat: 'congrats', main: '🥇', side: '🎉', accent: '💐', name: 'सुवर्ण पदक', label: 'गौरव', bg: 'rgba(254,249,195,0.92)', border: '#d97706' },
-        { id: 'cn_crown', cat: 'congrats', main: '👑', side: '🌹', accent: '✨', name: 'सन्मान मुकुट', label: 'मानाचा', bg: 'rgba(255,251,235,0.92)', border: '#b45309' },
-        { id: 'cn_star', cat: 'congrats', main: '🌟', side: '🏆', accent: '🎊', name: 'तेजस्वी यश', label: 'शुभेच्छा', bg: 'rgba(239,246,255,0.92)', border: '#2563eb' }
-      ];
-
       function getOccasionDecorSet(occ) {
         if (state.selectedDecorStickerId && state.selectedDecorStickerId !== 'auto') {
           const picked = DECOR_STICKER_GALLERY.find(s => s.id === state.selectedDecorStickerId);
@@ -12307,7 +12338,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.094: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.097: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12691,6 +12722,20 @@ code or content is strictly prohibited.</pre>
         ctx.fillText(senderInfo.role, sAnchorX, sBaseY + sStep1 + sStep2, sTextMaxW);
       }
       ctx.restore();
+
+      // V1.097: Slim copyright strip centered BELOW sender footer box
+      const copyPhone = ((state.creatorFooterPhone || '').trim());
+      const copyLine = copyPhone
+        ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
+        : '© श्री. रमेश दत्तात्रय पाटील';
+      ctx.save();
+      ctx.font = `700 ${Math.round(19 * u)}px "${state.bodyFont}", "Noto Sans Devanagari", sans-serif`;
+      ctx.fillStyle = (pal && pal.text) ? pal.text : '#44403c';
+      ctx.globalAlpha = 0.88;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(copyLine, W / 2, footerY + footerH + Math.round(27 * u), innerW);
+      ctx.restore();
     }
 
     // =========================================================================
@@ -12858,6 +12903,7 @@ code or content is strictly prohibited.</pre>
         lines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
         lines.push('');
         lines.push('✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_');
+        if (state.creatorFooterPhone && state.creatorFooterPhone.trim()) lines.push(`📞 संपर्क: ${state.creatorFooterPhone.trim()}`);
       }
 
       const fullText = lines.join('\n');
@@ -12904,6 +12950,7 @@ code or content is strictly prohibited.</pre>
             pLines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
             pLines.push('');
             pLines.push('✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_');
+            if (state.creatorFooterPhone && state.creatorFooterPhone.trim()) pLines.push(`📞 संपर्क: ${state.creatorFooterPhone.trim()}`);
           }
           panchangTa.value = pLines.join('\n');
         }
@@ -13367,6 +13414,131 @@ code or content is strictly prohibited.</pre>
         showToast('✅ नवीन गुप्त कोड (Creator PIN) यशस्वीरित्या सेव्ह झाला!');
         setTimeout(() => alert('✅ नवीन गुप्त कोड (Creator PIN) यशस्वीरित्या सेव्ह झाला!'), 80);
       });
+      document.getElementById('btnResetCreatorPinDefault')?.addEventListener('click', () => {
+        if (!confirm('तुम्हाला तुमचा Creator PIN पुन्हा मूळ (डीफॉल्ट) गुप्त कोडवर रिसेट करायचा आहे का?')) return;
+        state.creatorPinHash = '';
+        state.creatorModeUnlocked = true;
+        state.creatorDeviceAuthorized = true;
+        try { localStorage.setItem('rdsp_creator_device_auth_v1', '1'); } catch (e) {}
+        saveState();
+        const msgEl = document.getElementById('pinChangeMsg');
+        if (msgEl) {
+          msgEl.className = 'mt-1 rounded-xl border-2 border-emerald-500 bg-emerald-100 px-3 py-2 text-xs font-extrabold text-emerald-950 shadow-sm';
+          msgEl.textContent = '✅ गुप्त कोड मूळ डीफॉल्ट PIN वर यशस्वीरित्या रिसेट झाला!';
+        }
+        if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
+        showToast('🔄 Creator PIN डीफॉल्टवर रिसेट झाला!');
+      });
+      // V1.097: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
+      function recordCreatorSecurityEvent(eventType, detail) {
+        try {
+          if (typeof FEEDBACK_API_URL !== 'undefined' && FEEDBACK_API_URL) {
+            fetch(FEEDBACK_API_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'security_alert',
+                eventType,
+                detail: String(detail || ''),
+                ts: new Date().toISOString(),
+                device: (typeof getLaunchModeAndDevice === 'function') ? getLaunchModeAndDevice() : {}
+              })
+            }).catch(() => {});
+          }
+        } catch (e) {}
+      }
+      function getPinLockState() {
+        try {
+          const raw = JSON.parse(localStorage.getItem('rdsp_creator_pin_fail_state_v1') || '{}');
+          return { fails: Number(raw.fails) || 0, lockedUntil: Number(raw.lockedUntil) || 0 };
+        } catch (e) {
+          return { fails: 0, lockedUntil: 0 };
+        }
+      }
+      function isCreatorPinLocked() {
+        const st = getPinLockState();
+        if (st.lockedUntil > Date.now()) {
+          const mins = Math.max(1, Math.ceil((st.lockedUntil - Date.now()) / 60000));
+          showToast(`🔒 सुरक्षेसाठी PIN ${toMarathiDigits(mins)} मिनिटांसाठी लॉक आहे.`);
+          return true;
+        }
+        return false;
+      }
+      function recordPinFailure(reason) {
+        const st = getPinLockState();
+        const nextFails = st.fails + 1;
+        const lockedUntil = nextFails >= 5 ? (Date.now() + 15 * 60 * 1000) : 0;
+        try { localStorage.setItem('rdsp_creator_pin_fail_state_v1', JSON.stringify({ fails: lockedUntil ? 0 : nextFails, lockedUntil })); } catch (e) {}
+        recordCreatorSecurityEvent(lockedUntil ? 'pin_locked_15m' : 'pin_failed', `${reason} (attempt ${nextFails})`);
+      }
+      function clearPinFailures() {
+        try { localStorage.removeItem('rdsp_creator_pin_fail_state_v1'); } catch (e) {}
+      }
+
+      const editPhoneEl = document.getElementById('editCreatorFooterPhone');
+      if (editPhoneEl) editPhoneEl.value = state.creatorFooterPhone || '';
+      document.getElementById('btnSaveCreatorFooterPhone')?.addEventListener('click', () => {
+        const val = (document.getElementById('editCreatorFooterPhone')?.value || '').trim();
+        state.creatorFooterPhone = val;
+        saveState();
+        drawBanner();
+        generateWhatsAppMessage();
+        showToast(val ? `📞 बॅनर व मेसेजवर संपर्क नंबर सेव्ह झाला: ${val}` : 'ℹ️ संपर्क नंबर काढला — बॅनरवर फक्त तुमचे नाव दिसेल.');
+      });
+
+      const editRecQ = document.getElementById('editRecoveryQuestion');
+      if (editRecQ) editRecQ.value = state.creatorRecoveryQuestion || '';
+      document.getElementById('btnSaveRecoveryQuestion')?.addEventListener('click', () => {
+        const q = (document.getElementById('editRecoveryQuestion')?.value || '').trim();
+        const a = (document.getElementById('editRecoveryAnswer')?.value || '').trim().toLowerCase();
+        const msgEl = document.getElementById('recoverySetupMsg');
+        if (!q || a.length < 2) {
+          if (msgEl) { msgEl.className = 'text-[11px] font-bold text-red-700'; msgEl.textContent = '❌ कृपया प्रश्न आणि किमान २ अक्षरांचे उत्तर भरा.'; }
+          return;
+        }
+        state.creatorRecoveryQuestion = q;
+        state.creatorRecoveryAnswerHash = sha256Hex(a);
+        saveState();
+        const aEl = document.getElementById('editRecoveryAnswer');
+        if (aEl) aEl.value = '';
+        if (msgEl) { msgEl.className = 'text-[11px] font-extrabold text-emerald-800'; msgEl.textContent = '✅ गुप्त प्रश्न व उत्तर (एन्क्रिप्टेड हॅश) यशस्वीरित्या सेव्ह झाले!'; }
+        showToast('🔒 गुप्त प्रश्न व उत्तर सेव्ह झाले!');
+      });
+
+      document.getElementById('btnForgotCreatorPinViaQuestion')?.addEventListener('click', () => {
+        if (isCreatorPinLocked()) return;
+        if (!state.creatorRecoveryQuestion || !state.creatorRecoveryAnswerHash) {
+          alert('सध्या गुप्त प्रश्न सेट केलेला नाही. कृपया निर्माता परिचय मधून पहिल्यांदा गुप्त प्रश्न व उत्तर सेट करा.');
+          return;
+        }
+        const ans = prompt(`गुप्त प्रश्न:
+${state.creatorRecoveryQuestion}
+
+कृपया तुमचे उत्तर टाका:`);
+        if (ans === null) return;
+        const cleanAns = ans.trim().toLowerCase();
+        if (sha256Hex(cleanAns) === state.creatorRecoveryAnswerHash) {
+          clearPinFailures();
+          const newPin = normalizePinDigits(prompt('उत्तर बरोबर आहे! आता नवीन किमान ४ अंकी Creator PIN टाका:') || '');
+          if (newPin.length >= 4) {
+            state.creatorPinHash = sha256Hex(newPin);
+            state.creatorModeUnlocked = true;
+            state.creatorDeviceAuthorized = true;
+            try { localStorage.setItem('rdsp_creator_device_auth_v1', '1'); } catch (e) {}
+            saveState();
+            if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
+            recordCreatorSecurityEvent('pin_reset_via_question', 'PIN successfully reset via recovery question');
+            showToast('✅ नवीन Creator PIN सेट झाला व निर्माता मोड चालू झाला!');
+          } else {
+            showToast('❌ नवीन PIN किमान ४ अंकांचा असावा.');
+          }
+        } else {
+          recordPinFailure('wrong_recovery_answer');
+          showToast('❌ चुकीचे उत्तर! हा प्रयत्न सुरक्षा लॉगमध्ये नोंदवला गेला आहे.');
+        }
+      });
+
       document.getElementById('btnCancelAboutEdit').addEventListener('click', () => openAboutCreatorModal(false));
       let pendingCreatorPhoto = null;
       document.getElementById('editCreatorPhotoFile').addEventListener('change', (e) => {
@@ -15151,17 +15323,20 @@ code or content is strictly prohibited.</pre>
           saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
           showToast('🔒 सामान्य युजर मोड चालू (बॅनरवर १ दिनविशेष)');
         } else {
+          if (isCreatorPinLocked()) return;
           const entered = prompt('निर्माता मोड (३–४+ दिनविशेष बॅनरवर व प्रगत फॉन्ट सेटिंग्ज) अनलॉक करण्यासाठी तुमचा गुप्त Creator PIN टाका:');
           const cleanPin = normalizePinDigits(entered);
           const activeHash = state.creatorPinHash || DEFAULT_CREATOR_PIN_HASH;
           if (entered !== null && cleanPin && sha256Hex(cleanPin) === activeHash) {
+            clearPinFailures();
             state.creatorModeUnlocked = true;
             state.creatorDeviceAuthorized = true;
             try { localStorage.setItem('rdsp_creator_device_auth_v1', '1'); } catch (e) {}
             saveState(); updateCreatorModeBtnUI(); loadDinvisheshForDate(state.dateISO, false); syncRemoteDailyDinvishesh(state.dateISO); drawBanner(); generateWhatsAppMessage(); renderBannerSwitcherBar();
             showToast('🔓 निर्माता मोड अनलॉक! आता प्रगत फॉन्ट सेटिंग्ज व ३–४+ दिनविशेष निवडता येतील.');
           } else if (entered !== null) {
-            showToast('❌ चुकीचा Creator PIN!');
+            recordPinFailure('wrong_creator_mode_pin');
+            showToast('❌ चुकीचा Creator PIN! (कस्टम PIN विसरल्यास "निर्माता परिचय" मधून गुप्त प्रश्नाने रिसेट करा.)');
           }
         }
       });
@@ -15275,7 +15450,7 @@ code or content is strictly prohibited.</pre>
           ? rawM.replace(/\n*📲 \*असेच सुंदर दिनविशेष व शुभेच्छा बॅनर\/मेसेज बनवा(?: व ॲप इन्स्टॉल करा)?:\*\n+https:\/\/531965\.github\.io\/RDSP_Dinvishesh_App\/\?install=1(?:\n+✨ _ॲप निर्माता व संकल्पना: श्री\. रमेश दत्तात्रय पाटील \(RDSP\)_)?\s*$/, '').trim()
           : rawM;
         const pWithLink = (p && !p.includes('RDSP_Dinvishesh_App/?install=1') && state.includeAppLinkInMessage !== false)
-          ? `${p}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\n\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_`
+          ? `${p}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\n\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_${(state.creatorFooterPhone && state.creatorFooterPhone.trim()) ? '\n📞 संपर्क: ' + state.creatorFooterPhone.trim() : ''}`
           : p;
         const combined = pWithLink ? `${mClean}\n\n━━━━━━━━━━━━━━\n${pWithLink}` : mClean;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -15322,7 +15497,7 @@ code or content is strictly prohibited.</pre>
         const ta = document.getElementById('whatsappMessageTextarea');
         let msg = (ta ? ta.value : '').trim();
         if (state.includeAppLinkInMessage !== false && !msg.includes('RDSP_Dinvishesh_App')) {
-          msg = `${msg}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\n\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_`.trim();
+          msg = `${msg}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\n\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_${(state.creatorFooterPhone && state.creatorFooterPhone.trim()) ? '\n📞 संपर्क: ' + state.creatorFooterPhone.trim() : ''}`.trim();
           if (ta) {
             ta.value = msg;
             renderFormattedMessagePreview(msg);
