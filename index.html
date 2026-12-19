@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.097)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.098)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -517,7 +517,41 @@
                 <button type="button" data-dcat="tribute" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">🕯️ श्रद्धांजली</button>
                 <button type="button" data-dcat="congrats" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">🏆 अभिनंदन/जयंती</button>
               </div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                <div class="flex flex-wrap items-center gap-1" id="decorTargetBar">
+                  <span class="text-[10px] font-bold text-amber-900">कुठे लावायचे:</span>
+                  <button type="button" data-dtarget="both" class="decor-target-btn rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold text-white">दोन्हीकडे</button>
+                  <button type="button" data-dtarget="top" class="decor-target-btn rounded-md border border-amber-300 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-950">वरती (फोटो बाजू)</button>
+                  <button type="button" data-dtarget="bottom" class="decor-target-btn rounded-md border border-amber-300 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-950">खाली (कविता बाजू)</button>
+                </div>
+                <button id="btnSwapTopBottomDecor" type="button" class="rounded-md border border-indigo-300 bg-indigo-50 px-2 py-0.5 text-[10px] font-extrabold text-indigo-950 shadow-sm hover:bg-indigo-100 active:scale-95 transition">
+                  ⇄ बाजू बदला
+                </button>
+              </div>
               <div id="decorStickerGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-40 overflow-y-auto rounded-lg border border-amber-200 bg-white/85 p-1.5"></div>
+            </div>
+
+            <div id="bannerLayoutThemeBox" class="border-t border-amber-200/80 pt-2 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] font-extrabold text-amber-950">🖼️ बॅनर डिझाईन थीम (सामान्य युजर व निर्माता दोघांसाठी)</span>
+              </div>
+              <div id="bannerLayoutThemeBar" class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-ltheme="classic" class="layout-theme-btn rounded-lg border-2 border-amber-600 bg-amber-100 px-2 py-1.5 text-[10px] font-extrabold text-amber-950">✨ क्लासिक गोल्ड</button>
+                <button type="button" data-ltheme="royal" class="layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50">👑 रॉयल प्रीमियम</button>
+                <button type="button" data-ltheme="arch" class="layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50">🏛️ कमानदार (Arch)</button>
+              </div>
+            </div>
+
+            <div id="tributeGarlandBox" class="hidden border-t border-stone-300/80 pt-2 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] font-extrabold text-stone-800">🌼 पुण्यतिथी / श्रद्धांजली फोटोसाठी फुलांचा हार</span>
+              </div>
+              <div id="tributeGarlandBar" class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-garland="none" class="garland-mode-btn rounded-lg border-2 border-stone-600 bg-stone-200 px-2 py-1.5 text-[10px] font-extrabold text-stone-900">नाही</button>
+                <button type="button" data-garland="bottom" class="garland-mode-btn rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-stone-50">🌼 खालून हार</button>
+                <button type="button" data-garland="full" class="garland-mode-btn rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-stone-50">🌸 चौफेर माळ</button>
+              </div>
+              <p class="text-[10px] text-stone-600">श्रद्धांजली किंवा पुण्यतिथी फोटोवर झेंडू, मोगरा व गुलाबाची आदरपूर्वक फुलांची माळ जोडली जाईल.</p>
             </div>
           </div>
 
@@ -1155,6 +1189,12 @@
             <p class="text-[11px] font-extrabold text-amber-950">✅ मेसेज १ पाठवला व पंचांग कॉपी झाले! आता स्वतंत्र पंचांग पाठवण्यासाठी खाली क्लिक करा:</p>
             <button id="btnStep2SendPanchangWa" type="button" class="w-full rounded-lg bg-emerald-700 py-2 text-xs font-extrabold text-white shadow hover:bg-emerald-800">📲 मेसेज २ (आजचे पंचांग) WhatsApp वर पाठवा</button>
           </div>
+          <div id="creatorWaPreviewBar" class="creator-only-font-ui hidden rounded-xl border border-indigo-300 bg-indigo-50/90 p-2 space-y-1">
+            <button id="btnCreatorSendLogoLinkWa" type="button" class="w-full flex items-center justify-center gap-1.5 rounded-lg bg-indigo-700 py-2 text-[11px] font-extrabold text-white shadow hover:bg-indigo-800 active:scale-95 transition">
+              <span>🔗</span> <span>निर्माता: लोगो प्रिव्ह्यू व ॲक्टिव्ह लिंक WhatsApp वर पाठवा</span>
+            </button>
+            <p class="text-[10px] text-indigo-900/80 text-center">लांब मेसेजमध्ये WhatsApp लोगो कार्ड लपवतो; हे बटण संपूर्ण मेसेज कॉपी करून छोट्या ॲक्टिव्ह लिंकसह लोगो कार्ड उघडते.</p>
+          </div>
         </div>
 
         <!-- Creator-Only Message Alignment & B/I/U Bar (Hidden for standard users) -->
@@ -1409,7 +1449,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.097</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.098</span>
       </div>
     </div>
   </footer>
@@ -1590,7 +1630,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.097</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.098</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1877,7 +1917,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.097';
+    const APP_VERSION = 'V1.098';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8459,6 +8499,12 @@ code or content is strictly prohibited.</pre>
       occasionDecorSizePct: 100,
       customDecorPhotoData: '',
       selectedDecorStickerId: 'auto',
+      selectedBottomDecorStickerId: 'auto',
+      decorPositionsSwapped: false,
+      bannerLayoutTheme: 'classic',
+      tributeGarlandMode: 'none',
+      dvRemoteCacheMmdd: '',
+      dvRemoteCacheEvents: [],
       creatorFooterPhone: '8329937248',
       creatorRecoveryQuestion: '',
       creatorRecoveryAnswerHash: '',
@@ -8499,7 +8545,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.097: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.098: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -9301,16 +9347,29 @@ code or content is strictly prohibited.</pre>
         if (typeof showToast === 'function') showToast('🔒 सामान्य युजरसाठी फक्त काल, आज व उद्या या ३ दिवसांचेच दिनविशेष उपलब्ध आहेत.');
         return;
       }
-      const fresh = buildEventsForDate(isoStr);
-      if (preserveCustom && Array.isArray(state.dvEvents)) {
-        const customs = state.dvEvents.filter(ev => ev.isCustom);
-        state.dvEvents = [...customs, ...fresh];
+      const _mmddLoad = (isoStr || '').slice(5);
+      const _hasFreshRemote = (
+        state.dvRemoteCacheMmdd === _mmddLoad &&
+        Array.isArray(state.dvRemoteCacheEvents) &&
+        state.dvRemoteCacheEvents.length > 0
+      );
+      const builtInFresh = buildEventsForDate(isoStr);
+      const baseEvents = (_hasFreshRemote && state.dvRemoteCacheEvents.length >= builtInFresh.length)
+        ? state.dvRemoteCacheEvents.map(ev => ({ ...ev }))
+        : builtInFresh;
+      const prevCustoms = Array.isArray(state.dvEvents) ? state.dvEvents.filter(ev => ev && ev.isCustom) : [];
+      if (preserveCustom || _hasFreshRemote) {
+        state.dvEvents = [...prevCustoms, ...baseEvents];
       } else {
-        state.dvEvents = fresh;
+        state.dvEvents = baseEvents;
       }
       const indices = pickDiverseCategoryIndices(state.dvEvents, Math.min(4, state.dvEvents.length));
-      state.dvBannerIndices = indices.slice();
-      state.dvMsgIndices = indices.slice();
+      state.dvBannerIndices = state.creatorModeUnlocked
+        ? (indices.length ? indices.slice() : [0])
+        : [indices[0] || 0];
+      state.dvMsgIndices = _hasFreshRemote
+        ? state.dvEvents.map((_, i) => i)
+        : indices.slice();
       state.dvHeroCustomX = null;
       state.dvHeroCustomY = null;
       // Rotate Suvichar automatically when date changes (unless user typed custom text)
@@ -12121,10 +12180,23 @@ code or content is strictly prohibited.</pre>
         }
       }
 
-      function getOccasionDecorSet(occ) {
-        if (state.selectedDecorStickerId && state.selectedDecorStickerId !== 'auto') {
-          const picked = DECOR_STICKER_GALLERY.find(s => s.id === state.selectedDecorStickerId);
+      function getOccasionDecorSet(occ, zone = 'top') {
+        const swapped = !!state.decorPositionsSwapped;
+        const effZone = swapped ? (zone === 'top' ? 'bottom' : 'top') : zone;
+        const stickerId = effZone === 'bottom'
+          ? (state.selectedBottomDecorStickerId || 'auto')
+          : (state.selectedDecorStickerId || 'auto');
+        if (stickerId && stickerId !== 'auto') {
+          const picked = DECOR_STICKER_GALLERY.find(s => s.id === stickerId);
           if (picked) return picked;
+        }
+        // Smart complementary default for Bottom (poem side) when set to 'auto'
+        if (effZone === 'bottom') {
+          if (occ === 'birthday') return { main: '💐', side: '🎁', accent: '✨', label: 'शुभेच्छा', bg: 'rgba(255,247,237,0.85)', border: '#f59e0b' };
+          if (occ === 'anniversary') return { main: '🎂', side: '💖', accent: '🥂', label: 'अभिनंदन', bg: 'rgba(253,242,248,0.88)', border: '#ec4899' };
+          if (occ === 'jayanti') return { main: '🙏', side: '🌸', accent: '✨', label: 'अभिवादन', bg: 'rgba(255,251,235,0.88)', border: '#d97706' };
+          if (occ === 'punyatithi' || occ === 'tribute') return { main: '🕯️', side: '🌸', accent: '🙏', label: 'श्रद्धांजली', bg: 'rgba(248,250,252,0.92)', border: '#94a3b8' };
+          if (occ === 'congrats') return { main: '🌟', side: '🎉', accent: '💐', label: 'गौरव', bg: 'rgba(240,253,244,0.88)', border: '#10b981' };
         }
         if (occ === 'birthday') return { main: '🎂', side: '💐', accent: '🎈', label: 'शुभेच्छा', bg: 'rgba(255,247,237,0.85)', border: '#f59e0b' };
         if (occ === 'anniversary') return { main: '💍', side: '💐', accent: '🎂', label: 'अभिनंदन', bg: 'rgba(253,242,248,0.88)', border: '#ec4899' };
@@ -12134,27 +12206,95 @@ code or content is strictly prohibited.</pre>
         return { main: '💐', side: '✨', accent: '🪔', label: 'शुभेच्छा', bg: 'rgba(255,251,235,0.88)', border: '#d97706' };
       }
 
-      function drawOccasionWingCard(ctx, occ, isLeft, x, y, w, h, pal, u) {
+      function drawTributeGarlandOnFrame(ctx, fx, fy, fw, fh, u) {
+        const gMode = state.tributeGarlandMode || 'none';
+        if (gMode === 'none') return;
+        const isTrib = state.bdayOccasion === 'punyatithi' || state.bdayOccasion === 'tribute';
+        if (!isTrib) return;
+        const palette = ['#f97316', '#facc15', '#fb923c', '#ffffff', '#e11d48', '#facc15', '#f97316'];
+        const r = Math.max(5, Math.round(9.5 * u));
+        const drawBead = (bx, by, col, sz) => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bx, by, sz, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.lineWidth = Math.max(1, Math.round(1.2 * u));
+          ctx.strokeStyle = col === '#ffffff' ? '#cbd5e1' : 'rgba(124,45,18,0.45)';
+          ctx.stroke();
+          // Tiny petal highlight dot
+          ctx.beginPath();
+          ctx.arc(bx - sz * 0.25, by - sz * 0.25, sz * 0.28, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.55)';
+          ctx.fill();
+          ctx.restore();
+        };
+        if (gMode === 'bottom') {
+          // Graceful U-shaped marigold & jasmine haar draped across lower edge of portrait
+          const steps = 15;
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const bx = fx + fw * (0.04 + t * 0.92);
+            const dip = Math.sin(t * Math.PI);
+            const by = fy + fh * 0.72 + dip * (fh * 0.26);
+            drawBead(bx, by, palette[i % palette.length], r * (0.95 + dip * 0.18));
+            if (i % 3 === 1 && dip > 0.35) {
+              drawBead(bx, by + r * 1.15, i % 2 === 0 ? '#e11d48' : '#16a34a', r * 0.65);
+            }
+          }
+          // Center pendant rose
+          drawBead(fx + fw / 2, fy + fh * 0.98 + r * 0.4, '#e11d48', r * 1.35);
+          drawBead(fx + fw / 2, fy + fh * 0.98 + r * 0.4, '#fde047', r * 0.5);
+        } else if (gMode === 'full') {
+          // Full respectful flower garland around all four sides
+          const pad = Math.round(3 * u);
+          const x0 = fx - pad, y0 = fy - pad, x1 = fx + fw + pad, y1 = fy + fh + pad;
+          const step = Math.max(12, Math.round(r * 1.65));
+          let idx = 0;
+          for (let bx = x0; bx <= x1; bx += step) {
+            drawBead(bx, y0, palette[idx++ % palette.length], r);
+          }
+          for (let by = y0 + step; by <= y1; by += step) {
+            drawBead(x1, by, palette[idx++ % palette.length], r);
+          }
+          for (let bx = x1 - step; bx >= x0; bx -= step) {
+            drawBead(bx, y1, palette[idx++ % palette.length], r);
+          }
+          for (let by = y1 - step; by > y0; by -= step) {
+            drawBead(x0, by, palette[idx++ % palette.length], r);
+          }
+          // Corner roses
+          [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].forEach(([cx, cy]) => {
+            drawBead(cx, cy, '#e11d48', r * 1.3);
+            drawBead(cx, cy, '#fef08a', r * 0.45);
+          });
+        }
+      }
+
+      function drawOccasionWingCard(ctx, occ, isLeft, x, y, w, h, pal, u, zone = 'top') {
         if (w < 60 * u || h < 74 * u) return;
-        const d = getOccasionDecorSet(occ);
+        const d = getOccasionDecorSet(occ, zone);
+        const lTheme = state.bannerLayoutTheme || 'classic';
         const decorScale = Math.max(0.6, Math.min(1.8, (Number(state.occasionDecorSizePct) || 100) / 100));
         ctx.save();
-        // Subtle ornamental studio panel with refined double border (NO blur!)
-        ctx.fillStyle = d.bg;
+        const cardBg = lTheme === 'royal' ? 'rgba(255,245,235,0.92)' : (lTheme === 'arch' ? 'rgba(255,255,255,0.88)' : d.bg);
+        const cardBorder = lTheme === 'royal' ? '#9d174d' : (lTheme === 'arch' ? '#b45309' : d.border);
+        const cardRad = lTheme === 'arch' ? Math.round(Math.min(w, h) * 0.42) : Math.round(20 * u);
+        ctx.fillStyle = cardBg;
         ctx.beginPath();
-        ctx.roundRect(x, y, w, h, Math.round(20 * u));
+        ctx.roundRect(x, y, w, h, cardRad);
         ctx.fill();
-        ctx.lineWidth = Math.max(1.5, Math.round(2.2 * u));
-        ctx.strokeStyle = d.border;
-        ctx.globalAlpha = 0.62;
+        ctx.lineWidth = Math.max(1.5, Math.round((lTheme === 'royal' ? 3 : 2.2) * u));
+        ctx.strokeStyle = cardBorder;
+        ctx.globalAlpha = lTheme === 'arch' ? 0.50 : 0.70;
         ctx.stroke();
         ctx.globalAlpha = 1;
 
         // Inner hairline accent for polished greeting-card look
-        if (w >= 86 * u && h >= 98 * u) {
-          ctx.strokeStyle = d.border;
-          ctx.lineWidth = Math.max(1, Math.round(1 * u));
-          ctx.globalAlpha = 0.28;
+        if (w >= 86 * u && h >= 98 * u && lTheme !== 'arch') {
+          ctx.strokeStyle = cardBorder;
+          ctx.lineWidth = Math.max(1, Math.round(1.2 * u));
+          ctx.globalAlpha = lTheme === 'royal' ? 0.45 : 0.28;
           ctx.beginPath();
           ctx.roundRect(x + Math.round(6 * u), y + Math.round(6 * u), w - Math.round(12 * u), h - Math.round(12 * u), Math.round(15 * u));
           ctx.stroke();
@@ -12308,8 +12448,8 @@ code or content is strictly prohibited.</pre>
             const wingGap = Math.round(14 * u);
             const leftWingW = (pairLeftX - boxX) - wingGap * 1.4;
             const rightWingW = (boxX + boxW - (pairLeftX + totalPairW)) - wingGap * 1.4;
-            drawOccasionWingCard(ctx, state.bdayOccasion, true, boxX + wingGap * 0.7, boxY + wingGap * 0.7, leftWingW, scaledBoxH - wingGap * 1.4, pal, u);
-            drawOccasionWingCard(ctx, state.bdayOccasion, false, pairLeftX + totalPairW + wingGap * 0.7, boxY + wingGap * 0.7, rightWingW, scaledBoxH - wingGap * 1.4, pal, u);
+            drawOccasionWingCard(ctx, state.bdayOccasion, true, boxX + wingGap * 0.7, boxY + wingGap * 0.7, leftWingW, scaledBoxH - wingGap * 1.4, pal, u, 'top');
+            drawOccasionWingCard(ctx, state.bdayOccasion, false, pairLeftX + totalPairW + wingGap * 0.7, boxY + wingGap * 0.7, rightWingW, scaledBoxH - wingGap * 1.4, pal, u, 'top');
 
             drawFramedImageOrGraphic(ctx, img1, '', effectiveRecipientShape, pairLeftX + pairSize / 2, pairCy, pairSize, pal.accent);
             drawFramedImageOrGraphic(ctx, img2, '', effectiveRecipientShape, pairLeftX + pairSize + pairGap + pairSize / 2, pairCy, pairSize, '#db2777');
@@ -12338,7 +12478,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.097: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.098: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12391,22 +12531,27 @@ code or content is strictly prohibited.</pre>
                 const wingGap = Math.round(16 * u);
                 const leftWingW = (dx - boxX) - wingGap * 1.5;
                 const rightWingW = (boxX + boxW - (dx + pW)) - wingGap * 1.5;
-                drawOccasionWingCard(ctx, state.bdayOccasion, true, boxX + wingGap * 0.75, boxY + wingGap * 0.75, leftWingW, scaledBoxH - wingGap * 1.5, pal, u);
-                drawOccasionWingCard(ctx, state.bdayOccasion, false, dx + pW + wingGap * 0.75, boxY + wingGap * 0.75, rightWingW, scaledBoxH - wingGap * 1.5, pal, u);
+                drawOccasionWingCard(ctx, state.bdayOccasion, true, boxX + wingGap * 0.75, boxY + wingGap * 0.75, leftWingW, scaledBoxH - wingGap * 1.5, pal, u, 'top');
+                drawOccasionWingCard(ctx, state.bdayOccasion, false, dx + pW + wingGap * 0.75, boxY + wingGap * 0.75, rightWingW, scaledBoxH - wingGap * 1.5, pal, u, 'top');
 
+                const _pLTheme = state.bannerLayoutTheme || 'classic';
+                const _pRadii = _pLTheme === 'arch'
+                  ? [Math.round(pW / 2), Math.round(pW / 2), Math.round(16 * u), Math.round(16 * u)]
+                  : Math.round(16 * u);
                 ctx.save();
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, pW, realH, Math.round(16 * u));
+                ctx.roundRect(dx, dy, pW, realH, _pRadii);
                 ctx.clip();
                 ctx.drawImage(activeImg, dx, dy, pW, realH);
                 ctx.restore();
                 ctx.save();
-                ctx.lineWidth = Math.max(2.5, Math.round(4 * u));
-                ctx.strokeStyle = pal.accent;
+                ctx.lineWidth = Math.max(2.5, Math.round((_pLTheme === 'royal' ? 5.5 : 4) * u));
+                ctx.strokeStyle = _pLTheme === 'royal' ? '#9d174d' : pal.accent;
                 ctx.beginPath();
-                ctx.roundRect(dx, dy, pW, realH, Math.round(16 * u));
+                ctx.roundRect(dx, dy, pW, realH, _pRadii);
                 ctx.stroke();
                 ctx.restore();
+                drawTributeGarlandOnFrame(ctx, dx, dy, pW, realH, u);
                 _activeHeroDragRect = { cx: W / 2, cy: boxY + scaledBoxH / 2, r: Math.max(pW, realH) / 2 };
               }
               photoBottomY = boxY + scaledBoxH + Math.round(24 * u);
@@ -12464,6 +12609,7 @@ code or content is strictly prohibited.</pre>
             if (!useTopShowcase && !(hasProseAndPoem && !isFest && !isLandscapePhoto)) {
               window._pendingPoemSidePhoto = null;
               drawFramedImageOrGraphic(ctx, activeImg, '', effectiveRecipientShape, px, py, dSize, pal.accent);
+              drawTributeGarlandOnFrame(ctx, px - dSize / 2, py - dSize / 2, dSize, dSize, u);
               _activeHeroDragRect = { cx: px, cy: py, r: dSize / 2 };
             }
           }
@@ -12561,16 +12707,16 @@ code or content is strictly prohibited.</pre>
             const ey = nextTextY + Math.round(4 * u);
             if (emblemW >= Math.round(70 * u)) {
               // Professional symmetrical cards on BOTH left AND right of the poem!
-              drawOccasionWingCard(ctx, state.bdayOccasion, true, textColX, ey, emblemW, emblemH, pal, u);
+              drawOccasionWingCard(ctx, state.bdayOccasion, true, textColX, ey, emblemW, emblemH, pal, u, 'bottom');
               poemX = textColX + emblemW + eGap;
               poemW = Math.max(Math.round(260 * u), textColW - (emblemW + eGap) * 2);
               const rx = poemX + poemW + eGap;
-              drawOccasionWingCard(ctx, state.bdayOccasion, false, rx, ey, emblemW, emblemH, pal, u);
+              drawOccasionWingCard(ctx, state.bdayOccasion, false, rx, ey, emblemW, emblemH, pal, u, 'bottom');
             } else {
               const singleW = Math.min(Math.round(138 * u * decorScaleP), Math.round(innerW * 0.28));
               poemW = Math.max(Math.round(240 * u), textColW - singleW - eGap);
               const ex = textColX + poemW + eGap;
-              drawOccasionWingCard(ctx, state.bdayOccasion, false, ex, ey, singleW, emblemH, pal, u);
+              drawOccasionWingCard(ctx, state.bdayOccasion, false, ex, ey, singleW, emblemH, pal, u, 'bottom');
             }
           }
           if (pSide && pSide.activeImg) {
@@ -12723,7 +12869,7 @@ code or content is strictly prohibited.</pre>
       }
       ctx.restore();
 
-      // V1.097: Slim copyright strip centered BELOW sender footer box
+      // V1.098: Slim copyright strip centered BELOW sender footer box
       const copyPhone = ((state.creatorFooterPhone || '').trim());
       const copyLine = copyPhone
         ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
@@ -13215,7 +13361,10 @@ code or content is strictly prohibited.</pre>
         const remoteList = payload && payload.days && Array.isArray(payload.days[mmdd]) ? payload.days[mmdd] : null;
         if (!remoteList || remoteList.length === 0) return;
         const customEvs = (state.dvEvents || []).filter(ev => ev && ev.isCustom);
-        state.dvEvents = [...customEvs, ...remoteList.map(ev => ({ ...ev }))];
+        const clonedRemote = remoteList.map(ev => ({ ...ev }));
+        state.dvRemoteCacheMmdd = mmdd;
+        state.dvRemoteCacheEvents = clonedRemote.slice(0, 40);
+        state.dvEvents = [...customEvs, ...clonedRemote];
         const autoPicks = pickDiverseCategoryIndices(state.dvEvents, 4);
         state.dvBannerIndices = state.creatorModeUnlocked ? (autoPicks.length ? autoPicks : [0]) : [autoPicks[0] || 0];
         state.dvMsgIndices = state.dvEvents.map((_, i) => i);
@@ -13429,7 +13578,7 @@ code or content is strictly prohibited.</pre>
         if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
         showToast('🔄 Creator PIN डीफॉल्टवर रिसेट झाला!');
       });
-      // V1.097: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
+      // V1.098: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
       function recordCreatorSecurityEvent(eventType, detail) {
         try {
           if (typeof FEEDBACK_API_URL !== 'undefined' && FEEDBACK_API_URL) {
@@ -14069,6 +14218,8 @@ ${state.creatorRecoveryQuestion}
         state.recipientCustomY = null;
         state.customDecorPhotoData = '';
         state.selectedDecorStickerId = 'auto';
+        state.selectedBottomDecorStickerId = 'auto';
+        state.decorPositionsSwapped = false;
         if (typeof syncCustomDecorUI === 'function') syncCustomDecorUI();
         if (typeof renderDecorStickerGallery === 'function') renderDecorStickerGallery();
         const nEl = document.getElementById('bdayName');
@@ -14194,15 +14345,47 @@ ${state.creatorRecoveryQuestion}
       }
 
       let activeDecorCat = 'all';
+      let activeDecorTarget = 'both';
+      function syncBannerDesignControlsUI() {
+        // Layout Theme buttons
+        const lt = state.bannerLayoutTheme || 'classic';
+        document.querySelectorAll('.layout-theme-btn').forEach(b => {
+          const on = (b.getAttribute('data-ltheme') || 'classic') === lt;
+          b.className = on
+            ? 'layout-theme-btn rounded-lg border-2 border-amber-600 bg-amber-100 px-2 py-1.5 text-[10px] font-extrabold text-amber-950 shadow-sm'
+            : 'layout-theme-btn rounded-lg border border-amber-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-amber-50';
+        });
+        // Tribute Garland visibility & buttons
+        const gBox = document.getElementById('tributeGarlandBox');
+        const isTrib = state.bdayOccasion === 'tribute' || state.bdayOccasion === 'punyatithi';
+        if (gBox) gBox.classList.toggle('hidden', !isTrib);
+        const gm = state.tributeGarlandMode || 'none';
+        document.querySelectorAll('.garland-mode-btn').forEach(b => {
+          const on = (b.getAttribute('data-garland') || 'none') === gm;
+          b.className = on
+            ? 'garland-mode-btn rounded-lg border-2 border-stone-700 bg-stone-200 px-2 py-1.5 text-[10px] font-extrabold text-stone-950 shadow-sm'
+            : 'garland-mode-btn rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-[10px] font-bold text-stone-800 hover:bg-stone-50';
+        });
+        // Decor target buttons
+        document.querySelectorAll('.decor-target-btn').forEach(b => {
+          const on = (b.getAttribute('data-dtarget') || 'both') === activeDecorTarget;
+          b.className = on
+            ? 'decor-target-btn rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold text-white'
+            : 'decor-target-btn rounded-md border border-amber-300 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-950';
+        });
+      }
       function renderDecorStickerGallery() {
         const grid = document.getElementById('decorStickerGrid');
         if (!grid) return;
+        syncBannerDesignControlsUI();
         const items = activeDecorCat === 'all'
           ? DECOR_STICKER_GALLERY
           : DECOR_STICKER_GALLERY.filter(s => s.cat === activeDecorCat);
         grid.innerHTML = '';
         items.forEach((s) => {
-          const selected = state.selectedDecorStickerId === s.id && !state.customDecorPhotoData;
+          const selected = (activeDecorTarget === 'bottom'
+            ? state.selectedBottomDecorStickerId === s.id
+            : state.selectedDecorStickerId === s.id) && !state.customDecorPhotoData;
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.title = s.name;
@@ -14211,17 +14394,60 @@ ${state.creatorRecoveryQuestion}
             : 'flex flex-col items-center justify-center rounded-lg border border-stone-200 bg-white px-1 py-1.5 hover:border-amber-400 hover:bg-amber-50 transition active:scale-95';
           btn.innerHTML = `<span class="text-xl leading-none">${s.main}</span><span class="mt-0.5 text-[9px] font-bold text-stone-700 leading-tight text-center truncate w-full">${s.name}</span>`;
           btn.addEventListener('click', () => {
-            state.selectedDecorStickerId = s.id;
+            if (activeDecorTarget === 'top') {
+              state.selectedDecorStickerId = s.id;
+            } else if (activeDecorTarget === 'bottom') {
+              state.selectedBottomDecorStickerId = s.id;
+            } else {
+              state.selectedDecorStickerId = s.id;
+              state.selectedBottomDecorStickerId = s.id;
+            }
             state.customDecorPhotoData = '';
             if (typeof syncCustomDecorUI === 'function') syncCustomDecorUI();
             renderDecorStickerGallery();
             saveState();
             drawBanner();
-            showToast(`✨ "${s.name}" स्टिकर बॅनरवर लावला!`);
+            const zLbl = activeDecorTarget === 'top' ? 'वरती (फोटो बाजू)' : (activeDecorTarget === 'bottom' ? 'खाली (कविता बाजू)' : 'दोन्हीकडे');
+            showToast(`✨ "${s.name}" स्टिकर ${zLbl} लावला!`);
           });
           grid.appendChild(btn);
         });
       }
+      document.querySelectorAll('.decor-target-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDecorTarget = btn.getAttribute('data-dtarget') || 'both';
+          renderDecorStickerGallery();
+        });
+      });
+      document.getElementById('btnSwapTopBottomDecor')?.addEventListener('click', () => {
+        state.decorPositionsSwapped = !state.decorPositionsSwapped;
+        saveState();
+        drawBanner();
+        showToast('⇄ वरची आणि खालची सजावट यशस्वीरित्या बदलली!');
+      });
+      document.querySelectorAll('.layout-theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bannerLayoutTheme = btn.getAttribute('data-ltheme') || 'classic';
+          syncBannerDesignControlsUI();
+          saveState();
+          drawBanner();
+          showToast('🖼️ बॅनर डिझाईन थीम बदलली!');
+        });
+      });
+      document.querySelectorAll('.garland-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tributeGarlandMode = btn.getAttribute('data-garland') || 'none';
+          syncBannerDesignControlsUI();
+          saveState();
+          drawBanner();
+          const gTxt = state.tributeGarlandMode === 'full' ? 'चौफेर फुलांची माळ' : (state.tributeGarlandMode === 'bottom' ? 'खालून हार' : 'नाही');
+          showToast(`🌼 श्रद्धांजली फोटो हार: ${gTxt}`);
+        });
+      });
+      document.getElementById('bdayOccasion')?.addEventListener('change', () => {
+        setTimeout(() => syncBannerDesignControlsUI(), 30);
+      });
+      syncBannerDesignControlsUI();
       document.querySelectorAll('.decor-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeDecorCat = btn.getAttribute('data-dcat') || 'all';
@@ -14238,6 +14464,8 @@ ${state.creatorRecoveryQuestion}
       if (btnDecorAuto) {
         btnDecorAuto.addEventListener('click', () => {
           state.selectedDecorStickerId = 'auto';
+        state.selectedBottomDecorStickerId = 'auto';
+        state.decorPositionsSwapped = false;
           state.customDecorPhotoData = '';
           if (typeof syncCustomDecorUI === 'function') syncCustomDecorUI();
           renderDecorStickerGallery();
@@ -15505,6 +15733,24 @@ ${state.creatorRecoveryQuestion}
         }
         markPendingPersonalResetOnReturn();
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      });
+      document.getElementById('btnCreatorSendLogoLinkWa')?.addEventListener('click', () => {
+        if (!state.creatorModeUnlocked) return showToast('🔒 हे बटण फक्त निर्माता मोडसाठी आहे.');
+        const ta = document.getElementById('whatsappMessageTextarea');
+        const fullMsg = (ta ? ta.value : '').trim();
+        if (fullMsg && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullMsg).catch(() => {});
+        }
+        const phoneStr = (state.creatorFooterPhone && state.creatorFooterPhone.trim()) ? `
+📞 संपर्क: ${state.creatorFooterPhone.trim()}` : '';
+        const previewMsg = `🌟 *दिनविशेष व शुभेच्छा बॅनर स्टुडिओ*
+दररोजचे ताजे दिनविशेष, पंचांग आणि सुंदर शुभेच्छा बॅनर बनवण्यासाठी ॲप वापरा:
+
+https://531965.github.io/RDSP_Dinvishesh_App/?install=1
+
+✨ _ॲप निर्माता: श्री. रमेश दत्तात्रय पाटील (RDSP)_${phoneStr}`;
+        showToast('📋 पूर्ण मेसेज कॉपी झाला! आता WhatsApp मध्ये लोगो प्रिव्ह्यू कार्ड उघडत आहे...');
+        window.open(`https://wa.me/?text=${encodeURIComponent(previewMsg)}`, '_blank');
       });
 
       // Custom Occasion Modal Listeners
