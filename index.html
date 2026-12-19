@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.098)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.099)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -171,6 +171,7 @@
     <!-- Creator-Only Install & Device Analytics Strip (from Feedback Google Sheet) -->
     <div id="creatorAnalyticsStatsBar" class="hidden creator-only-font-ui mb-2 flex flex-wrap items-center gap-1.5 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-sky-50 px-2.5 py-1.5 text-[10px] font-bold text-indigo-950 shadow-sm sm:text-xs">
       <span class="font-extrabold text-indigo-900">📊 युजर विश्लेषण:</span>
+      <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border-2 border-indigo-300 bg-indigo-50 px-1.5 py-0.5 font-extrabold text-indigo-950">👤 युनिक डिव्हाइस: <b id="caUniqueDevicesCount" class="text-indigo-700">०</b></span>
       <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-200 bg-white px-1.5 py-0.5">📲 इन्स्टॉल: <b id="caInstalledCount" class="text-emerald-700">०</b></span>
       <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-200 bg-white px-1.5 py-0.5">🌐 ब्राउझर: <b id="caBrowserCount" class="text-amber-800">०</b></span>
       <span class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-sky-200 bg-white px-1.5 py-0.5">🤖 Android: <b id="caAndroidCount" class="text-sky-800">०</b></span>
@@ -1449,7 +1450,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.098</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.099</span>
       </div>
     </div>
   </footer>
@@ -1630,7 +1631,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.098</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.099</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1917,7 +1918,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.098';
+    const APP_VERSION = 'V1.099';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8545,7 +8546,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.098: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.099: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -12478,7 +12479,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.098: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.099: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12869,7 +12870,7 @@ code or content is strictly prohibited.</pre>
       }
       ctx.restore();
 
-      // V1.098: Slim copyright strip centered BELOW sender footer box
+      // V1.099: Slim copyright strip centered BELOW sender footer box
       const copyPhone = ((state.creatorFooterPhone || '').trim());
       const copyLine = copyPhone
         ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
@@ -13578,7 +13579,7 @@ code or content is strictly prohibited.</pre>
         if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
         showToast('🔄 Creator PIN डीफॉल्टवर रिसेट झाला!');
       });
-      // V1.098: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
+      // V1.099: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
       function recordCreatorSecurityEvent(eventType, detail) {
         try {
           if (typeof FEEDBACK_API_URL !== 'undefined' && FEEDBACK_API_URL) {
@@ -15920,6 +15921,7 @@ https://531965.github.io/RDSP_Dinvishesh_App/?install=1
       setCa('caBrowserCount', data.browserCount ?? data.browser ?? data.Browser_Count);
       setCa('caAndroidCount', data.androidCount ?? data.android ?? data.Android_Count);
       setCa('caIosCount', data.iosCount ?? data.iphone_ipad ?? data.iOS_Count);
+      setCa('caUniqueDevicesCount', data.uniqueDevicesCount ?? data.uniqueDevices ?? data.uniqueUsers ?? data.Unique_Devices);
       setCa('caDesktopCount', data.desktopCount ?? data.desktop ?? data.Desktop_Count);
       if (avgEl && avgRating !== undefined && avgRating !== null && avgRating !== '') avgEl.textContent = toMarathiDigits(avgRating);
       if (satEl && satPct !== undefined && satPct !== null && satPct !== '') satEl.textContent = `${toMarathiDigits(satPct)}%`;
@@ -16006,11 +16008,28 @@ https://531965.github.io/RDSP_Dinvishesh_App/?install=1
       return { launchMode, deviceOS };
     }
 
+    function getAnonDeviceId() {
+      const KEY = 'rdsp_anon_device_id_v1';
+      try {
+        let id = localStorage.getItem(KEY);
+        if (id && id.length >= 8) return id;
+        const rnd = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+          ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+          : (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 16);
+        id = `dev_${Date.now().toString(36)}_${rnd}`;
+        localStorage.setItem(KEY, id);
+        return id;
+      } catch (e) {
+        return '';
+      }
+    }
+
     async function fetchLiveStats(action = 'read') {
       if (!FEEDBACK_API_URL || typeof fetch !== 'function') return null;
       const { launchMode, deviceOS } = getLaunchModeAndDevice();
+      const deviceId = getAnonDeviceId();
       const url = (action === 'visit' || action === 'install')
-        ? `${FEEDBACK_API_URL}?action=${encodeURIComponent(action)}&launchMode=${encodeURIComponent(launchMode)}&deviceOS=${encodeURIComponent(deviceOS)}`
+        ? `${FEEDBACK_API_URL}?action=${encodeURIComponent(action)}&launchMode=${encodeURIComponent(launchMode)}&deviceOS=${encodeURIComponent(deviceOS)}&deviceId=${encodeURIComponent(deviceId)}`
         : `${FEEDBACK_API_URL}?action=read`;
       try {
         const res = await fetch(url, { method: 'GET', redirect: 'follow' });
