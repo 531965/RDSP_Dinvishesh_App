@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.093)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.094)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -483,13 +483,42 @@
             </div>
           </div>
 
-          <div id="occasionDecorSizeBox" class="rounded-xl border border-amber-200/90 bg-amber-50/70 px-3 py-2">
-            <div class="mb-1 flex items-center justify-between gap-2">
-              <label for="occasionDecorSizeSlider" class="text-[11px] font-extrabold text-amber-950">🎂💐 सजावट / केक / पुष्पगुच्छ आकार</label>
-              <span id="occasionDecorSizeVal" class="rounded-md bg-amber-200/90 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">१००%</span>
+          <div id="occasionDecorSizeBox" class="rounded-xl border border-amber-200/90 bg-amber-50/70 px-3 py-2 space-y-2">
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-2">
+                <label for="occasionDecorSizeSlider" class="text-[11px] font-extrabold text-amber-950">🎂💐 सजावट / केक / पुष्पगुच्छ / अंगठी आकार</label>
+                <span id="occasionDecorSizeVal" class="rounded-md bg-amber-200/90 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">१००%</span>
+              </div>
+              <input id="occasionDecorSizeSlider" type="range" min="60" max="180" step="5" value="100" class="w-full accent-amber-600" />
+              <p class="mt-0.5 text-[10px] text-amber-900/80">फोटोच्या व कवितेच्या दोन्ही बाजूंवरील केक / पुष्पगुच्छ / अंगठी / दिवा लहान-मोठा करा.</p>
             </div>
-            <input id="occasionDecorSizeSlider" type="range" min="60" max="180" step="5" value="100" class="w-full accent-amber-600" />
-            <p class="mt-0.5 text-[10px] text-amber-900/80">फोटोच्या दोन्ही बाजूंना व कवितेच्या बाजूला असलेला केक / पुष्पगुच्छ / दिवा लहान-मोठा करा.</p>
+            <div class="flex flex-wrap items-center gap-2 border-t border-amber-200/80 pt-1.5">
+              <label for="customDecorPhotoInput" class="cursor-pointer rounded-lg border border-amber-400 bg-white px-2.5 py-1 text-[10px] font-extrabold text-amber-950 shadow-sm hover:bg-amber-100 active:scale-95 transition">
+                ➕ बाहेरून पुष्पगुच्छ / केक फोटो जोडा
+              </label>
+              <input id="customDecorPhotoInput" type="file" accept="image/*" class="hidden" />
+              <img id="customDecorPhotoThumb" src="" alt="" class="hidden h-8 w-8 rounded-md border border-amber-300 bg-white object-contain p-0.5" />
+              <button id="btnClearCustomDecorPhoto" type="button" class="hidden rounded-lg border border-rose-300 bg-rose-50 px-2 py-1 text-[10px] font-extrabold text-rose-900 hover:bg-rose-100">
+                ❌ काढा
+              </button>
+            </div>
+            <div id="decorStickerGalleryBox" class="border-t border-amber-200/80 pt-2 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] font-extrabold text-amber-950">🎨 केक, पुष्पगुच्छ व श्रद्धांजली स्टिकर गॅलरी</span>
+                <button id="btnDecorStickerAuto" type="button" class="rounded-md border border-amber-400 bg-white px-2 py-0.5 text-[10px] font-extrabold text-amber-950 hover:bg-amber-100">
+                  ✨ स्वयंचलित (Auto)
+                </button>
+              </div>
+              <div id="decorStickerCatBar" class="flex flex-wrap gap-1">
+                <button type="button" data-dcat="all" class="decor-cat-btn rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold text-white">सर्व</button>
+                <button type="button" data-dcat="cake" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">🎂 केक</button>
+                <button type="button" data-dcat="bouquet" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">💐 पुष्पगुच्छ</button>
+                <button type="button" data-dcat="anniversary" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">💍 लग्नाचा वाढदिवस</button>
+                <button type="button" data-dcat="tribute" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">🕯️ श्रद्धांजली</button>
+                <button type="button" data-dcat="congrats" class="decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950">🏆 अभिनंदन/जयंती</button>
+              </div>
+              <div id="decorStickerGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-40 overflow-y-auto rounded-lg border border-amber-200 bg-white/85 p-1.5"></div>
+            </div>
           </div>
 
           <!-- MULTI-SELECT QUALITIES / TRAITS GENERATOR -->
@@ -1380,7 +1409,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.093</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.094</span>
       </div>
     </div>
   </footer>
@@ -1561,7 +1590,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.093</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.094</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1826,7 +1855,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.093';
+    const APP_VERSION = 'V1.094';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8406,6 +8435,8 @@ code or content is strictly prohibited.</pre>
       recipientPhotoPos: 'center',
       recipientPhotoSize: 185,
       occasionDecorSizePct: 100,
+      customDecorPhotoData: '',
+      selectedDecorStickerId: 'auto',
       recipientCustomX: null,
       recipientCustomY: null
     };
@@ -8443,7 +8474,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.093: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.094: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -12029,7 +12060,41 @@ code or content is strictly prohibited.</pre>
         }
       }
 
+      const DECOR_STICKER_GALLERY = [
+        // Cakes
+        { id: 'cake_classic', cat: 'cake', main: '🎂', side: '💐', accent: '🎈', name: 'क्लासिक केक', label: 'शुभेच्छा', bg: 'rgba(255,247,237,0.92)', border: '#f59e0b' },
+        { id: 'cake_pastry', cat: 'cake', main: '🍰', side: '🎁', accent: '✨', name: 'पेस्ट्री केक', label: 'वाढदिवस', bg: 'rgba(255,241,242,0.92)', border: '#f43f5e' },
+        { id: 'cake_cup', cat: 'cake', main: '🧁', side: '🎈', accent: '🎀', name: 'कपकेक', label: 'शुभेच्छा', bg: 'rgba(253,244,255,0.92)', border: '#d946ef' },
+        { id: 'cake_party', cat: 'cake', main: '🎂', side: '🎉', accent: '🎊', name: 'पार्टी केक', label: 'अभिनंदन', bg: 'rgba(254,249,195,0.92)', border: '#eab308' },
+        // Bouquets & Flowers
+        { id: 'bq_mixed', cat: 'bouquet', main: '💐', side: '🌸', accent: '✨', name: 'पुष्पगुच्छ', label: 'सदिच्छा', bg: 'rgba(253,242,248,0.92)', border: '#ec4899' },
+        { id: 'bq_rose', cat: 'bouquet', main: '🌹', side: '💐', accent: '❤️', name: 'लाल गुलाब', label: 'प्रेमपूर्वक', bg: 'rgba(255,241,242,0.92)', border: '#e11d48' },
+        { id: 'bq_tulip', cat: 'bouquet', main: '🌷', side: '🌿', accent: '✨', name: 'ट्यूलिप', label: 'शुभेच्छा', bg: 'rgba(240,253,244,0.92)', border: '#10b981' },
+        { id: 'bq_lotus', cat: 'bouquet', main: '🪷', side: '🙏', accent: '✨', name: 'कमळ पुष्प', label: 'अभिवादन', bg: 'rgba(255,247,237,0.92)', border: '#f97316' },
+        { id: 'bq_hibiscus', cat: 'bouquet', main: '🌺', side: '🍃', accent: '💐', name: 'जास्वंद', label: 'मंगलमय', bg: 'rgba(254,242,242,0.92)', border: '#ef4444' },
+        // Anniversary
+        { id: 'an_ring_cake', cat: 'anniversary', main: '💍', side: '💐', accent: '🎂', name: 'अंगठी व केक', label: 'अभिनंदन', bg: 'rgba(253,242,248,0.92)', border: '#ec4899' },
+        { id: 'an_ring_bq', cat: 'anniversary', main: '💍', side: '🌹', accent: '💖', name: 'अंगठी गुलाब', label: 'सहजीवन', bg: 'rgba(255,241,242,0.92)', border: '#db2777' },
+        { id: 'an_hearts', cat: 'anniversary', main: '💖', side: '💐', accent: '🎂', name: 'प्रेम हृदय', label: 'शुभेच्छा', bg: 'rgba(253,242,248,0.92)', border: '#e11d48' },
+        { id: 'an_diamond', cat: 'anniversary', main: '💎', side: '💐', accent: '🥂', name: 'रौप्य/सुवर्ण', label: 'हार्दिक', bg: 'rgba(240,249,255,0.92)', border: '#0284c7' },
+        // Tribute / Condolence
+        { id: 'tr_diya', cat: 'tribute', main: '🪔', side: '💐', accent: '🕊️', name: 'शांत पणती', label: 'श्रद्धांजली', bg: 'rgba(248,250,252,0.96)', border: '#64748b' },
+        { id: 'tr_dove', cat: 'tribute', main: '🕊️', side: '🌼', accent: '🙏', name: 'शांती कबुतर', label: 'भावपूर्ण', bg: 'rgba(241,245,249,0.96)', border: '#64748b' },
+        { id: 'tr_candle', cat: 'tribute', main: '🕯️', side: '💐', accent: '🙏', name: 'स्मृती ज्योत', label: 'स्मृतिदिन', bg: 'rgba(250,250,249,0.96)', border: '#78716c' },
+        { id: 'tr_flower', cat: 'tribute', main: '🌼', side: '🪔', accent: '🙏', name: 'पुष्पांजली', label: 'अभिवादन', bg: 'rgba(254,252,232,0.94)', border: '#a16207' },
+        { id: 'tr_hands', cat: 'tribute', main: '🙏', side: '🪔', accent: '🪷', name: 'विनम्र वंदन', label: 'श्रद्धांजली', bg: 'rgba(245,245,244,0.96)', border: '#78716c' },
+        // Jayanti & Congrats
+        { id: 'cn_trophy', cat: 'congrats', main: '🏆', side: '💐', accent: '✨', name: 'विजय चषक', label: 'अभिनंदन', bg: 'rgba(240,253,244,0.92)', border: '#10b981' },
+        { id: 'cn_medal', cat: 'congrats', main: '🥇', side: '🎉', accent: '💐', name: 'सुवर्ण पदक', label: 'गौरव', bg: 'rgba(254,249,195,0.92)', border: '#d97706' },
+        { id: 'cn_crown', cat: 'congrats', main: '👑', side: '🌹', accent: '✨', name: 'सन्मान मुकुट', label: 'मानाचा', bg: 'rgba(255,251,235,0.92)', border: '#b45309' },
+        { id: 'cn_star', cat: 'congrats', main: '🌟', side: '🏆', accent: '🎊', name: 'तेजस्वी यश', label: 'शुभेच्छा', bg: 'rgba(239,246,255,0.92)', border: '#2563eb' }
+      ];
+
       function getOccasionDecorSet(occ) {
+        if (state.selectedDecorStickerId && state.selectedDecorStickerId !== 'auto') {
+          const picked = DECOR_STICKER_GALLERY.find(s => s.id === state.selectedDecorStickerId);
+          if (picked) return picked;
+        }
         if (occ === 'birthday') return { main: '🎂', side: '💐', accent: '🎈', label: 'शुभेच्छा', bg: 'rgba(255,247,237,0.85)', border: '#f59e0b' };
         if (occ === 'anniversary') return { main: '💍', side: '💐', accent: '🎂', label: 'अभिनंदन', bg: 'rgba(253,242,248,0.88)', border: '#ec4899' };
         if (occ === 'jayanti') return { main: '🪔', side: '💐', accent: '🙏', label: 'अभिवादन', bg: 'rgba(255,251,235,0.88)', border: '#d97706' };
@@ -12039,35 +12104,66 @@ code or content is strictly prohibited.</pre>
       }
 
       function drawOccasionWingCard(ctx, occ, isLeft, x, y, w, h, pal, u) {
-        if (w < 68 * u || h < 80 * u) return;
+        if (w < 60 * u || h < 74 * u) return;
         const d = getOccasionDecorSet(occ);
+        const decorScale = Math.max(0.6, Math.min(1.8, (Number(state.occasionDecorSizePct) || 100) / 100));
         ctx.save();
-        // Subtle ornamental soft panel (NO blur!)
+        // Subtle ornamental studio panel with refined double border (NO blur!)
         ctx.fillStyle = d.bg;
         ctx.beginPath();
         ctx.roundRect(x, y, w, h, Math.round(20 * u));
         ctx.fill();
-        ctx.lineWidth = Math.max(1.5, Math.round(2 * u));
+        ctx.lineWidth = Math.max(1.5, Math.round(2.2 * u));
         ctx.strokeStyle = d.border;
-        ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = 0.62;
         ctx.stroke();
         ctx.globalAlpha = 1;
 
+        // Inner hairline accent for polished greeting-card look
+        if (w >= 86 * u && h >= 98 * u) {
+          ctx.strokeStyle = d.border;
+          ctx.lineWidth = Math.max(1, Math.round(1 * u));
+          ctx.globalAlpha = 0.28;
+          ctx.beginPath();
+          ctx.roundRect(x + Math.round(6 * u), y + Math.round(6 * u), w - Math.round(12 * u), h - Math.round(12 * u), Math.round(15 * u));
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
         const cx = x + w / 2;
         const cy = y + h / 2;
-        const decorScale = Math.max(0.6, Math.min(1.8, (Number(state.occasionDecorSizePct) || 100) / 100));
-        const bigSz = Math.min(Math.round(w * 0.62 * decorScale), Math.round(h * 0.50 * decorScale), Math.round(92 * u * decorScale));
-        const smSz = Math.round(bigSz * 0.48);
+        const customImg = state.customDecorPhotoData ? getLoadedImage(state.customDecorPhotoData, drawBanner) : null;
+        if (customImg && customImg.naturalWidth && customImg.naturalHeight) {
+          const pad = Math.round(10 * u);
+          const availW = Math.max(24, w - pad * 2);
+          const availH = Math.max(24, h - pad * 2);
+          const imgAsp = customImg.naturalWidth / customImg.naturalHeight;
+          let drawW = Math.min(availW, Math.round(Math.min(availW, availH) * 0.72 * decorScale));
+          let drawH = Math.round(drawW / imgAsp);
+          if (drawH > availH) {
+            drawH = availH;
+            drawW = Math.round(drawH * imgAsp);
+          }
+          ctx.beginPath();
+          ctx.roundRect(x + Math.round(4 * u), y + Math.round(4 * u), w - Math.round(8 * u), h - Math.round(8 * u), Math.round(16 * u));
+          ctx.clip();
+          ctx.drawImage(customImg, cx - drawW / 2, cy - drawH / 2, drawW, drawH);
+          ctx.restore();
+          return;
+        }
+
+        const bigSz = Math.min(Math.round(w * 0.60 * decorScale), Math.round(h * 0.48 * decorScale), Math.round(92 * u * decorScale));
+        const smSz = Math.max(Math.round(18 * u), Math.round(bigSz * 0.48));
 
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        // Main symmetrical graphic (Bouquet / Cake / Diya / Trophy)
+        // Symmetrical graphic (Birthday: Bouquet/Cake, Anniversary: Bouquet+Cake / Ring+Cake, Tribute: Bouquet/Diya)
         ctx.font = `${bigSz}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;
-        ctx.fillText(isLeft ? d.side : d.main, cx, cy - Math.round(bigSz * 0.08));
+        ctx.fillText(isLeft ? d.side : d.main, cx, cy - Math.round(bigSz * 0.10));
 
         // Secondary delicate accent beneath
         ctx.font = `${smSz}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`;
-        ctx.fillText(isLeft ? d.accent : d.side, cx, cy + Math.round(bigSz * 0.56));
+        ctx.fillText(isLeft ? d.accent : (occ === 'anniversary' ? d.accent : d.side), cx, cy + Math.round(bigSz * 0.54));
         ctx.restore();
       }
 
@@ -12148,13 +12244,47 @@ code or content is strictly prohibited.</pre>
           const isPoemOnly = !hasProseAndPoem && (state.wishStyle === 'poem' || quotePos === 0 || (wishRaw.match(/\n/g) || []).length >= 2);
           const isPoemMode = hasProseAndPoem || isPoemOnly;
           const firstPhoto = img1 || img2;
-          const isLandscapePhoto = !isFest && !isAnniv && !!(firstPhoto && firstPhoto.naturalWidth && firstPhoto.naturalHeight && firstPhoto.naturalWidth > firstPhoto.naturalHeight);
-          const isPortraitOrSq = !isFest && !isAnniv && !!firstPhoto && !isLandscapePhoto;
-          const useTopShowcase = !isFest && !isAnniv && !!firstPhoto && state.recipientCustomX === null && state.recipientCustomY === null;
+          const isLandscapePhoto = !isFest && !(isAnniv && img1 && img2) && !!(firstPhoto && firstPhoto.naturalWidth && firstPhoto.naturalHeight && firstPhoto.naturalWidth > firstPhoto.naturalHeight);
+          const isPortraitOrSq = !isFest && !!firstPhoto && !isLandscapePhoto;
+          const useTopShowcase = !isFest && !!firstPhoto && state.recipientCustomX === null && state.recipientCustomY === null;
           const canSide = !useTopShowcase && !isAnniv && !hasProseAndPoem && !isLandscapePhoto && (pos === 'left' || pos === 'right' || pos === 'top-left' || pos === 'top-right');
           const effSidePos = pos;
 
-          if (isAnniv && img1 && img2) {
+          if (isAnniv && img1 && img2 && state.recipientCustomX === null && state.recipientCustomY === null) {
+            window._pendingPoemSidePhoto = null;
+            const padX = Math.round(28 * u);
+            const boxX = innerX + padX;
+            const boxY = bodyTopY + Math.round(20 * u);
+            const boxW = innerW - padX * 2;
+            const maxBoxH = Math.min(Math.round(bodyAvailH * 0.44), Math.round(400 * u));
+            const scaledBoxH = Math.max(Math.round(235 * u), Math.min(maxBoxH, Math.round(Math.max(pSize, 255) * u)));
+
+            ctx.save();
+            ctx.fillStyle = pal.card;
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, scaledBoxH, Math.round(22 * u));
+            ctx.fill();
+            ctx.lineWidth = Math.max(2, Math.round(3 * u));
+            ctx.strokeStyle = pal.accent;
+            ctx.stroke();
+            ctx.restore();
+
+            const pairGap = Math.round(14 * u);
+            const pairSize = Math.min(Math.round(scaledBoxH - Math.round(34 * u)), Math.round(boxW * 0.27));
+            const totalPairW = pairSize * 2 + pairGap;
+            const pairLeftX = boxX + (boxW - totalPairW) / 2;
+            const pairCy = boxY + scaledBoxH / 2;
+            const wingGap = Math.round(14 * u);
+            const leftWingW = (pairLeftX - boxX) - wingGap * 1.4;
+            const rightWingW = (boxX + boxW - (pairLeftX + totalPairW)) - wingGap * 1.4;
+            drawOccasionWingCard(ctx, state.bdayOccasion, true, boxX + wingGap * 0.7, boxY + wingGap * 0.7, leftWingW, scaledBoxH - wingGap * 1.4, pal, u);
+            drawOccasionWingCard(ctx, state.bdayOccasion, false, pairLeftX + totalPairW + wingGap * 0.7, boxY + wingGap * 0.7, rightWingW, scaledBoxH - wingGap * 1.4, pal, u);
+
+            drawFramedImageOrGraphic(ctx, img1, '', effectiveRecipientShape, pairLeftX + pairSize / 2, pairCy, pairSize, pal.accent);
+            drawFramedImageOrGraphic(ctx, img2, '', effectiveRecipientShape, pairLeftX + pairSize + pairGap + pairSize / 2, pairCy, pairSize, '#db2777');
+            _activeHeroDragRect = { cx: W / 2, cy: pairCy, r: totalPairW / 2 };
+            photoBottomY = boxY + scaledBoxH + Math.round(24 * u);
+          } else if (isAnniv && img1 && img2) {
             const pairSize = Math.min(pSize, Math.round(220 * u));
             if (state.recipientCustomX !== null && state.recipientCustomY !== null) {
               px = Math.max(innerX + pairSize + Math.round(20 * u), Math.min(innerX + innerW - pairSize - Math.round(20 * u), state.recipientCustomX * (W / 1080)));
@@ -12177,7 +12307,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.093: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.094: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12391,15 +12521,26 @@ code or content is strictly prohibited.</pre>
           let poemW = textColW;
           let poemY = nextTextY;
           const pSide = window._pendingPoemSidePhoto;
-          if (!pSide && !isFest && (bdayMaxBottomY - nextTextY) >= Math.round(110 * u)) {
+          if (!pSide && !isFest && (bdayMaxBottomY - nextTextY) >= Math.round(105 * u)) {
             const decorScaleP = Math.max(0.6, Math.min(1.8, (Number(state.occasionDecorSizePct) || 100) / 100));
-            const emblemW = Math.min(Math.round(138 * u * decorScaleP), Math.round(innerW * 0.34));
-            const emblemH = Math.min(Math.round(150 * u * decorScaleP), Math.max(Math.round(110 * u), bdayMaxBottomY - nextTextY - Math.round(10 * u)));
-            const eGap = Math.round(18 * u);
-            poemW = Math.max(Math.round(240 * u), textColW - emblemW - eGap);
-            const ex = textColX + poemW + eGap;
+            const eGap = Math.round(14 * u);
+            const maxSingleW = Math.max(Math.round(72 * u), Math.floor((textColW - Math.round(290 * u) - eGap * 2) / 2));
+            const emblemW = Math.min(Math.round(126 * u * decorScaleP), maxSingleW);
+            const emblemH = Math.min(Math.round(152 * u * decorScaleP), Math.max(Math.round(104 * u), bdayMaxBottomY - nextTextY - Math.round(10 * u)));
             const ey = nextTextY + Math.round(4 * u);
-            drawOccasionWingCard(ctx, state.bdayOccasion, false, ex, ey, emblemW, emblemH, pal, u);
+            if (emblemW >= Math.round(70 * u)) {
+              // Professional symmetrical cards on BOTH left AND right of the poem!
+              drawOccasionWingCard(ctx, state.bdayOccasion, true, textColX, ey, emblemW, emblemH, pal, u);
+              poemX = textColX + emblemW + eGap;
+              poemW = Math.max(Math.round(260 * u), textColW - (emblemW + eGap) * 2);
+              const rx = poemX + poemW + eGap;
+              drawOccasionWingCard(ctx, state.bdayOccasion, false, rx, ey, emblemW, emblemH, pal, u);
+            } else {
+              const singleW = Math.min(Math.round(138 * u * decorScaleP), Math.round(innerW * 0.28));
+              poemW = Math.max(Math.round(240 * u), textColW - singleW - eGap);
+              const ex = textColX + poemW + eGap;
+              drawOccasionWingCard(ctx, state.bdayOccasion, false, ex, ey, singleW, emblemH, pal, u);
+            }
           }
           if (pSide && pSide.activeImg) {
             const availZoneH = Math.max(Math.round(180 * u), bdayMaxBottomY - nextTextY);
@@ -12713,7 +12854,9 @@ code or content is strictly prohibited.</pre>
       if (state.includeAppLinkInMessage !== false) {
         lines.push('');
         lines.push('📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*');
+        lines.push('');
         lines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
+        lines.push('');
         lines.push('✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_');
       }
 
@@ -12757,7 +12900,9 @@ code or content is strictly prohibited.</pre>
           if (state.includeAppLinkInMessage !== false) {
             pLines.push('');
             pLines.push('📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*');
+            pLines.push('');
             pLines.push('https://531965.github.io/RDSP_Dinvishesh_App/?install=1');
+            pLines.push('');
             pLines.push('✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_');
           }
           panchangTa.value = pLines.join('\n');
@@ -12814,6 +12959,19 @@ code or content is strictly prohibited.</pre>
         }
 
         const p = document.createElement('div');
+        if (/^https?:\/\/\S+$/i.test(line.trim())) {
+          const url = line.trim();
+          p.className = 'rounded-lg bg-sky-50 border border-sky-200 px-3 py-1.5 text-center';
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'text-xs sm:text-sm font-extrabold text-sky-700 underline break-all hover:text-sky-900';
+          a.textContent = url;
+          p.appendChild(a);
+          box.appendChild(p);
+          return;
+        }
         if (line.startsWith('✨ ')) {
           p.className = `rounded-xl bg-amber-100/80 px-3 py-2 text-base font-extrabold text-amber-950 sm:text-lg ${suvStyleCls}`;
           p.textContent = cleanDisplay;
@@ -13737,6 +13895,10 @@ code or content is strictly prohibited.</pre>
         state.festivalSelectedPhotos = [];
         state.recipientCustomX = null;
         state.recipientCustomY = null;
+        state.customDecorPhotoData = '';
+        state.selectedDecorStickerId = 'auto';
+        if (typeof syncCustomDecorUI === 'function') syncCustomDecorUI();
+        if (typeof renderDecorStickerGallery === 'function') renderDecorStickerGallery();
         const nEl = document.getElementById('bdayName');
         const rEl = document.getElementById('bdayRole');
         if (nEl) nEl.value = '';
@@ -13808,6 +13970,111 @@ code or content is strictly prohibited.</pre>
           drawBanner();
         });
       }
+
+      const customDecorInput = document.getElementById('customDecorPhotoInput');
+      const customDecorThumb = document.getElementById('customDecorPhotoThumb');
+      const btnClearCustomDecor = document.getElementById('btnClearCustomDecorPhoto');
+      function syncCustomDecorUI() {
+        const has = Boolean(state.customDecorPhotoData);
+        if (customDecorThumb) {
+          customDecorThumb.src = has ? state.customDecorPhotoData : '';
+          customDecorThumb.classList.toggle('hidden', !has);
+        }
+        if (btnClearCustomDecor) btnClearCustomDecor.classList.toggle('hidden', !has);
+      }
+      syncCustomDecorUI();
+      if (customDecorInput) {
+        customDecorInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 512;
+              const scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+              const cw = Math.max(1, Math.round(img.width * scale));
+              const ch = Math.max(1, Math.round(img.height * scale));
+              const oc = document.createElement('canvas');
+              oc.width = cw;
+              oc.height = ch;
+              oc.getContext('2d').drawImage(img, 0, 0, cw, ch);
+              state.customDecorPhotoData = oc.toDataURL('image/png');
+              syncCustomDecorUI();
+              saveState();
+              drawBanner();
+              showToast('💐 बाहेरून घेतलेला केक / पुष्पगुच्छ फोटो जोडला!');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+      }
+      if (btnClearCustomDecor) {
+        btnClearCustomDecor.addEventListener('click', () => {
+          state.customDecorPhotoData = '';
+          syncCustomDecorUI();
+          saveState();
+          drawBanner();
+          showToast('❌ बाहेरून जोडलेला सजावट फोटो काढला.');
+        });
+      }
+
+      let activeDecorCat = 'all';
+      function renderDecorStickerGallery() {
+        const grid = document.getElementById('decorStickerGrid');
+        if (!grid) return;
+        const items = activeDecorCat === 'all'
+          ? DECOR_STICKER_GALLERY
+          : DECOR_STICKER_GALLERY.filter(s => s.cat === activeDecorCat);
+        grid.innerHTML = '';
+        items.forEach((s) => {
+          const selected = state.selectedDecorStickerId === s.id && !state.customDecorPhotoData;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = s.name;
+          btn.className = selected
+            ? 'flex flex-col items-center justify-center rounded-lg border-2 border-amber-600 bg-amber-100 px-1 py-1.5 shadow-sm transition active:scale-95'
+            : 'flex flex-col items-center justify-center rounded-lg border border-stone-200 bg-white px-1 py-1.5 hover:border-amber-400 hover:bg-amber-50 transition active:scale-95';
+          btn.innerHTML = `<span class="text-xl leading-none">${s.main}</span><span class="mt-0.5 text-[9px] font-bold text-stone-700 leading-tight text-center truncate w-full">${s.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.selectedDecorStickerId = s.id;
+            state.customDecorPhotoData = '';
+            if (typeof syncCustomDecorUI === 'function') syncCustomDecorUI();
+            renderDecorStickerGallery();
+            saveState();
+            drawBanner();
+            showToast(`✨ "${s.name}" स्टिकर बॅनरवर लावला!`);
+          });
+          grid.appendChild(btn);
+        });
+      }
+      document.querySelectorAll('.decor-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDecorCat = btn.getAttribute('data-dcat') || 'all';
+          document.querySelectorAll('.decor-cat-btn').forEach(b => {
+            const on = (b.getAttribute('data-dcat') || 'all') === activeDecorCat;
+            b.className = on
+              ? 'decor-cat-btn rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-extrabold text-white'
+              : 'decor-cat-btn rounded-md bg-white border border-amber-300 px-2 py-0.5 text-[10px] font-bold text-amber-950';
+          });
+          renderDecorStickerGallery();
+        });
+      });
+      const btnDecorAuto = document.getElementById('btnDecorStickerAuto');
+      if (btnDecorAuto) {
+        btnDecorAuto.addEventListener('click', () => {
+          state.selectedDecorStickerId = 'auto';
+          state.customDecorPhotoData = '';
+          if (typeof syncCustomDecorUI === 'function') syncCustomDecorUI();
+          renderDecorStickerGallery();
+          saveState();
+          drawBanner();
+          showToast('✨ प्रसंगानुसार स्वयंचलित सजावट सुरू केली!');
+        });
+      }
+      renderDecorStickerGallery();
 
       const btnResetPerson = document.getElementById('btnResetPersonalOccasion');
       if (btnResetPerson) {
@@ -15005,10 +15272,10 @@ code or content is strictly prohibited.</pre>
         const rawM = (document.getElementById('whatsappMessageTextarea')?.value || '').trim();
         const p = (document.getElementById('whatsappPanchangTextarea')?.value || '').trim();
         const mClean = p
-          ? rawM.replace(/\n*📲 \*असेच सुंदर दिनविशेष व शुभेच्छा बॅनर\/मेसेज बनवा(?: व ॲप इन्स्टॉल करा)?:\*\nhttps:\/\/531965\.github\.io\/RDSP_Dinvishesh_App\/\?install=1(?:\n✨ _ॲप निर्माता व संकल्पना: श्री\. रमेश दत्तात्रय पाटील \(RDSP\)_)?\s*$/, '').trim()
+          ? rawM.replace(/\n*📲 \*असेच सुंदर दिनविशेष व शुभेच्छा बॅनर\/मेसेज बनवा(?: व ॲप इन्स्टॉल करा)?:\*\n+https:\/\/531965\.github\.io\/RDSP_Dinvishesh_App\/\?install=1(?:\n+✨ _ॲप निर्माता व संकल्पना: श्री\. रमेश दत्तात्रय पाटील \(RDSP\)_)?\s*$/, '').trim()
           : rawM;
         const pWithLink = (p && !p.includes('RDSP_Dinvishesh_App/?install=1') && state.includeAppLinkInMessage !== false)
-          ? `${p}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_`
+          ? `${p}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\n\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_`
           : p;
         const combined = pWithLink ? `${mClean}\n\n━━━━━━━━━━━━━━\n${pWithLink}` : mClean;
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -15052,9 +15319,17 @@ code or content is strictly prohibited.</pre>
         showToast('📋 मेसेज कॉपी झाला!');
       });
       document.getElementById('btnSendWhatsAppText').addEventListener('click', () => {
-        const txt = encodeURIComponent(document.getElementById('whatsappMessageTextarea').value);
+        const ta = document.getElementById('whatsappMessageTextarea');
+        let msg = (ta ? ta.value : '').trim();
+        if (state.includeAppLinkInMessage !== false && !msg.includes('RDSP_Dinvishesh_App')) {
+          msg = `${msg}\n\n📲 *असेच सुंदर दिनविशेष व शुभेच्छा बॅनर/मेसेज बनवा व ॲप इन्स्टॉल करा:*\n\nhttps://531965.github.io/RDSP_Dinvishesh_App/?install=1\n\n✨ _ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)_`.trim();
+          if (ta) {
+            ta.value = msg;
+            renderFormattedMessagePreview(msg);
+          }
+        }
         markPendingPersonalResetOnReturn();
-        window.open(`https://wa.me/?text=${txt}`, '_blank');
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
       });
 
       // Custom Occasion Modal Listeners
