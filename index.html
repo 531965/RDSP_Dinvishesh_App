@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.100)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.101)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -451,6 +451,7 @@
               <option value="tribute">🕊️ भावपूर्ण श्रद्धांजली (Condolence / Tribute)</option>
               <option value="congrats">🏆 विशेष अभिनंदन / यश (Congratulations)</option>
               <option value="festival">🎊 सण / उत्सव वैयक्तिक शुभेच्छा</option>
+              <option value="event">🎤 कार्यक्रम / मेळावा / सत्कार शुभेच्छा</option>
             </select>
           </div>
 
@@ -470,6 +471,85 @@
                 </div>
               </div>
               <div id="festivalPhotoGallery" class="flex flex-wrap gap-2 items-center text-[11px] text-stone-500">सण निवडल्यावर येथे फोटो दिसतील...</div>
+            </div>
+          </div>
+
+          <div id="eventPosterBox" class="hidden rounded-2xl border-2 border-emerald-400/90 bg-gradient-to-br from-emerald-50 via-amber-50/60 to-green-50 p-3 space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-emerald-950 sm:text-sm">🎤 कार्यक्रम / मेळावा / सत्कार बॅनर सेटिंग्ज</span>
+              <span id="eventDetectedThemeBadge" class="rounded-full bg-emerald-200/90 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950">✨ थीम: स्वयंचलित</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label for="eventThemeSelect" class="mb-1 block text-[11px] font-extrabold text-emerald-950">🎨 कार्यक्रमाची थीम व बॅकग्राऊंड</label>
+                <select id="eventThemeSelect" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-2 text-xs font-bold text-stone-800 focus:border-emerald-600 focus:outline-none">
+                  <option value="auto">✨ आपोआप (नावावरून थीम ओळखा)</option>
+                  <option value="agriculture">🌾 कृषी / शेतकरी मेळावा (हिरवा + गव्हाच्या ओंब्या)</option>
+                  <option value="religious">🪔 धार्मिक / कीर्तन / मंदिर (भगवा + कळस व पणत्या)</option>
+                  <option value="social">🏆 सामाजिक / सत्कार / गौरव (शाही निळा/सोनेरी)</option>
+                  <option value="education">📚 शिक्षण / विद्यार्थी गौरव (निळा-सोनेरी + ग्रंथ/दिवा)</option>
+                  <option value="health">🏥 आरोग्य / रक्तदान शिबिर (स्वच्छ हिरवा/लाल)</option>
+                  <option value="sports">⚽ क्रीडा स्पर्धा / मॅरेथॉन (नेव्ही + नारिंगी)</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="mb-1 flex items-center justify-between gap-1">
+                  <label for="eventMottoInput" class="text-[11px] font-extrabold text-emerald-950">🚩 घोषवाक्य (आपोआप / बदलण्याजोगे)</label>
+                  <button id="btnEventMottoRefresh" type="button" class="rounded-md border border-emerald-300 bg-white px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-900 hover:bg-emerald-100 active:scale-95 transition">🔄 बदला</button>
+                </div>
+                <input id="eventMottoInput" type="text" placeholder="उदा. ।। जय जवान · जय किसान ।।" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-2 text-xs font-bold text-stone-800 focus:border-emerald-600 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="eventSubtitleInput" class="mb-1 block text-[11px] font-extrabold text-emerald-950">📝 कार्यक्रमाचे उपशीर्षक / मुख्य विषय</label>
+              <input id="eventSubtitleInput" type="text" placeholder="उदा. समाजातील निवडक शेतकऱ्यांचा सन्मानचिन्ह देऊन विशेष गौरव" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-2 text-xs text-stone-800 focus:border-emerald-600 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="eventHighlightInput" class="mb-1 block text-[11px] font-extrabold text-emerald-950">✨ आभार / अभिनंदन / गौरव पट्टी</label>
+              <input id="eventHighlightInput" type="text" placeholder="उदा. आयोजक व प्रायोजकांचे मनःपूर्वक आभार व अभिनंदन!" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-2 text-xs font-bold text-stone-800 focus:border-emerald-600 focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div>
+                <label for="eventGuestLabelInput" class="mb-1 block text-[11px] font-bold text-emerald-950">अतिथी शीर्षक</label>
+                <input id="eventGuestLabelInput" type="text" value="प्रमुख अतिथी व मार्गदर्शक :" placeholder="उदा. प्रमुख अतिथी :" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs text-stone-800 focus:border-emerald-600 focus:outline-none" />
+              </div>
+              <div>
+                <label for="eventGuestNameInput" class="mb-1 block text-[11px] font-bold text-emerald-950">प्रमुख अतिथींचे नाव</label>
+                <input id="eventGuestNameInput" type="text" placeholder="उदा. मा. श्री. पंजाबराव डख" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 focus:border-emerald-600 focus:outline-none" />
+              </div>
+              <div>
+                <label for="eventGuestRoleInput" class="mb-1 block text-[11px] font-bold text-emerald-950">पद / ओळख</label>
+                <input id="eventGuestRoleInput" type="text" placeholder="उदा. (प्रसिद्ध हवामानतज्ज्ञ)" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs text-stone-800 focus:border-emerald-600 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="eventDateVenueInput" class="mb-1 block text-[11px] font-extrabold text-emerald-950">📅 वार, तारीख व कार्यक्रमाचे ठिकाण</label>
+              <input id="eventDateVenueInput" type="text" placeholder="उदा. रविवार, २० डिसेंबर २०२६ | महादेव मंदिर, सावळदे" class="w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-2 text-xs text-stone-800 focus:border-emerald-600 focus:outline-none" />
+            </div>
+
+            <div class="rounded-xl border border-emerald-200 bg-white/90 p-2 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="eventBgPhotoInput" class="cursor-pointer rounded-lg border border-emerald-400 bg-emerald-50 px-2.5 py-1 text-[11px] font-extrabold text-emerald-950 hover:bg-emerald-100 active:scale-95 transition">
+                  🖼️ स्वतःचा बॅकग्राऊंड फोटो अपलोड करा (ऐच्छिक)
+                </label>
+                <input id="eventBgPhotoInput" type="file" accept="image/*" class="hidden" />
+                <div class="flex items-center gap-1.5">
+                  <img id="eventBgPhotoThumb" src="" alt="" class="hidden h-8 w-12 rounded-md border border-emerald-300 object-cover" />
+                  <button id="btnClearEventBgPhoto" type="button" class="hidden rounded-lg border border-rose-300 bg-rose-50 px-2 py-1 text-[10px] font-extrabold text-rose-900 hover:bg-rose-100">❌ काढा</button>
+                </div>
+              </div>
+              <div id="eventBgOverlayWrap" class="hidden flex items-center gap-2">
+                <label for="eventBgOverlaySlider" class="text-[10px] font-bold text-stone-700 whitespace-nowrap">अक्षर स्पष्टतेसाठी गडदपणा:</label>
+                <input id="eventBgOverlaySlider" type="range" min="25" max="85" step="5" value="55" class="w-full accent-emerald-600" />
+                <span id="eventBgOverlayVal" class="text-[10px] font-extrabold text-emerald-900 w-9 text-right">५५%</span>
+              </div>
+              <p class="text-[10px] text-emerald-900/80">💡 खालील <strong>फोटो अपलोड</strong> मधून शुभेच्छुकांचा फोटो जोडा — तो बॅनरच्या उजव्या बाजूला सोनेरी गोलाकार फ्रेममध्ये दिसेल.</p>
             </div>
           </div>
 
@@ -1461,7 +1541,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.100</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.101</span>
       </div>
     </div>
   </footer>
@@ -1642,7 +1722,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.100</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.101</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -1929,7 +2009,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.100';
+    const APP_VERSION = 'V1.101';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8510,6 +8590,19 @@ code or content is strictly prohibited.</pre>
       recipientPhotoSize: 185,
       occasionDecorSizePct: 100,
       customDecorPhotoData: '',
+      // V1.101: Event / Melava / Felicitation Poster fields
+      eventTheme: 'auto',
+      eventMotto: '।। जय जवान · जय किसान ।।',
+      eventMottoManual: false,
+      eventMottoIdx: 0,
+      eventSubtitle: '',
+      eventHighlight: 'आयोजक व प्रायोजकांचे मनःपूर्वक आभार व अभिनंदन!',
+      eventGuestLabel: 'प्रमुख अतिथी व मार्गदर्शक :',
+      eventGuestName: '',
+      eventGuestRole: '',
+      eventDateVenue: '',
+      eventBgPhotoData: '',
+      eventBgOverlayPct: 55,
       selectedDecorStickerId: 'auto',
       selectedBottomDecorStickerId: 'auto',
       decorPositionsSwapped: false,
@@ -8557,7 +8650,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.100: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.101: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -9220,24 +9313,170 @@ code or content is strictly prohibited.</pre>
       });
     }
 
+    // V1.101: Smart Theme Detection & Auto-Motto Bank for Event / Melava / Felicitation Posters
+    const EVENT_THEMES_DB = {
+      agriculture: {
+        label: '🌾 कृषी / शेतकरी',
+        bg1: '#052e16', bg2: '#14532d', bg3: '#064e3b',
+        accent: '#f5c542', accent2: '#a3e635', glow: 'rgba(132, 204, 22, 0.22)',
+        pillBg: 'rgba(5, 46, 22, 0.85)',
+        keywords: ['शेतकरी', 'कृषी', 'शेती', 'मेळावा', 'बळीराजा', 'पीक', 'कापूस', 'ऊस', 'द्राक्ष', 'कांदा', 'हवामान', 'डख', 'किसान', 'सिंचन', 'दुग्ध', 'पशु', 'फलोत्पादन', 'agri', 'farmer', 'kisan', 'farm'],
+        mottos: [
+          '।। जय जवान · जय किसान ।।',
+          '।। बळीराजा समृद्ध, तरच देश समृद्ध ।।',
+          '।। सुजलाम् सुफलाम् शेती, समृद्ध गावाची प्रगती ।।',
+          '।। शेती हीच आपली संस्कृती, शेतकरी हाच आपला अभिमान ।।'
+        ]
+      },
+      religious: {
+        label: '🪔 धार्मिक / मंदिर',
+        bg1: '#431407', bg2: '#9a3412', bg3: '#7c2d12',
+        accent: '#fde047', accent2: '#fb923c', glow: 'rgba(251, 146, 60, 0.26)',
+        pillBg: 'rgba(67, 20, 7, 0.86)',
+        keywords: ['मंदिर', 'कीर्तन', 'सप्ताह', 'प्रवचन', 'भजन', 'आरती', 'महाप्रसाद', 'पारायण', 'हरिनाम', 'यात्रा', 'उत्सव', 'महादेव', 'राम', 'कृष्ण', 'गणेश', 'स्वामी', 'संत', 'हनुमान', 'विठ्ठल', 'देवी', 'दत्त', 'धार्मिक', 'पूजा', 'कलश', 'ध्वजारोहण', 'temple', 'kirtan', 'bhajan', 'utsav'],
+        mottos: [
+          '।। भक्ती, शक्ती आणि संस्कृती ।।',
+          '।। धर्मो रक्षति रक्षितः ।।',
+          '।। सत्यं शिवं सुंदरम् ।।',
+          '।। जय श्री राम · हर हर महादेव ।।'
+        ]
+      },
+      education: {
+        label: '📚 शिक्षण / गौरव',
+        bg1: '#0f172a', bg2: '#1e3a8a', bg3: '#172554',
+        accent: '#fde047', accent2: '#38bdf8', glow: 'rgba(56, 189, 248, 0.22)',
+        pillBg: 'rgba(15, 23, 42, 0.86)',
+        keywords: ['शाळा', 'महाविद्यालय', 'विद्यार्थी', 'शिक्षक', 'शिक्षण', 'गुणगौरव', 'पारितोषिक', 'साहित्य', 'वाचन', 'व्याख्यानमाला', 'स्पर्धा परीक्षा', 'पदवी', 'स्नेहसंमेलन', 'अभ्यास', 'पुस्तक', 'school', 'college', 'student', 'education', 'science'],
+        mottos: [
+          '।। विद्या विनयेन शोभते ।।',
+          '।। शिक्षणाची ज्योत, प्रगतीची वाट ।।',
+          '।। ज्ञान हीच खरी शक्ती ।।',
+          '।। शिका, संघटित व्हा आणि प्रगती करा ।।'
+        ]
+      },
+      health: {
+        label: '🏥 आरोग्य / रक्तदान',
+        bg1: '#042f2e', bg2: '#115e59', bg3: '#0f766e',
+        accent: '#fde68a', accent2: '#f87171', glow: 'rgba(248, 113, 113, 0.18)',
+        pillBg: 'rgba(4, 47, 46, 0.86)',
+        keywords: ['आरोग्य', 'रक्तदान', 'शिबिर', 'नेत्र', 'तपासणी', 'वैद्यकीय', 'डॉक्टर', 'हॉस्पिटल', 'लसीकरण', 'योग', 'प्राणायाम', 'health', 'blood', 'medical', 'camp', 'yoga'],
+        mottos: [
+          '।। रक्तदान हेच श्रेष्ठदान ।।',
+          '।। आरोग्यम् धनसंपदा ।।',
+          '।। निरोगी शरीर, समृद्ध जीवन ।।',
+          '।। जनसेवा हीच ईश्वरसेवा ।।'
+        ]
+      },
+      sports: {
+        label: '⚽ क्रीडा स्पर्धा',
+        bg1: '#0c1445', bg2: '#1d4ed8', bg3: '#7c2d12',
+        accent: '#fde047', accent2: '#fb923c', glow: 'rgba(251, 146, 60, 0.28)',
+        pillBg: 'rgba(12, 20, 69, 0.86)',
+        keywords: ['क्रीडा', 'स्पर्धा', 'क्रिकेट', 'कबड्डी', 'खो-खो', 'मॅरेथॉन', 'चषक', 'कुस्ती', 'फुटबॉल', 'व्हॉलीबॉल', 'बॅडमिंटन', 'दंगल', 'cricket', 'kabaddi', 'sports', 'cup', 'tournament', 'marathon'],
+        mottos: [
+          '।। खेळातून आरोग्य, आरोग्यातून यश ।।',
+          '।। जिंकणे नव्हे, सहभाग आणि खिलाडूवृत्ती महत्त्वाची ।।',
+          '।। ध्येय, परिश्रम आणि विजय ।।'
+        ]
+      },
+      social: {
+        label: '🏆 सामाजिक / सत्कार',
+        bg1: '#1e1b4b', bg2: '#3b0764', bg3: '#312e81',
+        accent: '#f5c542', accent2: '#fbbf24', glow: 'rgba(245, 197, 66, 0.22)',
+        pillBg: 'rgba(30, 27, 75, 0.86)',
+        keywords: ['सत्कार', 'गौरव', 'सोहळा', 'अभिनंदन', 'संमेलन', 'अधिवेशन', 'ग्रामसभा', 'बैठक', 'समाज', 'उद्घाटन', 'शुभारंभ', 'वर्धापन', 'मेळावा', 'महिला', 'युवक', 'बचत गट'],
+        mottos: [
+          '।। कार्यास सलाम, कर्तृत्वास सन्मान ।।',
+          '।। संघटन, सेवा आणि समाजविकास ।।',
+          '।। एकतेतून शक्ती, सेवेतून समृद्धी ।।',
+          '।। सन्मान कर्तृत्वाचा, प्रेरणा भविष्याची ।।'
+        ]
+      }
+    };
+
+    function detectEventTheme(titleText) {
+      const t = (String(titleText || '') + ' ' + String(state.eventSubtitle || '')).toLowerCase();
+      if (!t.trim()) return 'agriculture';
+      // Priority check: specific domain before generic 'social'
+      for (const key of ['agriculture', 'religious', 'health', 'education', 'sports', 'social']) {
+        const db = EVENT_THEMES_DB[key];
+        if (db.keywords.some(kw => t.includes(kw.toLowerCase()))) return key;
+      }
+      return 'social';
+    }
+
+    function getResolvedEventTheme() {
+      if (state.eventTheme && state.eventTheme !== 'auto' && EVENT_THEMES_DB[state.eventTheme]) {
+        return state.eventTheme;
+      }
+      return detectEventTheme(state.bdayName);
+    }
+
+    function syncEventThemeBadgeAndMotto(forceMotto) {
+      const themeKey = getResolvedEventTheme();
+      const db = EVENT_THEMES_DB[themeKey] || EVENT_THEMES_DB.social;
+      const badge = document.getElementById('eventDetectedThemeBadge');
+      if (badge) {
+        badge.textContent = (state.eventTheme === 'auto' ? '✨ आपोआप: ' : '') + db.label;
+      }
+      if (forceMotto || !state.eventMottoManual) {
+        const idx = (state.eventMottoIdx || 0) % db.mottos.length;
+        state.eventMotto = db.mottos[idx];
+        const mInp = document.getElementById('eventMottoInput');
+        if (mInp && mInp.value !== state.eventMotto) mInp.value = state.eventMotto;
+      }
+    }
+
+    function syncEventInputsFromState() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el && el.value !== (v || '')) el.value = v || ''; };
+      setVal('eventThemeSelect', state.eventTheme || 'auto');
+      setVal('eventMottoInput', state.eventMotto || '');
+      setVal('eventSubtitleInput', state.eventSubtitle || '');
+      setVal('eventHighlightInput', state.eventHighlight || '');
+      setVal('eventGuestLabelInput', state.eventGuestLabel || 'प्रमुख अतिथी व मार्गदर्शक :');
+      setVal('eventGuestNameInput', state.eventGuestName || '');
+      setVal('eventGuestRoleInput', state.eventGuestRole || '');
+      setVal('eventDateVenueInput', state.eventDateVenue || '');
+      const ov = document.getElementById('eventBgOverlaySlider');
+      const ovVal = document.getElementById('eventBgOverlayVal');
+      if (ov) ov.value = String(state.eventBgOverlayPct || 55);
+      if (ovVal) ovVal.textContent = `${toMarathiDigits(state.eventBgOverlayPct || 55)}%`;
+      const thumb = document.getElementById('eventBgPhotoThumb');
+      const clr = document.getElementById('btnClearEventBgPhoto');
+      const ovWrap = document.getElementById('eventBgOverlayWrap');
+      const hasBg = Boolean(state.eventBgPhotoData);
+      if (thumb) { thumb.src = state.eventBgPhotoData || ''; thumb.classList.toggle('hidden', !hasBg); }
+      if (clr) clr.classList.toggle('hidden', !hasBg);
+      if (ovWrap) ovWrap.classList.toggle('hidden', !hasBg);
+      syncEventThemeBadgeAndMotto(false);
+    }
+
     function updateFestivalFormLayout() {
       const isFest = state.bdayOccasion === 'festival';
+      const isEvent = state.bdayOccasion === 'event';
       const roleWrap = document.getElementById('bdayRoleWrap');
       const traitsCard = document.getElementById('occasionTraitsCard');
+      const eventBox = document.getElementById('eventPosterBox');
+      const advAcc = document.getElementById('advancedDecorAccordion');
       const nameLbl = document.getElementById('bdayNameLabel');
       const nameInp = document.getElementById('bdayName');
       const photoUpLbl = document.getElementById('recipientPhotoUploadLabel');
       const photoDesc = document.getElementById('recipientPhotoStatusDesc');
-      if (roleWrap) roleWrap.classList.toggle('hidden', isFest);
-      if (traitsCard) traitsCard.classList.toggle('hidden', isFest);
-      if (nameLbl) nameLbl.textContent = isFest ? 'सण / उत्सवाचे शीर्षक (बॅनरवर दिसणारे नाव)' : 'व्यक्तीचे पूर्ण नाव';
-      if (nameInp) nameInp.placeholder = isFest ? 'उदा. गुढीपाडवा / विवाह पंचमी' : 'उदा. श्री. राजेंद्र पाटील';
-      if (photoUpLbl) photoUpLbl.textContent = isFest ? '🖼️ सणाचा फोटो / प्रतिमा निवडा (ऐच्छिक)' : 'प्रमुख व्यक्तीचा फोटो निवडा';
+      if (roleWrap) roleWrap.classList.toggle('hidden', isFest || isEvent);
+      if (traitsCard) traitsCard.classList.toggle('hidden', isFest || isEvent);
+      if (eventBox) eventBox.classList.toggle('hidden', !isEvent);
+      if (advAcc) advAcc.classList.toggle('hidden', isEvent);
+      if (nameLbl) nameLbl.textContent = isFest ? 'सण / उत्सवाचे शीर्षक (बॅनरवर दिसणारे नाव)' : (isEvent ? 'कार्यक्रमाचे मुख्य शीर्षक' : 'व्यक्तीचे पूर्ण नाव');
+      if (nameInp) nameInp.placeholder = isFest ? 'उदा. गुढीपाडवा / विवाह पंचमी' : (isEvent ? 'उदा. दोरीक समाज शेतकरी मेळावा' : 'उदा. श्री. राजेंद्र पाटील');
+      if (photoUpLbl) photoUpLbl.textContent = isFest ? '🖼️ सणाचा फोटो / प्रतिमा निवडा (ऐच्छिक)' : (isEvent ? 'शुभेच्छुक / मुख्य व्यक्तीचा फोटो (उजव्या गोलाकार फ्रेममध्ये)' : 'प्रमुख व्यक्तीचा फोटो निवडा');
       if (photoDesc && isFest) {
         photoDesc.textContent = 'सणाशी संबंधित देवतेचे चित्र, रांगोळी किंवा सणाचा फोटो ऐच्छिकरीत्या जोडू शकता.';
+      } else if (photoDesc && isEvent) {
+        photoDesc.textContent = 'उजव्या बाजूच्या सोनेरी गोलाकार फ्रेममध्ये दिसणारा तुमचा किंवा शुभेच्छुकांचा फोटो निवडा.';
       }
+      if (isEvent) syncEventInputsFromState();
       const calWrap = document.getElementById('bdayCalendarReminderWrap');
-      if (calWrap) calWrap.classList.toggle('hidden', isFest || state.bdayOccasion === 'congrats');
+      if (calWrap) calWrap.classList.toggle('hidden', isFest || isEvent || state.bdayOccasion === 'congrats');
       const badge = document.getElementById('festivalCountBadge');
       if (badge) badge.textContent = `${toMarathiDigits(MAHARASHTRA_FESTIVALS_DB.length)} सण उपलब्ध`;
     }
@@ -11466,6 +11705,484 @@ code or content is strictly prohibited.</pre>
         { id: 'cn_star', cat: 'congrats', main: '🌟', side: '🏆', accent: '🎊', name: 'तेजस्वी यश', label: 'शुभेच्छा', bg: 'rgba(239,246,255,0.92)', border: '#2563eb' }
       ];
 
+    // V1.101: Vector Canvas Theme Decorations & Full-Bleed Event Poster Renderer
+    function drawEventThemeBackdrop(ctx, W, H, u, themeKey, db) {
+      // Base multi-stop theme gradient
+      const bg = ctx.createLinearGradient(0, 0, W * 0.4, H);
+      bg.addColorStop(0, db.bg1);
+      bg.addColorStop(0.52, db.bg2);
+      bg.addColorStop(1, db.bg3);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Optional custom background photo
+      if (state.eventBgPhotoData) {
+        const bgImg = getLoadedImage(state.eventBgPhotoData, drawBanner);
+        if (bgImg) {
+          ctx.save();
+          const iw = bgImg.naturalWidth || bgImg.width || 1;
+          const ih = bgImg.naturalHeight || bgImg.height || 1;
+          const scale = Math.max(W / iw, H / ih);
+          const dw = iw * scale;
+          const dh = ih * scale;
+          ctx.drawImage(bgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          const alpha = Math.max(0.25, Math.min(0.85, (Number(state.eventBgOverlayPct) || 55) / 100));
+          const ov = ctx.createLinearGradient(0, 0, 0, H);
+          ov.addColorStop(0, `rgba(0,0,0,${Math.min(0.92, alpha + 0.12)})`);
+          ov.addColorStop(0.5, `rgba(0,0,0,${alpha})`);
+          ov.addColorStop(1, `rgba(0,0,0,${Math.min(0.94, alpha + 0.18)})`);
+          ctx.fillStyle = ov;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+          return; // Skip synthetic hills/spires when user supplies a photo
+        }
+      }
+
+      // Soft warm radial glow
+      ctx.save();
+      const rad = ctx.createRadialGradient(W * 0.5, H * 0.34, Math.round(40 * u), W * 0.5, H * 0.34, Math.round(W * 0.65));
+      rad.addColorStop(0, db.glow);
+      rad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      if (themeKey === 'agriculture') {
+        // Subtle rolling green crop hills along bottom
+        ctx.save();
+        ctx.fillStyle = 'rgba(20, 83, 45, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.72);
+        ctx.quadraticCurveTo(W * 0.28, H * 0.62, W * 0.55, H * 0.70);
+        ctx.quadraticCurveTo(W * 0.82, H * 0.76, W, H * 0.66);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(6, 78, 59, 0.72)';
+        ctx.beginPath();
+        ctx.moveTo(0, H * 0.78);
+        ctx.quadraticCurveTo(W * 0.35, H * 0.72, W * 0.68, H * 0.82);
+        ctx.quadraticCurveTo(W * 0.88, H * 0.86, W, H * 0.76);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+        ctx.fill();
+
+        // Golden wheat stalks sweeping up the left side
+        const drawWheatStalk = (baseX, baseY, tilt, scale, alpha) => {
+          ctx.save();
+          ctx.translate(baseX, baseY);
+          ctx.rotate(tilt);
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = '#eab308';
+          ctx.lineWidth = Math.max(2, 4 * u * scale);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(-20 * u * scale, -180 * u * scale, 18 * u * scale, -340 * u * scale);
+          ctx.stroke();
+
+          for (let i = 0; i < 9; i++) {
+            const t = i / 8;
+            const gx = -10 * u * scale * Math.sin(t * Math.PI) + 16 * u * scale * t;
+            const gy = (-120 - i * 24) * u * scale;
+            const gW = (24 - i * 1.1) * u * scale;
+            const gH = (11 - i * 0.4) * u * scale;
+            const gGrad = ctx.createLinearGradient(-gW, -gH, gW, gH);
+            gGrad.addColorStop(0, '#fef08a');
+            gGrad.addColorStop(0.55, '#eab308');
+            gGrad.addColorStop(1, '#92400e');
+            ctx.fillStyle = gGrad;
+            [-1, 1].forEach(side => {
+              ctx.save();
+              ctx.translate(gx + side * 6 * u * scale, gy);
+              ctx.rotate(side * 0.65);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, gW * 0.55, gH * 0.55, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            });
+          }
+          ctx.restore();
+        };
+        drawWheatStalk(W * 0.04, H * 0.72, 0.16, 1.0, 0.92);
+        drawWheatStalk(W * 0.09, H * 0.74, 0.34, 0.85, 0.82);
+        drawWheatStalk(W * 0.02, H * 0.76, -0.05, 0.78, 0.75);
+        ctx.restore();
+      } else if (themeKey === 'religious') {
+        // Golden temple shikhara silhouette on right + warm glowing halo
+        ctx.save();
+        const tx = W * 0.80;
+        const ty = H * 0.62;
+        const tHalo = ctx.createRadialGradient(tx, ty - 140 * u, 10 * u, tx, ty - 140 * u, 210 * u);
+        tHalo.addColorStop(0, 'rgba(254, 240, 138, 0.35)');
+        tHalo.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = tHalo;
+        ctx.beginPath();
+        ctx.arc(tx, ty - 140 * u, 210 * u, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(67, 20, 7, 0.72)';
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+        ctx.lineWidth = 2 * u;
+        ctx.beginPath();
+        ctx.moveTo(tx - 110 * u, ty);
+        ctx.lineTo(tx - 95 * u, ty - 60 * u);
+        ctx.quadraticCurveTo(tx - 40 * u, ty - 150 * u, tx, ty - 230 * u);
+        ctx.quadraticCurveTo(tx + 40 * u, ty - 150 * u, tx + 95 * u, ty - 60 * u);
+        ctx.lineTo(tx + 110 * u, ty);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Kalash on top
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(tx, ty - 238 * u, 10 * u, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 266 * u);
+        ctx.lineTo(tx - 6 * u, ty - 246 * u);
+        ctx.lineTo(tx + 6 * u, ty - 246 * u);
+        ctx.closePath();
+        ctx.fill();
+
+        // Soft glowing corner diyas
+        const drawGlowDiya = (dx, dy) => {
+          const fl = ctx.createRadialGradient(dx, dy - 16 * u, 2 * u, dx, dy - 16 * u, 36 * u);
+          fl.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+          fl.addColorStop(1, 'rgba(251, 146, 60, 0)');
+          ctx.fillStyle = fl;
+          ctx.beginPath(); ctx.arc(dx, dy - 16 * u, 36 * u, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.ellipse(dx, dy, 28 * u, 10 * u, 0, 0, Math.PI); ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.moveTo(dx, dy - 30 * u); ctx.quadraticCurveTo(dx + 9 * u, dy - 12 * u, dx, dy - 4 * u); ctx.quadraticCurveTo(dx - 9 * u, dy - 12 * u, dx, dy - 30 * u); ctx.fill();
+        };
+        drawGlowDiya(W * 0.10, H * 0.67);
+        drawGlowDiya(W * 0.19, H * 0.69);
+        ctx.restore();
+      } else if (themeKey === 'education') {
+        // Subtle glowing rays + golden open-book motif in corner
+        ctx.save();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.16)';
+        ctx.lineWidth = 2 * u;
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5 + Math.cos(ang) * 90 * u, H * 0.30 + Math.sin(ang) * 90 * u);
+          ctx.lineTo(W * 0.5 + Math.cos(ang) * 420 * u, H * 0.30 + Math.sin(ang) * 420 * u);
+          ctx.stroke();
+        }
+        ctx.font = `${Math.round(92 * u)}px "Noto Color Emoji", sans-serif`;
+        ctx.globalAlpha = 0.25;
+        ctx.fillText('📚', W * 0.06, H * 0.64);
+        ctx.fillText('🪔', W * 0.80, H * 0.56);
+        ctx.restore();
+      } else if (themeKey === 'health') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        const cx = W * 0.83, cy = H * 0.52, s = 88 * u;
+        ctx.fillRect(cx - s * 0.25, cy - s * 0.7, s * 0.5, s * 1.4);
+        ctx.fillRect(cx - s * 0.7, cy - s * 0.25, s * 1.4, s * 0.5);
+        ctx.font = `${Math.round(80 * u)}px "Noto Color Emoji", sans-serif`;
+        ctx.globalAlpha = 0.22;
+        ctx.fillText('❤️', W * 0.07, H * 0.64);
+        ctx.restore();
+      } else if (themeKey === 'sports') {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.14)';
+        ctx.lineWidth = 18 * u;
+        for (let i = -2; i < 6; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * 260 * u, 0);
+          ctx.lineTo(i * 260 * u + 280 * u, H);
+          ctx.stroke();
+        }
+        ctx.font = `${Math.round(90 * u)}px "Noto Color Emoji", sans-serif`;
+        ctx.globalAlpha = 0.24;
+        ctx.fillText('🏆', W * 0.06, H * 0.64);
+        ctx.restore();
+      } else {
+        // Social / Felicitation subtle golden starburst lines
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 197, 66, 0.14)';
+        ctx.lineWidth = 2 * u;
+        for (let i = 0; i < 16; i++) {
+          const ang = (i / 16) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5 + Math.cos(ang) * 70 * u, H * 0.30 + Math.sin(ang) * 70 * u);
+          ctx.lineTo(W * 0.5 + Math.cos(ang) * 540 * u, H * 0.30 + Math.sin(ang) * 540 * u);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawEventPosterBanner(ctx, W, H, u) {
+      const themeKey = getResolvedEventTheme();
+      const db = EVENT_THEMES_DB[themeKey] || EVENT_THEMES_DB.social;
+
+      drawEventThemeBackdrop(ctx, W, H, u, themeKey, db);
+
+      // Decorative double golden rounded border
+      const pad = Math.round(28 * u);
+      ctx.save();
+      ctx.strokeStyle = db.accent;
+      ctx.lineWidth = Math.round(3.5 * u);
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2 - Math.round(30 * u), Math.round(34 * u));
+      ctx.stroke();
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = Math.round(1.5 * u);
+      ctx.beginPath();
+      ctx.roundRect(pad + 10 * u, pad + 10 * u, W - (pad + 10 * u) * 2, H - (pad + 10 * u) * 2 - Math.round(30 * u), Math.round(26 * u));
+      ctx.stroke();
+      ctx.restore();
+
+      // 1. Top Motto Strip
+      const motto = (state.eventMotto || db.mottos[0] || '').trim();
+      let curY = pad + Math.round(46 * u);
+      if (motto) {
+        ctx.save();
+        ctx.font = `800 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = Math.round(8 * u);
+        ctx.fillText(motto, W / 2, curY, W - Math.round(120 * u));
+        ctx.restore();
+        curY += Math.round(24 * u);
+      }
+
+      // 2. Small Centered App Logo Badge
+      const headerLogoSrc = (document.getElementById('headerCreatorPhoto') && document.getElementById('headerCreatorPhoto').src) || '';
+      const appLogoImg = headerLogoSrc ? getLoadedImage(headerLogoSrc, drawBanner) : null;
+      if (appLogoImg) {
+        const lSize = Math.round(86 * u);
+        drawFramedImageOrGraphic(ctx, appLogoImg, '', 'circle', W / 2, curY + lSize / 2, lSize, '#fde047');
+        curY += lSize + Math.round(28 * u);
+      } else {
+        curY += Math.round(26 * u);
+      }
+
+      // 3. Main Program Title (Bold Golden Gradient 3D Text)
+      const mainTitle = (state.bdayName || 'भव्य कार्यक्रम / मेळावा').trim();
+      ctx.save();
+      const titleFontSz = mainTitle.length > 26 ? 56 : (mainTitle.length > 18 ? 68 : 78);
+      ctx.font = `900 ${Math.round(titleFontSz * u)}px "${state.titleFont || 'Noto Sans Devanagari'}", "Noto Sans Devanagari", sans-serif`;
+      ctx.textAlign = 'center';
+      const titleLines = wrapCanvasLines(ctx, mainTitle, W - Math.round(120 * u), 2);
+      const tLineH = Math.round((titleFontSz + 14) * u);
+      titleLines.forEach((ln, idx) => {
+        const ly = curY + Math.round(titleFontSz * 0.72 * u) + idx * tLineH;
+        // Shadow / depth
+        ctx.fillStyle = 'rgba(0,0,0,0.75)';
+        ctx.fillText(ln, W / 2 + Math.round(3 * u), ly + Math.round(5 * u), W - Math.round(110 * u));
+        // Golden gradient fill
+        const g = ctx.createLinearGradient(0, ly - titleFontSz * 0.7 * u, 0, ly + 10 * u);
+        g.addColorStop(0, '#fef9c3');
+        g.addColorStop(0.5, '#f5c542');
+        g.addColorStop(1, '#d97706');
+        ctx.fillStyle = g;
+        ctx.fillText(ln, W / 2, ly, W - Math.round(110 * u));
+      });
+      curY += titleLines.length * tLineH + Math.round(18 * u);
+      ctx.restore();
+
+      // 4. Program Subtitle
+      const subText = (state.eventSubtitle || '').trim();
+      if (subText) {
+        ctx.save();
+        ctx.font = `800 ${Math.round(38 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.textAlign = 'center';
+        const subLines = wrapCanvasLines(ctx, subText, W - Math.round(150 * u), 3);
+        const sLineH = Math.round(49 * u);
+        subLines.forEach((ln, idx) => {
+          const ly = curY + Math.round(28 * u) + idx * sLineH;
+          ctx.fillStyle = 'rgba(0,0,0,0.65)';
+          ctx.fillText(ln, W / 2 + 2 * u, ly + 3 * u, W - Math.round(140 * u));
+          ctx.fillStyle = '#fde68a';
+          ctx.fillText(ln, W / 2, ly, W - Math.round(140 * u));
+        });
+        curY += subLines.length * sLineH + Math.round(22 * u);
+        ctx.restore();
+      } else {
+        curY += Math.round(12 * u);
+      }
+
+      // 5. Highlight / Appreciation Pill Box
+      const hiText = (state.eventHighlight || '').trim();
+      if (hiText) {
+        ctx.save();
+        ctx.font = `900 ${Math.round(36 * u)}px "Noto Sans Devanagari", sans-serif`;
+        const hiMaxW = W - Math.round(200 * u);
+        const hiLines = wrapCanvasLines(ctx, hiText, hiMaxW - Math.round(64 * u), 2);
+        const hiLH = Math.round(46 * u);
+        const boxH = Math.max(Math.round(92 * u), hiLines.length * hiLH + Math.round(36 * u));
+        const boxW = Math.min(hiMaxW, W - Math.round(180 * u));
+        const boxX = (W - boxW) / 2;
+        ctx.fillStyle = db.pillBg;
+        ctx.beginPath();
+        ctx.roundRect(boxX, curY, boxW, boxH, Math.round(22 * u));
+        ctx.fill();
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = Math.round(2.5 * u);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fefce8';
+        ctx.textAlign = 'center';
+        const firstY = curY + Math.round((boxH - (hiLines.length - 1) * hiLH) / 2) + Math.round(12 * u);
+        hiLines.forEach((ln, idx) => {
+          ctx.fillText(ln, W / 2, firstY + idx * hiLH, boxW - Math.round(44 * u));
+        });
+        curY += boxH + Math.round(28 * u);
+        ctx.restore();
+      }
+
+      // 6. Lower Split Section: Left (Guest + Date/Venue + Sender) | Right (Large Circular Golden Portrait)
+      const bottomLimitY = H - pad - Math.round(52 * u);
+      const portraitR = Math.round(205 * u);
+      const portraitCx = W - pad - portraitR - Math.round(28 * u);
+      const portraitCy = bottomLimitY - portraitR - Math.round(8 * u);
+      const leftX = pad + Math.round(36 * u);
+      const leftMaxW = portraitCx - portraitR - leftX - Math.round(24 * u);
+
+      // Draw right circular portrait (uses recipient photo if uploaded, else sender photo)
+      const senderInfo = getFormattedSenderInfo();
+      const portraitSrc = state.recipientPhotoData || senderInfo.photoData || '';
+      const portraitImg = portraitSrc ? getLoadedImage(portraitSrc, drawBanner) : null;
+
+      ctx.save();
+      // Subtle glow behind portrait
+      const pGlow = ctx.createRadialGradient(portraitCx, portraitCy, portraitR * 0.6, portraitCx, portraitCy, portraitR * 1.18);
+      pGlow.addColorStop(0, 'rgba(253, 224, 71, 0.35)');
+      pGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = pGlow;
+      ctx.beginPath();
+      ctx.arc(portraitCx, portraitCy, portraitR * 1.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Portrait fill/image
+      ctx.beginPath();
+      ctx.arc(portraitCx, portraitCy, portraitR, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = db.bg1;
+      ctx.fillRect(portraitCx - portraitR, portraitCy - portraitR, portraitR * 2, portraitR * 2);
+      if (portraitImg) {
+        const iw = portraitImg.naturalWidth || portraitImg.width || 1;
+        const ih = portraitImg.naturalHeight || portraitImg.height || 1;
+        const sc = Math.max((portraitR * 2) / iw, (portraitR * 2) / ih);
+        const dw = iw * sc;
+        const dh = ih * sc;
+        ctx.drawImage(portraitImg, portraitCx - dw / 2, portraitCy - dh / 2, dw, dh);
+      } else {
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.25)';
+        ctx.font = `${Math.round(92 * u)}px "Noto Color Emoji", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🙏', portraitCx, portraitCy);
+      }
+      ctx.restore();
+
+      // Double golden ring around portrait
+      ctx.save();
+      const ringGrad = ctx.createLinearGradient(portraitCx - portraitR, portraitCy - portraitR, portraitCx + portraitR, portraitCy + portraitR);
+      ringGrad.addColorStop(0, '#fef08a');
+      ringGrad.addColorStop(0.5, '#d97706');
+      ringGrad.addColorStop(1, '#fef9c3');
+      ctx.strokeStyle = ringGrad;
+      ctx.lineWidth = Math.round(14 * u);
+      ctx.beginPath();
+      ctx.arc(portraitCx, portraitCy, portraitR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+      ctx.lineWidth = Math.round(2 * u);
+      ctx.beginPath();
+      ctx.arc(portraitCx, portraitCy, portraitR + Math.round(7 * u), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Left column text stack
+      let lY = Math.max(curY + Math.round(14 * u), portraitCy - portraitR - Math.round(40 * u));
+      ctx.save();
+      ctx.textAlign = 'center';
+      const lCenterX = leftX + leftMaxW / 2;
+
+      const gName = (state.eventGuestName || '').trim();
+      if (gName) {
+        ctx.fillStyle = '#fde68a';
+        ctx.font = `700 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillText((state.eventGuestLabel || 'प्रमुख अतिथी व मार्गदर्शक :').trim(), lCenterX, lY, leftMaxW);
+        lY += Math.round(48 * u);
+
+        ctx.fillStyle = 'rgba(0,0,0,0.65)';
+        ctx.font = `900 ${Math.round(42 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillText(gName, lCenterX + 2 * u, lY + 3 * u, leftMaxW);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(gName, lCenterX, lY, leftMaxW);
+        lY += Math.round(36 * u);
+
+        const gRole = (state.eventGuestRole || '').trim();
+        if (gRole) {
+          ctx.fillStyle = '#fef08a';
+          ctx.font = `700 ${Math.round(24 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(gRole, lCenterX, lY, leftMaxW);
+          lY += Math.round(34 * u);
+        }
+        lY += Math.round(14 * u);
+      }
+
+      // Date & Venue
+      const dvText = (state.eventDateVenue || formatMarathiDate(state.dateISO).full).trim();
+      if (dvText) {
+        ctx.font = `800 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        const dvLines = wrapCanvasLines(ctx, dvText, leftMaxW, 2);
+        dvLines.forEach(ln => {
+          ctx.fillText(ln, lCenterX, lY, leftMaxW);
+          lY += Math.round(34 * u);
+        });
+        lY += Math.round(14 * u);
+      }
+
+      // Sender Details (bottom-left)
+      const sStartY = Math.max(lY, bottomLimitY - Math.round(140 * u));
+      ctx.fillStyle = '#fde68a';
+      ctx.font = `700 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
+      ctx.fillText(`${senderInfo.prefix || 'शुभेच्छुक'} :`, lCenterX, sStartY, leftMaxW);
+      let sY = sStartY + Math.round(40 * u);
+      if (senderInfo.mainLine) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.round(30 * u)}px "Noto Sans Devanagari", sans-serif`;
+        const smLines = wrapCanvasLines(ctx, senderInfo.mainLine, leftMaxW, 2);
+        smLines.forEach(ln => {
+          ctx.fillText(ln, lCenterX, sY, leftMaxW);
+          sY += Math.round(36 * u);
+        });
+      }
+      if (senderInfo.role) {
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = `700 ${Math.round(22 * u)}px "Noto Sans Devanagari", sans-serif`;
+        wrapCanvasLines(ctx, senderInfo.role, leftMaxW, 2).forEach(ln => {
+          ctx.fillText(ln, lCenterX, sY, leftMaxW);
+          sY += Math.round(28 * u);
+        });
+      }
+      ctx.restore();
+
+      // Slim copyright strip at very bottom
+      const copyPhone = ((state.creatorFooterPhone || '').trim());
+      const copyLine = copyPhone
+        ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
+        : '© श्री. रमेश दत्तात्रय पाटील';
+      ctx.save();
+      ctx.font = `700 ${Math.round(18 * u)}px "Noto Sans Devanagari", sans-serif`;
+      ctx.fillStyle = '#fef3c7';
+      ctx.globalAlpha = 0.85;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(copyLine, W / 2, H - Math.round(22 * u), W - Math.round(60 * u));
+      ctx.restore();
+    }
+
     function drawBanner() {
       const canvas = document.getElementById('bannerCanvas');
       if (!canvas) return;
@@ -11628,6 +12345,12 @@ code or content is strictly prohibited.</pre>
       ctx.clearRect(0, 0, W, H);
       u = isAutoSize ? (W / 1080) : (Math.min(W, H) / 1080);
 
+      // V1.101: Dedicated Full-Bleed Event / Melava / Felicitation Poster Renderer
+      if (state.mode === 'birthday' && state.bdayOccasion === 'event') {
+        drawEventPosterBanner(ctx, W, H, u);
+        return;
+      }
+
       const palettes = {
         royal: { bg1: '#450a0a', bg2: '#7c2d12', card: '#fffbeb', accent: '#f59e0b', text: '#1c1917', headerText: '#fef3c7' },
         classic: { bg1: '#9a3412', bg2: '#ea580c', card: '#ffffff', accent: '#d97706', text: '#1c1917', headerText: '#ffffff' },
@@ -11714,7 +12437,8 @@ code or content is strictly prohibited.</pre>
           punyatithi: '🪔 पुण्यतिथीनिमित्त विनम्र अभिवादन 🪔',
           tribute: '🕊️ भावपूर्ण श्रद्धांजली 🕊️',
           congrats: '🏆 विशेष यशाबद्दल हार्दिक अभिनंदन 🏆',
-          festival: '🎊 मंगलमय सणाच्या हार्दिक शुभेच्छा 🎊'
+          festival: '🎊 मंगलमय सणाच्या हार्दिक शुभेच्छा 🎊',
+          event: '🎤 कार्यक्रम व सत्कार शुभेच्छा 🎤'
         };
         modeTitle = occTitles[state.bdayOccasion] || '🎂 हार्दिक शुभेच्छा 🎂';
       }
@@ -12490,7 +13214,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.100: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.101: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -12881,7 +13605,7 @@ code or content is strictly prohibited.</pre>
       }
       ctx.restore();
 
-      // V1.100: Slim copyright strip centered BELOW sender footer box
+      // V1.101: Slim copyright strip centered BELOW sender footer box
       const copyPhone = ((state.creatorFooterPhone || '').trim());
       const copyLine = copyPhone
         ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
@@ -13029,13 +13753,28 @@ code or content is strictly prohibited.</pre>
       } else if (state.mode === 'birthday') {
         const occBadges = {
           birthday: '🎂', anniversary: '💍', jayanti: '🙏',
-          punyatithi: '🪔', tribute: '🕊️', congrats: '🏆', festival: '🎊'
+          punyatithi: '🪔', tribute: '🕊️', congrats: '🏆', festival: '🎊', event: '🎤'
         };
         const em = occBadges[state.bdayOccasion] || '✨';
-        lines.push(`${em} ${formatWhatsAppTextSegment(state.bdayName || 'आदरणीय मान्यवर', state.titleBold, state.titleItalic)} ${em}`);
-        if (state.bdayRole) lines.push(`(${state.bdayRole})`);
-        lines.push('');
-        lines.push(`${formatWhatsAppTextSegment(state.bdayWishText, state.bodyBold, state.bodyItalic)}`);
+        if (state.bdayOccasion === 'event') {
+          if ((state.eventMotto || '').trim()) lines.push(`*${state.eventMotto.trim()}*`);
+          lines.push(`${em} *${(state.bdayName || 'कार्यक्रम / मेळावा').trim()}* ${em}`);
+          if ((state.eventSubtitle || '').trim()) lines.push(state.eventSubtitle.trim());
+          if ((state.eventHighlight || '').trim()) lines.push(`
+✨ *${state.eventHighlight.trim()}*`);
+          if ((state.eventGuestName || '').trim()) {
+            lines.push(`
+${(state.eventGuestLabel || 'प्रमुख अतिथी व मार्गदर्शक :').trim()}`);
+            lines.push(`*${state.eventGuestName.trim()}*${(state.eventGuestRole || '').trim() ? ' ' + state.eventGuestRole.trim() : ''}`);
+          }
+          if ((state.eventDateVenue || '').trim()) lines.push(`
+📅 *वेळ व ठिकाण:* ${state.eventDateVenue.trim()}`);
+        } else {
+          lines.push(`${em} ${formatWhatsAppTextSegment(state.bdayName || 'आदरणीय मान्यवर', state.titleBold, state.titleItalic)} ${em}`);
+          if (state.bdayRole) lines.push(`(${state.bdayRole})`);
+          lines.push('');
+          lines.push(`${formatWhatsAppTextSegment(state.bdayWishText, state.bodyBold, state.bodyItalic)}`);
+        }
         if (state.bdayOccasion === 'festival') {
           const fest = getSelectedFestivalObj();
           if (fest) {
@@ -13590,7 +14329,7 @@ code or content is strictly prohibited.</pre>
         if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
         showToast('🔄 Creator PIN डीफॉल्टवर रिसेट झाला!');
       });
-      // V1.100: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
+      // V1.101: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
       function recordCreatorSecurityEvent(eventType, detail) {
         try {
           if (typeof FEEDBACK_API_URL !== 'undefined' && FEEDBACK_API_URL) {
@@ -14626,10 +15365,93 @@ ${state.creatorRecoveryQuestion}
       document.getElementById('bdayName').addEventListener('input', (e) => {
         state.bdayName = e.target.value;
         if (state.selectedTraits.length > 0) composeOccasionWishFromTraits(false);
+        if (state.bdayOccasion === 'event') {
+          syncEventThemeBadgeAndMotto(false);
+        }
         saveState();
         drawBanner();
         generateWhatsAppMessage();
       });
+
+      // V1.101: Event / Melava / Felicitation Poster Listeners
+      const bindEventField = (id, key, afterFn) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          if (afterFn) afterFn(e.target.value);
+          saveState();
+          drawBanner();
+          generateWhatsAppMessage();
+        });
+      };
+      const evThemeSel = document.getElementById('eventThemeSelect');
+      if (evThemeSel) {
+        evThemeSel.addEventListener('change', (e) => {
+          state.eventTheme = e.target.value || 'auto';
+          state.eventMottoManual = false;
+          state.eventMottoIdx = 0;
+          syncEventThemeBadgeAndMotto(true);
+          saveState();
+          drawBanner();
+          generateWhatsAppMessage();
+        });
+      }
+      const evMottoBtn = document.getElementById('btnEventMottoRefresh');
+      if (evMottoBtn) {
+        evMottoBtn.addEventListener('click', () => {
+          state.eventMottoIdx = (state.eventMottoIdx || 0) + 1;
+          state.eventMottoManual = false;
+          syncEventThemeBadgeAndMotto(true);
+          saveState();
+          drawBanner();
+          generateWhatsAppMessage();
+        });
+      }
+      bindEventField('eventMottoInput', 'eventMotto', () => { state.eventMottoManual = true; });
+      bindEventField('eventSubtitleInput', 'eventSubtitle', () => { syncEventThemeBadgeAndMotto(false); });
+      bindEventField('eventHighlightInput', 'eventHighlight');
+      bindEventField('eventGuestLabelInput', 'eventGuestLabel');
+      bindEventField('eventGuestNameInput', 'eventGuestName');
+      bindEventField('eventGuestRoleInput', 'eventGuestRole');
+      bindEventField('eventDateVenueInput', 'eventDateVenue');
+
+      const evBgInput = document.getElementById('eventBgPhotoInput');
+      if (evBgInput) {
+        evBgInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            state.eventBgPhotoData = String(ev.target.result || '');
+            syncEventInputsFromState();
+            saveState();
+            drawBanner();
+            showToast('बॅकग्राऊंड फोटो जोडला गेला!');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      const evBgClear = document.getElementById('btnClearEventBgPhoto');
+      if (evBgClear) {
+        evBgClear.addEventListener('click', () => {
+          state.eventBgPhotoData = '';
+          if (evBgInput) evBgInput.value = '';
+          syncEventInputsFromState();
+          saveState();
+          drawBanner();
+        });
+      }
+      const evBgOv = document.getElementById('eventBgOverlaySlider');
+      if (evBgOv) {
+        evBgOv.addEventListener('input', (e) => {
+          state.eventBgOverlayPct = Number(e.target.value) || 55;
+          const ovVal = document.getElementById('eventBgOverlayVal');
+          if (ovVal) ovVal.textContent = `${toMarathiDigits(state.eventBgOverlayPct)}%`;
+          saveState();
+          drawBanner();
+        });
+      }
       document.getElementById('bdayRole').addEventListener('input', (e) => {
         state.bdayRole = e.target.value;
         if (state.selectedTraits.length > 0) composeOccasionWishFromTraits(false);
