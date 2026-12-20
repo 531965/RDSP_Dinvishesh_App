@@ -22,7 +22,7 @@
   <meta name="twitter:title" content="दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (RDSP)" />
   <meta name="twitter:description" content="ॲप निर्माता व संकल्पना: श्री. रमेश दत्तात्रय पाटील (RDSP)" />
   <meta name="twitter:image" content="https://531965.github.io/RDSP_Dinvishesh_App/icon-512.png" />
-  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.101)</title>
+  <title>दिनविशेष व शुभेच्छा बॅनर स्टुडिओ (V1.102)</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXC4SFBLX0"></script>
   <script>
@@ -452,6 +452,7 @@
               <option value="congrats">🏆 विशेष अभिनंदन / यश (Congratulations)</option>
               <option value="festival">🎊 सण / उत्सव वैयक्तिक शुभेच्छा</option>
               <option value="event">🎤 कार्यक्रम / मेळावा / सत्कार शुभेच्छा</option>
+              <option value="condolence" id="optCondolenceCreatorOnly" class="creator-only-font-ui hidden" hidden disabled>🕊️ अंत्यविधी / दशक्रिया / गंधमुक्ती / उत्तरकार्य (निर्माता मोड)</option>
             </select>
           </div>
 
@@ -549,7 +550,111 @@
                 <input id="eventBgOverlaySlider" type="range" min="25" max="85" step="5" value="55" class="w-full accent-emerald-600" />
                 <span id="eventBgOverlayVal" class="text-[10px] font-extrabold text-emerald-900 w-9 text-right">५५%</span>
               </div>
-              <p class="text-[10px] text-emerald-900/80">💡 खालील <strong>फोटो अपलोड</strong> मधून शुभेच्छुकांचा फोटो जोडा — तो बॅनरच्या उजव्या बाजूला सोनेरी गोलाकार फ्रेममध्ये दिसेल.</p>
+              <p class="text-[10px] text-emerald-900/80">💡 खालील <strong>फोटो अपलोड</strong> मधून शुभेच्छुकांचा फोटो जोडा — तो बॅनरच्या उजव्या बाजूला सोनेरी गोलाकार फ्रेममध्ये दिसेल (मजकुरावर अजिबात ओव्हरलॅप होणार नाही).</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-white/95 p-2">
+              <div class="flex items-center gap-1.5">
+                <label for="eventMsgStyleSelect" class="text-[11px] font-extrabold text-emerald-950">💬 WhatsApp मेसेज:</label>
+                <select id="eventMsgStyleSelect" class="rounded-lg border border-emerald-300 bg-emerald-50 px-2 py-1 text-[11px] font-bold text-emerald-950 focus:outline-none">
+                  <option value="detailed">सविस्तर व प्रेरणादायी (गाभा + उद्देश + कौतुक)</option>
+                  <option value="short">संक्षिप्त मेसेज</option>
+                </select>
+              </div>
+              <button id="btnEventShareMsgOnlyWa" type="button" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white shadow-sm hover:bg-emerald-700 active:scale-95 transition">
+                💬 फक्त मेसेज WhatsApp वर पाठवा
+              </button>
+            </div>
+          </div>
+
+          <div id="condolencePosterBox" class="hidden creator-only-font-ui rounded-2xl border-2 border-stone-500 bg-gradient-to-br from-stone-100 via-amber-50/40 to-stone-200 p-3 space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-stone-900 sm:text-sm">🕊️ अंत्यविधी व एकत्रित विधी सूचना (फक्त निर्माता मोड)</span>
+              <span class="rounded-full bg-stone-800 px-2 py-0.5 text-[10px] font-extrabold text-amber-200">🔒 Creator Only</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <label for="condTypeSelect" class="mb-1 block text-[11px] font-extrabold text-stone-800">प्रकार निवडा</label>
+                <select id="condTypeSelect" class="w-full rounded-xl border border-stone-400 bg-white px-2.5 py-2 text-xs font-bold text-stone-900 focus:outline-none">
+                  <option value="antyavidhi">१) अंत्यविधी सूचना (दुःखद निधन)</option>
+                  <option value="combined">२) एकत्रित: दशक्रिया, गंधमुक्ती व उत्तरकार्य</option>
+                </select>
+              </div>
+              <div id="condScheduleModeWrap" class="hidden">
+                <label for="condScheduleModeSelect" class="mb-1 block text-[11px] font-extrabold text-stone-800">विधींचे नियोजन</label>
+                <select id="condScheduleModeSelect" class="w-full rounded-xl border border-stone-400 bg-white px-2.5 py-2 text-xs font-bold text-stone-900 focus:outline-none">
+                  <option value="dash_sep">दशक्रिया वेगळ्या दिवशी + गंधमुक्ती व उत्तरकार्य एकाच दिवशी</option>
+                  <option value="same_day">तिन्ही विधी एकाच दिवशी</option>
+                  <option value="all_sep">तिन्ही विधी वेगवेगळ्या दिवशी</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div>
+                <label for="condAgeInput" class="mb-1 block text-[11px] font-bold text-stone-800">वय (ऐच्छिक)</label>
+                <input id="condAgeInput" type="text" placeholder="उदा. ७५ वर्षे" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+              <div>
+                <label for="condDeathDateTimeInput" class="mb-1 block text-[11px] font-bold text-stone-800">निधन वार / तारीख / वेळ</label>
+                <input id="condDeathDateTimeInput" type="text" placeholder="उदा. रविवार, २० डिसेंबर २०२६" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+              <div>
+                <label for="condVillageInput" class="mb-1 block text-[11px] font-bold text-stone-800">मु. पो. / गाव / पत्ता</label>
+                <input id="condVillageInput" type="text" placeholder="उदा. मु. पो. सावळदे, ता. शिरपूर" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Antyavidhi-specific fields -->
+            <div id="condAntyaFields" class="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl border border-stone-300 bg-white/90 p-2">
+              <div>
+                <label for="condDepartureInput" class="mb-1 block text-[11px] font-bold text-stone-800">अंत्ययात्रा प्रस्थान वेळ व पत्ता</label>
+                <input id="condDepartureInput" type="text" placeholder="उदा. सायं. ४:०० वा. — राहते घर" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+              <div>
+                <label for="condCremationPlaceInput" class="mb-1 block text-[11px] font-bold text-stone-800">अंत्यविधी ठिकाण / स्मशानभूमी</label>
+                <input id="condCremationPlaceInput" type="text" placeholder="उदा. तापी नदीकाठ स्मशानभूमी, सावळदे" class="w-full rounded-lg border border-stone-300 bg-stone-50 px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Combined ritual fields -->
+            <div id="condCombinedFields" class="hidden space-y-2 rounded-xl border border-stone-300 bg-white/90 p-2">
+              <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-3 border-b border-stone-200 pb-2">
+                <div class="sm:col-span-3 text-[11px] font-extrabold text-amber-900">१) दशक्रिया विधी</div>
+                <input id="condDashDateInput" type="text" placeholder="वार व तारीख (उदा. बुधवार, ३० डिसेंबर)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+                <input id="condDashTimeInput" type="text" placeholder="वेळ (उदा. सकाळी ८:०० वा.)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+                <input id="condDashPlaceInput" type="text" placeholder="ठिकाण (उदा. नदीकाठ / घाट)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-3 border-b border-stone-200 pb-2">
+                <div class="sm:col-span-3 text-[11px] font-extrabold text-amber-900" id="condGandhSectionLabel">२) गंधमुक्ती विधी</div>
+                <input id="condGandhDateInput" type="text" placeholder="वार व तारीख (उदा. शनिवार, २ जानेवारी)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+                <input id="condGandhTimeInput" type="text" placeholder="वेळ (उदा. सकाळी १०:०० वा.)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+                <input id="condGandhPlaceInput" type="text" placeholder="ठिकाण (उदा. निवासस्थान / सभागृह)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+                <div class="sm:col-span-3 text-[11px] font-extrabold text-amber-900" id="condUttarSectionLabel">३) उत्तरकार्य / तेरावा व शोकसभा</div>
+                <input id="condUttarDateInput" type="text" placeholder="वार व तारीख (एकत्र असल्यास वरीलच राहील)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+                <input id="condUttarTimeInput" type="text" placeholder="वेळ (उदा. दुपारी १२:०० वा.)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+                <input id="condUttarPlaceInput" type="text" placeholder="ठिकाण (उदा. निवासस्थान / सभागृह)" class="rounded-lg border border-stone-300 bg-stone-50 px-2 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <label for="condFamilyInput" class="mb-1 block text-[11px] font-bold text-stone-800">शोकाकुल / निवेदक परिवार</label>
+                <input id="condFamilyInput" type="text" placeholder="उदा. समस्त [आडनाव] परिवार व आप्तेष्ट" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900 focus:outline-none" />
+              </div>
+              <div>
+                <label for="condContactInput" class="mb-1 block text-[11px] font-bold text-stone-800">संपर्क मोबाईल नंबर</label>
+                <input id="condContactInput" type="text" placeholder="उदा. ९८XXXXXXXX | ९९XXXXXXXX" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-stone-900 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button id="btnCondShareMsgOnlyWa" type="button" class="rounded-lg bg-stone-800 px-3 py-1.5 text-[11px] font-extrabold text-amber-200 shadow-sm hover:bg-stone-900 active:scale-95 transition">
+                💬 फक्त सूचना मेसेज WhatsApp वर पाठवा
+              </button>
             </div>
           </div>
 
@@ -1541,7 +1646,7 @@
       <div class="flex flex-wrap items-center justify-center gap-3.5 text-xs sm:text-sm">
         <button id="btnFooterAbout" type="button" class="font-extrabold text-amber-800 underline hover:text-amber-950">ℹ️ ॲप व क्रियेटर माहिती</button>
         <button id="btnFooterLicense" type="button" class="font-extrabold text-sky-900 underline hover:text-sky-950">⚖️ लायसन्स व हक्क</button>
-        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.101</span>
+        <span id="appVersionBadge" class="inline-flex items-center rounded-md border border-amber-500/60 bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-950 shadow-sm">V1.102</span>
       </div>
     </div>
   </footer>
@@ -1722,7 +1827,7 @@
           <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <div class="text-xs font-extrabold text-sky-950">🪔 दिनविशेष व शुभेच्छा बॅनर स्टुडिओ</div>
-              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.101</span>
+              <span class="rounded-md bg-sky-900 px-2 py-0.5 text-[10px] font-extrabold text-white">V1.102</span>
             </div>
             <div>
               <div class="text-[11px] font-extrabold text-stone-800">उद्देश:</div>
@@ -2009,7 +2114,7 @@ code or content is strictly prohibited.</pre>
   <div id="toast" class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    const APP_VERSION = 'V1.101';
+    const APP_VERSION = 'V1.102';
     const DAILY_DINVISHESH_FEED_URL = 'https://script.google.com/macros/s/AKfycbwNz2mIdgE65wbHhSpGoR47iaQiMVzwRJnNXAt7zflZ8XKXzhyHuTNhcZAlwnO6Lu1g/exec';
     const DEFAULT_CREATOR_PIN_HASH = '6013b56d3b41d57b6e66a3cf1accbc0b778b201b95c5f7e488a8ff68bc23c991';
     function sha256Hex(ascii) {
@@ -8590,7 +8695,7 @@ code or content is strictly prohibited.</pre>
       recipientPhotoSize: 185,
       occasionDecorSizePct: 100,
       customDecorPhotoData: '',
-      // V1.101: Event / Melava / Felicitation Poster fields
+      // V1.102: Event / Melava / Felicitation Poster fields
       eventTheme: 'auto',
       eventMotto: '।। जय जवान · जय किसान ।।',
       eventMottoManual: false,
@@ -8603,6 +8708,26 @@ code or content is strictly prohibited.</pre>
       eventDateVenue: '',
       eventBgPhotoData: '',
       eventBgOverlayPct: 55,
+      eventMsgStyle: 'detailed',
+      // V1.102: Creator-Only Condolence / Combined Rituals fields
+      condType: 'antyavidhi',
+      condScheduleMode: 'dash_sep',
+      condAge: '',
+      condDeathDateTime: '',
+      condVillage: '',
+      condDeparture: '',
+      condCremationPlace: '',
+      condDashDate: '',
+      condDashTime: '',
+      condDashPlace: '',
+      condGandhDate: '',
+      condGandhTime: '',
+      condGandhPlace: '',
+      condUttarDate: '',
+      condUttarTime: '',
+      condUttarPlace: '',
+      condFamily: '',
+      condContact: '',
       selectedDecorStickerId: 'auto',
       selectedBottomDecorStickerId: 'auto',
       decorPositionsSwapped: false,
@@ -8650,7 +8775,7 @@ code or content is strictly prohibited.</pre>
           state.creatorDeviceAuthorized = true;
         }
       } catch (e) {}
-      // V1.101: Always start fresh on app reopen — never show previous person's name or photo!
+      // V1.102: Always start fresh on app reopen — never show previous person's name or photo!
       state.bdayName = '';
       state.lastPersonBdayName = '';
       state.bdayRole = '';
@@ -9313,7 +9438,7 @@ code or content is strictly prohibited.</pre>
       });
     }
 
-    // V1.101: Smart Theme Detection & Auto-Motto Bank for Event / Melava / Felicitation Posters
+    // V1.102: Smart Theme Detection & Auto-Motto Bank for Event / Melava / Felicitation Posters
     const EVENT_THEMES_DB = {
       agriculture: {
         label: '🌾 कृषी / शेतकरी',
@@ -9394,6 +9519,39 @@ code or content is strictly prohibited.</pre>
       }
     };
 
+    const EVENT_WA_DETAILS = {
+      agriculture: {
+        core: 'काळ्या आईची अखंड सेवा करणाऱ्या आपल्या बळीराजाला आधुनिक शेती, बदलत्या हवामानाचा अचूक अंदाज आणि पीक व्यवस्थापनाची नवी दिशा मिळावी, या उदात्त हेतूने हा विशेष कार्यक्रम आयोजित करण्यात आला आहे.',
+        guestPraise: 'त्यांचे प्रत्यक्ष अनुभवाधारित व वैज्ञानिक मार्गदर्शन उपस्थित सर्व शेतकरी बांधवांसाठी अत्यंत मोलाचे ठरणार आहे.',
+        organizerPraise: 'शेतकऱ्यांच्या प्रगतीसाठी व समाजाच्या एकजुटीसाठी झटणाऱ्या सर्व आयोजक व प्रायोजकांचे मनापासून कौतुक! अशा उपक्रमांमुळेच ग्रामीण अर्थव्यवस्थेला व आपल्या समाजाला नवी ऊर्जा मिळते.'
+      },
+      religious: {
+        core: 'आपली प्राचीन संस्कृती, भक्तीपरंपरा आणि नैतिक मूल्यांचे जतन व संवर्धन व्हावे, तसेच सर्वांच्या आयुष्यात सुख, शांती व सद्भावना नांदावी, या पवित्र उद्देशाने या अध्यात्मिक कार्यक्रमाचे आयोजन करण्यात आले आहे.',
+        guestPraise: 'त्यांच्या अमृतवाणीतून व मार्गदर्शनातून सर्वांना अध्यात्मिक शांतता आणि जीवनमूल्यांची प्रेरणा मिळेल.',
+        organizerPraise: 'समाजाला एका भक्तीच्या धाग्यात गुंफणाऱ्या सर्व आयोजक, देणगीदार व स्वयंसेवकांचे मनःपूर्वक आभार आणि पुढील धार्मिक-सामाजिक कार्यासाठी हार्दिक शुभेच्छा!'
+      },
+      education: {
+        core: 'विद्यार्थ्यांच्या सुप्त गुणांना वाव मिळावा, त्यांच्यातील आत्मविश्वास व ज्ञानवृद्धी व्हावी आणि उज्ज्वल भविष्याची भक्कम पायाभरणी व्हावी, या उद्देशाने या गौरव सोहळ्याचे आयोजन करण्यात आले आहे.',
+        guestPraise: 'त्यांचे अभ्यासू व प्रेरणादायी विचार विद्यार्थी आणि पालकांना यशाच्या शिखरावर जाण्यासाठी नवी दिशा देतील.',
+        organizerPraise: 'शिक्षणाची ज्योत अखंड तेवत ठेवणाऱ्या व होतकरू विद्यार्थ्यांचा सन्मान करणाऱ्या सर्व आयोजक व प्रायोजकांचे मनापासून अभिनंदन!'
+      },
+      health: {
+        core: '‘निरोगी समाज, समृद्ध समाज’ या भावनेतून सर्वसामान्य नागरिकांना वेळेवर आरोग्य तपासणी, मार्गदर्शन व जनजागृती उपलब्ध करून देणे, हा या उपक्रमाचा मुख्य उद्देश आहे.',
+        guestPraise: 'त्यांचे आरोग्यविषयक सखोल मार्गदर्शन व सेवाभाव सर्वांसाठी अत्यंत उपयुक्त ठरेल.',
+        organizerPraise: 'मानवसेवा हीच खरी ईश्वरसेवा मानून हे शिबिर घडवून आणणाऱ्या सर्व आयोजक, डॉक्टर व प्रायोजकांचे मनापासून कौतुक व आभार!'
+      },
+      sports: {
+        core: 'युवकांमध्ये खेळभावना, शिस्त, संघटनकौशल्य आणि शारीरिक तंदुरुस्ती वाढावी, तसेच स्थानिक क्रीडागुणांना मोठे व्यासपीठ मिळावे, या उद्देशाने या स्पर्धेचे आयोजन करण्यात आले आहे.',
+        guestPraise: 'त्यांची उपस्थिती व प्रोत्साहन सर्व खेळाडूंसाठी नवा उत्साह व विजयी ऊर्जा घेऊन येईल.',
+        organizerPraise: 'युवकांना सकारात्मक दिशा देणाऱ्या व भव्य स्पर्धा यशस्वीपणे पार पाडणाऱ्या सर्व आयोजक व प्रायोजकांचे हार्दिक अभिनंदन!'
+      },
+      social: {
+        core: 'समाजातील उल्लेखनीय कार्य करणाऱ्या व्यक्तींचा योग्य सन्मान व्हावा, समाजात एकता व बंधुभाव अधिक दृढ व्हावा आणि सर्वांना समाजहिताच्या कार्यासाठी नवी प्रेरणा मिळावी, या उद्देशाने हा कार्यक्रम आयोजित केला आहे.',
+        guestPraise: 'त्यांचे समाजहितैषी विचार व अनुभव उपस्थित सर्वांसाठी निश्चितच मार्गदर्शक ठरतील.',
+        organizerPraise: 'असे विधायक व प्रेरणादायी उपक्रम सातत्याने राबवणाऱ्या सर्व आयोजक व प्रायोजकांचे मनःपूर्वक कौतुक व अभिनंदन! आपल्या कार्याला अशीच ऊर्जा मिळत राहो.'
+      }
+    };
+
     function detectEventTheme(titleText) {
       const t = (String(titleText || '') + ' ' + String(state.eventSubtitle || '')).toLowerCase();
       if (!t.trim()) return 'agriculture';
@@ -9427,9 +9585,53 @@ code or content is strictly prohibited.</pre>
       }
     }
 
+    function syncCondolenceInputsFromState() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el && el.value !== (v || '')) el.value = v || ''; };
+      const cType = state.condType || 'antyavidhi';
+      const cMode = state.condScheduleMode || 'dash_sep';
+      setVal('condTypeSelect', cType);
+      setVal('condScheduleModeSelect', cMode);
+      setVal('condAgeInput', state.condAge);
+      setVal('condDeathDateTimeInput', state.condDeathDateTime);
+      setVal('condVillageInput', state.condVillage);
+      setVal('condDepartureInput', state.condDeparture);
+      setVal('condCremationPlaceInput', state.condCremationPlace);
+      setVal('condDashDateInput', state.condDashDate);
+      setVal('condDashTimeInput', state.condDashTime);
+      setVal('condDashPlaceInput', state.condDashPlace);
+      setVal('condGandhDateInput', state.condGandhDate);
+      setVal('condGandhTimeInput', state.condGandhTime);
+      setVal('condGandhPlaceInput', state.condGandhPlace);
+      setVal('condUttarDateInput', state.condUttarDate);
+      setVal('condUttarTimeInput', state.condUttarTime);
+      setVal('condUttarPlaceInput', state.condUttarPlace);
+      setVal('condFamilyInput', state.condFamily);
+      setVal('condContactInput', state.condContact);
+      const isComb = cType === 'combined';
+      const antyaEl = document.getElementById('condAntyaFields');
+      const combEl = document.getElementById('condCombinedFields');
+      const modeWrap = document.getElementById('condScheduleModeWrap');
+      if (antyaEl) antyaEl.classList.toggle('hidden', isComb);
+      if (combEl) combEl.classList.toggle('hidden', !isComb);
+      if (modeWrap) modeWrap.classList.toggle('hidden', !isComb);
+      const gandhDateInp = document.getElementById('condGandhDateInput');
+      const gandhPlaceInp = document.getElementById('condGandhPlaceInput');
+      const uttarDateInp = document.getElementById('condUttarDateInput');
+      const uttarPlaceInp = document.getElementById('condUttarPlaceInput');
+      if (gandhDateInp) gandhDateInp.classList.toggle('hidden', cMode === 'same_day');
+      if (gandhPlaceInp) gandhPlaceInp.classList.toggle('hidden', cMode === 'same_day');
+      if (uttarDateInp) uttarDateInp.classList.toggle('hidden', cMode === 'same_day' || cMode === 'dash_sep');
+      if (uttarPlaceInp) uttarPlaceInp.classList.toggle('hidden', cMode === 'same_day' || cMode === 'dash_sep');
+      const gLbl = document.getElementById('condGandhSectionLabel');
+      const uLbl = document.getElementById('condUttarSectionLabel');
+      if (gLbl) gLbl.textContent = cMode === 'dash_sep' ? '२) गंधमुक्ती व उत्तरकार्य (एकाच दिवशी) — गंधमुक्ती' : '२) गंधमुक्ती विधी';
+      if (uLbl) uLbl.textContent = cMode === 'dash_sep' ? '२ब) उत्तरकार्य / तेरावा वेळ (वरीलच तारीख व ठिकाण)' : '३) उत्तरकार्य / तेरावा व शोकसभा';
+    }
+
     function syncEventInputsFromState() {
       const setVal = (id, v) => { const el = document.getElementById(id); if (el && el.value !== (v || '')) el.value = v || ''; };
       setVal('eventThemeSelect', state.eventTheme || 'auto');
+      setVal('eventMsgStyleSelect', state.eventMsgStyle || 'detailed');
       setVal('eventMottoInput', state.eventMotto || '');
       setVal('eventSubtitleInput', state.eventSubtitle || '');
       setVal('eventHighlightInput', state.eventHighlight || '');
@@ -9474,9 +9676,36 @@ code or content is strictly prohibited.</pre>
       } else if (photoDesc && isEvent) {
         photoDesc.textContent = 'उजव्या बाजूच्या सोनेरी गोलाकार फ्रेममध्ये दिसणारा तुमचा किंवा शुभेच्छुकांचा फोटो निवडा.';
       }
+      // V1.102: Strict Creator Mode Guard for Condolence / Combined Rituals
+      const condOpt = document.getElementById('optCondolenceCreatorOnly');
+      if (condOpt) {
+        const allowCond = Boolean(state.creatorModeUnlocked);
+        condOpt.hidden = !allowCond;
+        condOpt.disabled = !allowCond;
+        condOpt.classList.toggle('hidden', !allowCond);
+      }
+      if (state.bdayOccasion === 'condolence' && !state.creatorModeUnlocked) {
+        state.bdayOccasion = 'birthday';
+        const occSel = document.getElementById('bdayOccasion');
+        if (occSel) occSel.value = 'birthday';
+      }
+      const isCond = state.creatorModeUnlocked && state.bdayOccasion === 'condolence';
+      const condBox = document.getElementById('condolencePosterBox');
+      if (condBox) condBox.classList.toggle('hidden', !isCond);
+      if (isCond) {
+        if (roleWrap) roleWrap.classList.add('hidden');
+        if (traitsCard) traitsCard.classList.add('hidden');
+        if (eventBox) eventBox.classList.add('hidden');
+        if (advAcc) advAcc.classList.add('hidden');
+        if (nameLbl) nameLbl.textContent = 'दिवंगत व्यक्तीचे पूर्ण नाव';
+        if (nameInp) nameInp.placeholder = 'उदा. कै. श्री. [पूर्ण नाव]';
+        if (photoUpLbl) photoUpLbl.textContent = 'दिवंगत व्यक्तीचा फोटो निवडा (ऐच्छिक)';
+        if (photoDesc) photoDesc.textContent = 'गोलाकार फ्रेम व फुलांच्या हारात दिवंगत व्यक्तीचा फोटो दिसेल (फोटो नसेल तरी स्वच्छ बॅनर बनेल).';
+        syncCondolenceInputsFromState();
+      }
       if (isEvent) syncEventInputsFromState();
       const calWrap = document.getElementById('bdayCalendarReminderWrap');
-      if (calWrap) calWrap.classList.toggle('hidden', isFest || isEvent || state.bdayOccasion === 'congrats');
+      if (calWrap) calWrap.classList.toggle('hidden', isFest || isEvent || isCond || state.bdayOccasion === 'congrats');
       const badge = document.getElementById('festivalCountBadge');
       if (badge) badge.textContent = `${toMarathiDigits(MAHARASHTRA_FESTIVALS_DB.length)} सण उपलब्ध`;
     }
@@ -11705,7 +11934,7 @@ code or content is strictly prohibited.</pre>
         { id: 'cn_star', cat: 'congrats', main: '🌟', side: '🏆', accent: '🎊', name: 'तेजस्वी यश', label: 'शुभेच्छा', bg: 'rgba(239,246,255,0.92)', border: '#2563eb' }
       ];
 
-    // V1.101: Vector Canvas Theme Decorations & Full-Bleed Event Poster Renderer
+    // V1.102: Vector Canvas Theme Decorations & Full-Bleed Event Poster Renderer
     function drawEventThemeBackdrop(ctx, W, H, u, themeKey, db) {
       // Base multi-stop theme gradient
       const bg = ctx.createLinearGradient(0, 0, W * 0.4, H);
@@ -12037,13 +12266,17 @@ code or content is strictly prohibited.</pre>
         ctx.restore();
       }
 
-      // 6. Lower Split Section: Left (Guest + Date/Venue + Sender) | Right (Large Circular Golden Portrait)
-      const bottomLimitY = H - pad - Math.round(52 * u);
-      const portraitR = Math.round(205 * u);
-      const portraitCx = W - pad - portraitR - Math.round(28 * u);
-      const portraitCy = bottomLimitY - portraitR - Math.round(8 * u);
-      const leftX = pad + Math.round(36 * u);
-      const leftMaxW = portraitCx - portraitR - leftX - Math.round(24 * u);
+      // 6. Lower Split Section: ZERO-OVERLAP Dynamic Sizing (Left: Guest + Date/Venue + Sender | Right: Golden Portrait)
+      const bottomLimitY = H - pad - Math.round(48 * u);
+      const topSafeY = curY + Math.round(22 * u);
+      const availBottomH = Math.max(Math.round(220 * u), bottomLimitY - topSafeY);
+      const maxRByHeight = Math.floor((availBottomH - Math.round(26 * u)) / 2);
+      const maxRByWidth = Math.floor(W * 0.215);
+      const portraitR = Math.max(Math.round(105 * u), Math.min(Math.round(200 * u), maxRByHeight, maxRByWidth));
+      const portraitCx = W - pad - portraitR - Math.round(32 * u);
+      const portraitCy = topSafeY + Math.floor(availBottomH / 2);
+      const leftX = pad + Math.round(34 * u);
+      const leftMaxW = Math.max(Math.round(260 * u), portraitCx - portraitR - leftX - Math.round(32 * u));
 
       // Draw right circular portrait (uses recipient photo if uploaded, else sender photo)
       const senderInfo = getFormattedSenderInfo();
@@ -12101,7 +12334,7 @@ code or content is strictly prohibited.</pre>
       ctx.restore();
 
       // Left column text stack
-      let lY = Math.max(curY + Math.round(14 * u), portraitCy - portraitR - Math.round(40 * u));
+      let lY = Math.max(topSafeY + Math.round(18 * u), portraitCy - portraitR + Math.round(10 * u));
       ctx.save();
       ctx.textAlign = 'center';
       const lCenterX = leftX + leftMaxW / 2;
@@ -12144,7 +12377,7 @@ code or content is strictly prohibited.</pre>
       }
 
       // Sender Details (bottom-left)
-      const sStartY = Math.max(lY, bottomLimitY - Math.round(140 * u));
+      const sStartY = Math.min(bottomLimitY - Math.round(92 * u), Math.max(lY, bottomLimitY - Math.round(135 * u)));
       ctx.fillStyle = '#fde68a';
       ctx.font = `700 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
       ctx.fillText(`${senderInfo.prefix || 'शुभेच्छुक'} :`, lCenterX, sStartY, leftMaxW);
@@ -12180,6 +12413,340 @@ code or content is strictly prohibited.</pre>
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(copyLine, W / 2, H - Math.round(22 * u), W - Math.round(60 * u));
+      ctx.restore();
+    }
+
+    // V1.102: Creator-Mode-ONLY Dignified Condolence & Combined Rituals Canvas Renderer
+    function drawCondolencePosterBanner(ctx, W, H, u) {
+      const cType = state.condType || 'antyavidhi';
+      const cMode = state.condScheduleMode || 'dash_sep';
+      const isComb = cType === 'combined';
+
+      // Calm solemn gradient backdrop
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      if (isComb) {
+        bg.addColorStop(0, '#261816');
+        bg.addColorStop(0.55, '#1c1917');
+        bg.addColorStop(1, '#141720');
+      } else {
+        bg.addColorStop(0, '#18181b');
+        bg.addColorStop(1, '#0f172a');
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const gold = '#e5b869';
+      const goldSoft = '#fef08a';
+      const white = '#fffbeb';
+      const muted = '#e2e8f0';
+      const pad = Math.round(30 * u);
+
+      // Double rounded border
+      ctx.save();
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = Math.round(4 * u);
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, Math.round(32 * u));
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(229, 184, 105, 0.42)';
+      ctx.lineWidth = Math.round(2 * u);
+      ctx.beginPath();
+      ctx.roundRect(pad + 12 * u, pad + 12 * u, W - (pad + 12 * u) * 2, H - (pad + 12 * u) * 2, Math.round(24 * u));
+      ctx.stroke();
+      ctx.restore();
+
+      // Subtle glowing diya helper
+      const drawDiyaAt = (cx, cy, sc) => {
+        ctx.save();
+        const gl = ctx.createRadialGradient(cx, cy - 22 * u * sc, 4 * u, cx, cy - 22 * u * sc, 46 * u * sc);
+        gl.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
+        gl.addColorStop(1, 'rgba(217, 119, 6, 0)');
+        ctx.fillStyle = gl;
+        ctx.beginPath(); ctx.arc(cx, cy - 22 * u * sc, 46 * u * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath(); ctx.ellipse(cx, cy, 34 * u * sc, 13 * u * sc, 0, 0, Math.PI); ctx.fill();
+        ctx.strokeStyle = goldSoft; ctx.lineWidth = 2 * u; ctx.stroke();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.moveTo(cx, cy - 42 * u * sc); ctx.quadraticCurveTo(cx + 12 * u * sc, cy - 16 * u * sc, cx, cy - 4 * u * sc); ctx.quadraticCurveTo(cx - 12 * u * sc, cy - 16 * u * sc, cx, cy - 42 * u * sc); ctx.fill();
+        ctx.restore();
+      };
+
+      // Photo circle + bottom white flower garland helper
+      const drawPortrait = (cx, cy, r) => {
+        const pSrc = state.recipientPhotoData || '';
+        const pImg = pSrc ? getLoadedImage(pSrc, drawBanner) : null;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = '#38302e';
+        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        if (pImg) {
+          const iw = pImg.naturalWidth || pImg.width || 1;
+          const ih = pImg.naturalHeight || pImg.height || 1;
+          const sc = Math.max((r * 2) / iw, (r * 2) / ih);
+          const dw = iw * sc, dh = ih * sc;
+          ctx.drawImage(pImg, cx - dw / 2, cy - dh / 2, dw, dh);
+        } else {
+          ctx.fillStyle = 'rgba(254, 240, 138, 0.75)';
+          ctx.font = `700 ${Math.round(62 * u)}px "Noto Color Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('🕊️', cx, cy);
+        }
+        ctx.restore();
+
+        // Double golden ring
+        ctx.save();
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = Math.round(6 * u);
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = Math.round(2 * u);
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.6)';
+        ctx.beginPath(); ctx.arc(cx, cy, r + Math.round(8 * u), 0, Math.PI * 2); ctx.stroke();
+        // Bottom white floral garland dots
+        for (let i = 0; i < 11; i++) {
+          const ang = (32 + i * 11.6) * Math.PI / 180;
+          const gx = cx + Math.cos(ang) * (r + Math.round(12 * u));
+          const gy = cy + Math.sin(ang) * (r + Math.round(12 * u));
+          ctx.fillStyle = '#f5f5f4';
+          ctx.beginPath(); ctx.arc(gx, gy, Math.round(9 * u), 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(gx, gy, Math.round(3 * u), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      const personName = (state.bdayName || 'कै. श्री. [पूर्ण नाव]').trim();
+      const ageTxt = (state.condAge || '').trim();
+      const deathTxt = (state.condDeathDateTime || '').trim();
+      const villTxt = (state.condVillage || '').trim();
+      const famTxt = (state.condFamily || '[परिवारातील प्रमुख नावे / आडनाव परिवार]').trim();
+      const cntTxt = (state.condContact || '').trim();
+
+      let curY = pad + Math.round(48 * u);
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = goldSoft;
+      ctx.font = `800 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
+      ctx.fillText(isComb ? '।। ॐ सद्गती प्राप्तोस्तु  |  भावपूर्ण श्रद्धांजली ।।' : '।। ॐ शांती ।।', W / 2, curY, W - 120 * u);
+      curY += Math.round(58 * u);
+      drawDiyaAt(W / 2, curY, 0.85);
+      curY += Math.round(62 * u);
+
+      if (!isComb) {
+        // ===== LAYOUT A: अंत्यविधी सूचना =====
+        ctx.fillStyle = white;
+        ctx.font = `900 ${Math.round(54 * u)}px "Noto Serif Devanagari", "Noto Sans Devanagari", serif`;
+        ctx.fillText('दुःखद निधन व अंत्यविधी सूचना', W / 2, curY, W - 120 * u);
+        curY += Math.round(44 * u);
+        ctx.fillStyle = goldSoft;
+        ctx.font = `700 ${Math.round(26 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillText('अत्यंत जड अंतःकरणाने कळविण्यात येते की...', W / 2, curY, W - 140 * u);
+        curY += Math.round(42 * u);
+
+        const pR = Math.round(108 * u);
+        drawPortrait(W / 2, curY + pR, pR);
+        curY += pR * 2 + Math.round(56 * u);
+
+        ctx.fillStyle = white;
+        ctx.font = `900 ${Math.round(46 * u)}px "Noto Serif Devanagari", "Noto Sans Devanagari", serif`;
+        ctx.fillText(personName, W / 2, curY, W - 120 * u);
+        curY += Math.round(42 * u);
+
+        const metaParts = [ageTxt ? `वय: ${ageTxt}` : '', villTxt].filter(Boolean).join('  |  ');
+        if (metaParts) {
+          ctx.fillStyle = muted;
+          ctx.font = `700 ${Math.round(24 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(metaParts, W / 2, curY, W - 120 * u);
+          curY += Math.round(40 * u);
+        }
+
+        // Message box
+        const boxX = pad + Math.round(46 * u);
+        const boxW = W - boxX * 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.beginPath(); ctx.roundRect(boxX, curY, boxW, Math.round(126 * u), Math.round(20 * u)); ctx.fill();
+        ctx.strokeStyle = 'rgba(229, 184, 105, 0.45)'; ctx.lineWidth = 2 * u; ctx.stroke();
+        ctx.fillStyle = white;
+        ctx.font = `600 ${Math.round(24 * u)}px "Noto Sans Devanagari", sans-serif`;
+        const msgLines = wrapCanvasLines(ctx, 'त्यांचे दुःखद निधन झाले असून त्यांच्या पवित्र आत्म्यास चिरशांती लाभो हीच ईश्वरचरणी प्रार्थना. अंत्ययात्रेत सहभागी होऊन त्यांना अखेरचा निरोप देण्याचे नम्र आवाहन.', boxW - 56 * u, 3);
+        let my = curY + Math.round(38 * u);
+        msgLines.forEach(ln => { ctx.fillText(ln, W / 2, my, boxW - 44 * u); my += Math.round(34 * u); });
+        curY += Math.round(150 * u);
+
+        // Details box
+        ctx.fillStyle = 'rgba(0,0,0,0.34)';
+        ctx.beginPath(); ctx.roundRect(boxX, curY, boxW, Math.round(176 * u), Math.round(22 * u)); ctx.fill();
+        ctx.strokeStyle = gold; ctx.lineWidth = Math.round(3 * u); ctx.stroke();
+        ctx.textAlign = 'left';
+        const rows = [
+          ['निधनाची वेळ:', deathTxt || '—'],
+          ['अंत्ययात्रा प्रस्थान:', (state.condDeparture || '—').trim()],
+          ['अंत्यविधी ठिकाण:', (state.condCremationPlace || '—').trim()]
+        ];
+        let ry = curY + Math.round(48 * u);
+        rows.forEach(([k, v]) => {
+          ctx.fillStyle = goldSoft;
+          ctx.font = `800 ${Math.round(24 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(k, boxX + Math.round(30 * u), ry, Math.round(230 * u));
+          ctx.fillStyle = white;
+          ctx.font = `700 ${Math.round(24 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(v, boxX + Math.round(265 * u), ry, boxW - Math.round(295 * u));
+          ry += Math.round(52 * u);
+        });
+        ctx.textAlign = 'center';
+      } else {
+        // ===== LAYOUT B: एकत्रित दशक्रिया, गंधमुक्ती व उत्तरकार्य =====
+        ctx.fillStyle = white;
+        ctx.font = `900 ${Math.round(48 * u)}px "Noto Serif Devanagari", "Noto Sans Devanagari", serif`;
+        ctx.fillText('दशक्रिया विधी, गंधमुक्ती', W / 2, curY, W - 120 * u);
+        curY += Math.round(56 * u);
+        ctx.fillStyle = goldSoft;
+        ctx.font = `900 ${Math.round(46 * u)}px "Noto Serif Devanagari", "Noto Sans Devanagari", serif`;
+        ctx.fillText('व उत्तरकार्य निमंत्रण', W / 2, curY, W - 120 * u);
+        curY += Math.round(34 * u);
+
+        // Side-by-side Portrait + Person Card (ZERO overlap)
+        const boxX = pad + Math.round(42 * u);
+        const boxW = W - boxX * 2;
+        const pCardH = Math.round(242 * u);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.beginPath(); ctx.roundRect(boxX, curY, boxW, pCardH, Math.round(24 * u)); ctx.fill();
+        ctx.strokeStyle = 'rgba(229, 184, 105, 0.5)'; ctx.lineWidth = 2 * u; ctx.stroke();
+
+        const pR = Math.round(92 * u);
+        drawPortrait(boxX + Math.round(138 * u), curY + Math.round(pCardH / 2), pR);
+
+        const tx = boxX + Math.round(268 * u);
+        const tMaxW = boxW - Math.round(296 * u);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = white;
+        ctx.font = `900 ${Math.round(40 * u)}px "Noto Serif Devanagari", "Noto Sans Devanagari", serif`;
+        ctx.fillText(personName, tx, curY + Math.round(62 * u), tMaxW);
+
+        ctx.fillStyle = goldSoft;
+        ctx.font = `700 ${Math.round(23 * u)}px "Noto Sans Devanagari", sans-serif`;
+        const meta1 = [deathTxt ? `निधन: ${deathTxt}` : '', ageTxt ? `वय: ${ageTxt}` : ''].filter(Boolean).join('  |  ');
+        if (meta1) ctx.fillText(meta1, tx, curY + Math.round(108 * u), tMaxW);
+
+        if (villTxt) {
+          ctx.fillStyle = muted;
+          ctx.font = `600 ${Math.round(22 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(villTxt, tx, curY + Math.round(144 * u), tMaxW);
+        }
+
+        ctx.fillStyle = white;
+        ctx.font = `600 ${Math.round(21 * u)}px "Noto Sans Devanagari", sans-serif`;
+        const intro = wrapCanvasLines(ctx, 'दिवंगत आत्म्यास चिरशांती लाभावी यासाठी खालील विधींचे आयोजन करण्यात आले आहे.', tMaxW, 2);
+        let iy = curY + Math.round(182 * u);
+        intro.forEach(ln => { ctx.fillText(ln, tx, iy, tMaxW); iy += Math.round(29 * u); });
+        curY += pCardH + Math.round(28 * u);
+
+        // Schedule Cards according to cMode
+        const drawCard = (y, h, bgCol, title, line1, line2, line3) => {
+          ctx.save();
+          ctx.fillStyle = bgCol;
+          ctx.beginPath(); ctx.roundRect(boxX, y, boxW, h, Math.round(20 * u)); ctx.fill();
+          ctx.strokeStyle = gold; ctx.lineWidth = Math.round(2.5 * u); ctx.stroke();
+          ctx.fillStyle = gold;
+          ctx.beginPath(); ctx.roundRect(boxX, y, Math.round(14 * u), h, Math.round(6 * u)); ctx.fill();
+          ctx.textAlign = 'left';
+          ctx.fillStyle = goldSoft;
+          ctx.font = `800 ${Math.round(28 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(title, boxX + Math.round(36 * u), y + Math.round(42 * u), boxW - Math.round(60 * u));
+          ctx.fillStyle = white;
+          ctx.font = `700 ${Math.round(24 * u)}px "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(line1, boxX + Math.round(36 * u), y + Math.round(86 * u), boxW - Math.round(60 * u));
+          if (line2) {
+            ctx.fillStyle = line3 ? white : muted;
+            ctx.font = `${line3 ? '700' : '600'} ${Math.round(23 * u)}px "Noto Sans Devanagari", sans-serif`;
+            ctx.fillText(line2, boxX + Math.round(36 * u), y + Math.round(126 * u), boxW - Math.round(60 * u));
+          }
+          if (line3) {
+            ctx.fillStyle = muted;
+            ctx.font = `600 ${Math.round(23 * u)}px "Noto Sans Devanagari", sans-serif`;
+            ctx.fillText(line3, boxX + Math.round(36 * u), y + Math.round(166 * u), boxW - Math.round(60 * u));
+          }
+          ctx.restore();
+        };
+
+        const dD = (state.condDashDate || '[वार, दिनांक]').trim();
+        const dT = (state.condDashTime || 'सकाळी [वेळ] वा.').trim();
+        const dP = (state.condDashPlace || '[नदीकाठ / घाट / ठिकाण]').trim();
+        const gD = (state.condGandhDate || '[वार, दिनांक]').trim();
+        const gT = (state.condGandhTime || 'सकाळी [वेळ] वा.').trim();
+        const gP = (state.condGandhPlace || '[निवासस्थान / सभागृह]').trim();
+        const uD = (state.condUttarDate || '[वार, दिनांक]').trim();
+        const uT = (state.condUttarTime || 'दुपारी [वेळ] वा.').trim();
+        const uP = (state.condUttarPlace || '[निवासस्थान / सभागृह]').trim();
+
+        if (cMode === 'same_day') {
+          drawCard(curY, Math.round(340 * u), 'rgba(46, 36, 30, 0.92)',
+            'दशक्रिया विधी, गंधमुक्ती व उत्तरकार्य (एकाच दिवशी)',
+            `वार व तारीख: ${dD}   |   ठिकाण: ${dP}`,
+            `१) दशक्रिया: ${dT}   |   २) गंधमुक्ती: ${gT}`,
+            `३) उत्तरकार्य / तेरावा व शोकसभा: ${uT}`
+          );
+          curY += Math.round(368 * u);
+        } else if (cMode === 'dash_sep') {
+          drawCard(curY, Math.round(164 * u), 'rgba(46, 36, 30, 0.92)',
+            'विभाग १  |  दशक्रिया विधी',
+            `वार व तारीख: ${dD}   |   वेळ: ${dT}`,
+            `ठिकाण: ${dP}`, ''
+          );
+          curY += Math.round(188 * u);
+          drawCard(curY, Math.round(202 * u), 'rgba(48, 28, 38, 0.92)',
+            'विभाग २  |  गंधमुक्ती व उत्तरकार्य (एकाच दिवशी)',
+            `वार व तारीख: ${gD}`,
+            `गंधमुक्ती: ${gT}   |   उत्तरकार्य: ${uT}`,
+            `ठिकाण: ${gP}`
+          );
+          curY += Math.round(226 * u);
+        } else {
+          drawCard(curY, Math.round(136 * u), 'rgba(46, 36, 30, 0.92)',
+            '१) दशक्रिया विधी',
+            `वार व तारीख: ${dD}   |   वेळ: ${dT}`,
+            `ठिकाण: ${dP}`, ''
+          );
+          curY += Math.round(154 * u);
+          drawCard(curY, Math.round(136 * u), 'rgba(38, 42, 48, 0.92)',
+            '२) गंधमुक्ती विधी',
+            `वार व तारीख: ${gD}   |   वेळ: ${gT}`,
+            `ठिकाण: ${gP}`, ''
+          );
+          curY += Math.round(154 * u);
+          drawCard(curY, Math.round(136 * u), 'rgba(54, 28, 34, 0.92)',
+            '३) उत्तरकार्य / तेरावा व शोकसभा',
+            `वार व तारीख: ${uD}   |   वेळ: ${uT}`,
+            `ठिकाण: ${uP}`, ''
+          );
+          curY += Math.round(154 * u);
+        }
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = goldSoft;
+        ctx.font = `700 ${Math.round(22 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillText('तरी सर्व आप्तेष्ट, नातेवाईक व समाजबंधूंनी उपस्थित राहून दिवंगतास श्रद्धांजली अर्पण करावी.', W / 2, Math.min(H - pad - 165 * u, curY + 14 * u), boxW);
+      }
+
+      // Bottom Family Footer
+      const fY = H - pad - Math.round(126 * u);
+      ctx.strokeStyle = 'rgba(229, 184, 105, 0.45)';
+      ctx.lineWidth = 2 * u;
+      ctx.beginPath(); ctx.moveTo(pad + 60 * u, fY - 18 * u); ctx.lineTo(W - pad - 60 * u, fY - 18 * u); ctx.stroke();
+
+      ctx.fillStyle = goldSoft;
+      ctx.font = `700 ${Math.round(23 * u)}px "Noto Sans Devanagari", sans-serif`;
+      ctx.fillText(isComb ? 'शोकाकुल व निवेदक परिवार' : 'शोकाकुल परिवार', W / 2, fY + 12 * u, W - 120 * u);
+      ctx.fillStyle = white;
+      ctx.font = `800 ${Math.round(27 * u)}px "Noto Sans Devanagari", sans-serif`;
+      ctx.fillText(famTxt, W / 2, fY + 50 * u, W - 120 * u);
+      if (cntTxt) {
+        ctx.fillStyle = muted;
+        ctx.font = `600 ${Math.round(22 * u)}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillText(`संपर्क: ${cntTxt}`, W / 2, fY + 86 * u, W - 120 * u);
+      }
       ctx.restore();
     }
 
@@ -12345,9 +12912,14 @@ code or content is strictly prohibited.</pre>
       ctx.clearRect(0, 0, W, H);
       u = isAutoSize ? (W / 1080) : (Math.min(W, H) / 1080);
 
-      // V1.101: Dedicated Full-Bleed Event / Melava / Felicitation Poster Renderer
+      // V1.102: Dedicated Full-Bleed Event / Melava / Felicitation Poster Renderer
       if (state.mode === 'birthday' && state.bdayOccasion === 'event') {
         drawEventPosterBanner(ctx, W, H, u);
+        return;
+      }
+      // V1.102: Creator-Mode-ONLY Condolence / Combined Rituals Poster Renderer
+      if (state.mode === 'birthday' && state.creatorModeUnlocked && state.bdayOccasion === 'condolence') {
+        drawCondolencePosterBanner(ctx, W, H, u);
         return;
       }
 
@@ -13214,7 +13786,7 @@ code or content is strictly prohibited.</pre>
               : Math.min(maxCenterW, Math.max(pSize, Math.round(130 * u)), Math.round(bodyAvailH * 0.68));
 
             if (useTopShowcase) {
-              // V1.101: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
+              // V1.102: Full-width TOP Landscape showcase frame! Portrait/Square photo stays crisp & centered with symmetrical occasion wings (NO blur!).
               window._pendingPoemSidePhoto = null;
               const padX = Math.round(28 * u);
               const boxX = innerX + padX;
@@ -13605,7 +14177,7 @@ code or content is strictly prohibited.</pre>
       }
       ctx.restore();
 
-      // V1.101: Slim copyright strip centered BELOW sender footer box
+      // V1.102: Slim copyright strip centered BELOW sender footer box
       const copyPhone = ((state.creatorFooterPhone || '').trim());
       const copyLine = copyPhone
         ? `© श्री. रमेश दत्तात्रय पाटील  •  📞 ${copyPhone}`
@@ -13757,18 +14329,93 @@ code or content is strictly prohibited.</pre>
         };
         const em = occBadges[state.bdayOccasion] || '✨';
         if (state.bdayOccasion === 'event') {
+          const themeKey = getResolvedEventTheme();
+          const detail = EVENT_WA_DETAILS[themeKey] || EVENT_WA_DETAILS.social;
+          const isDetailed = (state.eventMsgStyle || 'detailed') !== 'short';
           if ((state.eventMotto || '').trim()) lines.push(`*${state.eventMotto.trim()}*`);
           lines.push(`${em} *${(state.bdayName || 'कार्यक्रम / मेळावा').trim()}* ${em}`);
-          if ((state.eventSubtitle || '').trim()) lines.push(state.eventSubtitle.trim());
-          if ((state.eventHighlight || '').trim()) lines.push(`
-✨ *${state.eventHighlight.trim()}*`);
-          if ((state.eventGuestName || '').trim()) {
-            lines.push(`
-${(state.eventGuestLabel || 'प्रमुख अतिथी व मार्गदर्शक :').trim()}`);
-            lines.push(`*${state.eventGuestName.trim()}*${(state.eventGuestRole || '').trim() ? ' ' + state.eventGuestRole.trim() : ''}`);
+          if ((state.eventSubtitle || '').trim()) lines.push(`_${state.eventSubtitle.trim()}_`);
+          if (isDetailed) {
+            lines.push('');
+            lines.push(detail.core);
           }
-          if ((state.eventDateVenue || '').trim()) lines.push(`
-📅 *वेळ व ठिकाण:* ${state.eventDateVenue.trim()}`);
+          if ((state.eventGuestName || '').trim()) {
+            lines.push('');
+            lines.push(`🌟 *${(state.eventGuestLabel || 'प्रमुख अतिथी व मार्गदर्शक :').trim()}*`);
+            lines.push(`*${state.eventGuestName.trim()}*${(state.eventGuestRole || '').trim() ? ' ' + state.eventGuestRole.trim() : ''}`);
+            if (isDetailed) lines.push(detail.guestPraise);
+          }
+          if ((state.eventHighlight || '').trim() || isDetailed) {
+            lines.push('');
+            if ((state.eventHighlight || '').trim()) lines.push(`✨ *${state.eventHighlight.trim()}*`);
+            if (isDetailed) lines.push(detail.organizerPraise);
+          }
+          if ((state.eventDateVenue || '').trim()) {
+            lines.push('');
+            lines.push(`📅 *वेळ व ठिकाण:* ${state.eventDateVenue.trim()}`);
+          }
+          lines.push('');
+          lines.push('आपण सर्वांनी या कार्यक्रमास मोठ्या संख्येने उपस्थित राहून कार्यक्रमाची शोभा वाढवावी, हीच सदिच्छा!');
+        } else if (state.creatorModeUnlocked && state.bdayOccasion === 'condolence') {
+          const cType = state.condType || 'antyavidhi';
+          const cMode = state.condScheduleMode || 'dash_sep';
+          const pNm = (state.bdayName || 'कै. श्री. [पूर्ण नाव]').trim();
+          const ageS = (state.condAge || '').trim() ? `वय: ${state.condAge.trim()}, ` : '';
+          const villS = (state.condVillage || '').trim();
+          if (cType === 'antyavidhi') {
+            lines.push('।। ॐ शांती ।।');
+            lines.push('*दुःखद निधन व अंत्यविधी सूचना*');
+            lines.push('');
+            lines.push(`अत्यंत जड अंतःकरणाने कळविण्यात येते की, *${pNm}* (${ageS}${villS}) यांचे *${(state.condDeathDateTime || '[वार, दिनांक]').trim()}* दुःखद निधन झाले. त्यांच्या पवित्र आत्म्यास चिरशांती लाभो हीच ईश्वरचरणी प्रार्थना.`);
+            lines.push('');
+            if ((state.condDeparture || '').trim()) lines.push(`🚶 *अंत्ययात्रा प्रस्थान:* ${state.condDeparture.trim()}`);
+            if ((state.condCremationPlace || '').trim()) lines.push(`📍 *अंत्यविधी ठिकाण:* ${state.condCremationPlace.trim()}`);
+            lines.push('');
+            lines.push('सर्व आप्तेष्ट, नातेवाईक व समाजबंधूंनी उपस्थित राहून दिवंगतास अखेरचा निरोप द्यावा, ही नम्र विनंती.');
+          } else {
+            lines.push('।। ॐ सद्गती प्राप्तोस्तु | भावपूर्ण श्रद्धांजली ।।');
+            lines.push('*दशक्रिया विधी, गंधमुक्ती व उत्तरकार्य सूचना*');
+            lines.push('');
+            lines.push(`*${pNm}* (${(state.condDeathDateTime || '').trim() ? 'निधन: ' + state.condDeathDateTime.trim() + ', ' : ''}${villS}) यांच्या पवित्र आत्म्यास चिरशांती लाभावी यासाठी खालील विधींचे आयोजन करण्यात आले आहे:`);
+            lines.push('');
+            const dD = (state.condDashDate || '[वार, दिनांक]').trim();
+            const dT = (state.condDashTime || 'सकाळी [वेळ] वा.').trim();
+            const dP = (state.condDashPlace || '[नदीकाठ / घाट]').trim();
+            const gD = (state.condGandhDate || '[वार, दिनांक]').trim();
+            const gT = (state.condGandhTime || 'सकाळी [वेळ] वा.').trim();
+            const gP = (state.condGandhPlace || '[निवासस्थान / सभागृह]').trim();
+            const uD = (state.condUttarDate || '[वार, दिनांक]').trim();
+            const uT = (state.condUttarTime || 'दुपारी [वेळ] वा.').trim();
+            const uP = (state.condUttarPlace || '[निवासस्थान / सभागृह]').trim();
+            if (cMode === 'same_day') {
+              lines.push(`📅 *वार व तारीख:* ${dD}`);
+              lines.push(`📍 *ठिकाण:* ${dP}`);
+              lines.push(`१) *दशक्रिया विधी:* ${dT}`);
+              lines.push(`२) *गंधमुक्ती विधी:* ${gT}`);
+              lines.push(`३) *उत्तरकार्य / तेरावा:* ${uT}`);
+            } else if (cMode === 'dash_sep') {
+              lines.push('*विभाग १ | दशक्रिया विधी*');
+              lines.push(`📅 ${dD} | ⏰ ${dT}`);
+              lines.push(`📍 ${dP}`);
+              lines.push('');
+              lines.push('*विभाग २ | गंधमुक्ती व उत्तरकार्य (एकाच दिवशी)*');
+              lines.push(`📅 ${gD}`);
+              lines.push(`⏰ गंधमुक्ती: ${gT} | उत्तरकार्य: ${uT}`);
+              lines.push(`📍 ${gP}`);
+            } else {
+              lines.push('*१) दशक्रिया विधी*');
+              lines.push(`📅 ${dD} | ⏰ ${dT} | 📍 ${dP}`);
+              lines.push('*२) गंधमुक्ती विधी*');
+              lines.push(`📅 ${gD} | ⏰ ${gT} | 📍 ${gP}`);
+              lines.push('*३) उत्तरकार्य / तेरावा व शोकसभा*');
+              lines.push(`📅 ${uD} | ⏰ ${uT} | 📍 ${uP}`);
+            }
+            lines.push('');
+            lines.push('तरी सर्व आप्तेष्ट, नातेवाईक व समाजबंधूंनी उपस्थित राहून दिवंगतास श्रद्धांजली अर्पण करावी, ही नम्र विनंती.');
+          }
+          lines.push('');
+          if ((state.condFamily || '').trim()) lines.push(`*शोकाकुल परिवार:* ${state.condFamily.trim()}`);
+          if ((state.condContact || '').trim()) lines.push(`*संपर्क:* ${state.condContact.trim()}`);
         } else {
           lines.push(`${em} ${formatWhatsAppTextSegment(state.bdayName || 'आदरणीय मान्यवर', state.titleBold, state.titleItalic)} ${em}`);
           if (state.bdayRole) lines.push(`(${state.bdayRole})`);
@@ -14329,7 +14976,7 @@ ${(state.eventGuestLabel || 'प्रमुख अतिथी व मार्
         if (typeof updateCreatorModeBtnUI === 'function') updateCreatorModeBtnUI();
         showToast('🔄 Creator PIN डीफॉल्टवर रिसेट झाला!');
       });
-      // V1.101: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
+      // V1.102: Creator Footer Phone + Security Question Recovery + Lockout + Optional Email Alert Ping
       function recordCreatorSecurityEvent(eventType, detail) {
         try {
           if (typeof FEEDBACK_API_URL !== 'undefined' && FEEDBACK_API_URL) {
@@ -15373,7 +16020,7 @@ ${state.creatorRecoveryQuestion}
         generateWhatsAppMessage();
       });
 
-      // V1.101: Event / Melava / Felicitation Poster Listeners
+      // V1.102: Event / Melava / Felicitation Poster Listeners
       const bindEventField = (id, key, afterFn) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -15415,6 +16062,51 @@ ${state.creatorRecoveryQuestion}
       bindEventField('eventGuestNameInput', 'eventGuestName');
       bindEventField('eventGuestRoleInput', 'eventGuestRole');
       bindEventField('eventDateVenueInput', 'eventDateVenue');
+      const evMsgStyle = document.getElementById('eventMsgStyleSelect');
+      if (evMsgStyle) {
+        evMsgStyle.addEventListener('change', (e) => {
+          state.eventMsgStyle = e.target.value || 'detailed';
+          saveState();
+          generateWhatsAppMessage();
+        });
+      }
+      const shareOnlyMsgFn = () => {
+        generateWhatsAppMessage();
+        const txt = (document.getElementById('waMessageBox') && document.getElementById('waMessageBox').value) || '';
+        if (!txt.trim()) return showToast('आधी माहिती भरा!');
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+      };
+      const btnEvWaOnly = document.getElementById('btnEventShareMsgOnlyWa');
+      if (btnEvWaOnly) btnEvWaOnly.addEventListener('click', shareOnlyMsgFn);
+      const btnCondWaOnly = document.getElementById('btnCondShareMsgOnlyWa');
+      if (btnCondWaOnly) btnCondWaOnly.addEventListener('click', shareOnlyMsgFn);
+
+      // V1.102: Condolence & Combined Rituals Listeners
+      const condTypeSel = document.getElementById('condTypeSelect');
+      if (condTypeSel) {
+        condTypeSel.addEventListener('change', (e) => {
+          state.condType = e.target.value || 'antyavidhi';
+          syncCondolenceInputsFromState();
+          saveState(); drawBanner(); generateWhatsAppMessage();
+        });
+      }
+      const condModeSel = document.getElementById('condScheduleModeSelect');
+      if (condModeSel) {
+        condModeSel.addEventListener('change', (e) => {
+          state.condScheduleMode = e.target.value || 'dash_sep';
+          syncCondolenceInputsFromState();
+          saveState(); drawBanner(); generateWhatsAppMessage();
+        });
+      }
+      [
+        ['condAgeInput', 'condAge'], ['condDeathDateTimeInput', 'condDeathDateTime'],
+        ['condVillageInput', 'condVillage'], ['condDepartureInput', 'condDeparture'],
+        ['condCremationPlaceInput', 'condCremationPlace'],
+        ['condDashDateInput', 'condDashDate'], ['condDashTimeInput', 'condDashTime'], ['condDashPlaceInput', 'condDashPlace'],
+        ['condGandhDateInput', 'condGandhDate'], ['condGandhTimeInput', 'condGandhTime'], ['condGandhPlaceInput', 'condGandhPlace'],
+        ['condUttarDateInput', 'condUttarDate'], ['condUttarTimeInput', 'condUttarTime'], ['condUttarPlaceInput', 'condUttarPlace'],
+        ['condFamilyInput', 'condFamily'], ['condContactInput', 'condContact']
+      ].forEach(([id, key]) => bindEventField(id, key));
 
       const evBgInput = document.getElementById('eventBgPhotoInput');
       if (evBgInput) {
@@ -15909,7 +16601,8 @@ ${state.creatorRecoveryQuestion}
             btn.className = 'rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-900 hover:bg-indigo-100 transition';
           }
         }
-        document.querySelectorAll('.creator-only-font-ui').forEach((el) => {
+        if (typeof updateFestivalFormLayout === 'function') updateFestivalFormLayout();
+      document.querySelectorAll('.creator-only-font-ui').forEach((el) => {
           el.classList.toggle('hidden', !unlocked);
         });
         if (typeof syncDateInputLimits === 'function') syncDateInputLimits();
